@@ -45,9 +45,9 @@ Prima di ogni tiro si dichiarano **posizione** (quanto è pericoloso) ed **effet
 
 ## 3. Le dodici azioni
 
-Tre attributi, quattro azioni ciascuno.
+Tre attributi, **Corpo**, **Ingegno** e **Cuore**, con quattro azioni ciascuno.
 
-| Azione | Ingegno | Cuore |
+| Corpo | Ingegno | Cuore |
 |---|---|---|
 | **Colpire** — combattere corpo a corpo o a distanza | **Indagare** — cercare indizi, interrogare la scena | **Ispirare** — guidare, rassicurare, dare coraggio |
 | **Muoversi** — correre, saltare, arrampicarsi, guidare | **Studiare** — conoscere, analizzare, leggere una persona | **Convincere** — persuadere, mentire, negoziare |
@@ -99,7 +99,7 @@ Le sezioni **Allerte** del forum sono divise per livello. Un personaggio può pa
 
 Nove caselle di **stress**. Lo spendi per spingerti, aiutare, usare i poteri al massimo e resistere alle conseguenze.
 
-**Resistere.** Quando una conseguenza non ti piace, tiri l'attributo più adatto (Azione per i danni fisici, Ingegno per inganni e confusione, Cuore per paura e pressioni). La conseguenza si riduce o sparisce, e prendi stress pari a **6 meno il dado più alto** (con un critico recuperi 1 stress).
+**Resistere.** Quando una conseguenza non ti piace, tiri l'attributo più adatto (Corpo per i danni fisici, Ingegno per inganni e confusione, Cuore per paura e pressioni). La conseguenza si riduce o sparisce, e prendi stress pari a **6 meno il dado più alto** (con un critico recuperi 1 stress).
 
 **Trauma.** Quando lo stress supererebbe 9, lo azzeri e prendi un **trauma**: Ossessionato, Paranoico, Spezzato, Freddo, Spericolato, Instabile, Solitario, Vendicativo. Al **quarto trauma** il personaggio appende la maschera: si ritira, diventa un personaggio non giocante oppure, con l'accordo dello staff, passa dall'altra parte.
 
