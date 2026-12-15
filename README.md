@@ -4,7 +4,7 @@ GDR play-by-forum Marvel su ForumFree: **[marvelprovacciagdr.forumfree.it](https
 
 - **Ambientazione:** New York, oggi, dopo il Blackout di ottobre e l'Ordinanza 77. Solo personaggi canon, timeline libera. → [AMBIENTAZIONE.md](AMBIENTAZIONE.md)
 - **Sistema:** *Doppia Vita*, hack di Forged in the Dark. → [DOPPIA-VITA.md](DOPPIA-VITA.md)
-- **Skin:** il forum è l'app *The Pulse* del Daily Bugle: mappa in diretta, segnalazioni, orologi di città, scanner, fascicoli. Fotografica, niente fumetto.
+- **Skin:** il forum è l'app *The Pulse* del Daily Bugle: mappa in diretta, segnalazioni, orologi di città, scanner, fascicoli. Fotografica, niente fumetto. Attiva sul forum, vedi sotto.
 
 ## Prototipo
 
@@ -13,6 +13,27 @@ Un solo file HTML con quattro viste: live, zona, dossier e sistema.
 **[Apri il prototipo](https://htmlpreview.github.io/?https://github.com/remonplague/The-Pulse/blob/main/prototipo/index.html)** · [Zona: Hell's Kitchen](https://htmlpreview.github.io/?https://github.com/remonplague/The-Pulse/blob/main/prototipo/index.html#zona/hellskitchen) · [Dossier](https://htmlpreview.github.io/?https://github.com/remonplague/The-Pulse/blob/main/prototipo/index.html#dossier) · [Sistema](https://htmlpreview.github.io/?https://github.com/remonplague/The-Pulse/blob/main/prototipo/index.html#sistema)
 
 Ora e meteo di New York sono reali (Open-Meteo). Il resto è di esempio. Foto da Unsplash.
+
+## La skin sul forum
+
+La skin è attiva su ForumFree (commit `20ab4d4`). Il forum resta chiuso agli ospiti: chi non ha un account vede solo la schermata bloccata di The Pulse.
+
+| File | Cosa fa |
+|---|---|
+| `pls.js` | Il motore: barra dell'app e ultim'ora, prima pagina (segnalazioni, mappa di New York, orologi di città, avvistati, Bugle, i Dodici del Raft, scanner), testate delle zone, fascicoli, registro, capitoli del Manuale, compendio, tiri di Doppia Vita e orologi nei post |
+| `pls.css` | La grafica |
+| `pls-boot.js` | Tema e ingresso riservato |
+| `pls-data.js` | Il compendio: archetipi, poteri, fazioni, ricercati, risorse, glossario |
+| `forumfree/` | I quattro riquadri HTML e i colori di emergenza |
+| `content/` | I testi del Manuale e del compendio, come sono stati pubblicati |
+
+**Aggiornare la skin.** Si caricano i file nuovi su GitHub e, nel riquadro HTML "in cima" di ForumFree, si sostituisce il codice del commit (compare quattro volte).
+
+**La prima pagina.** Orologi di città, editoriale del Bugle, sondaggio, conto alla rovescia, nastro dell'ultim'ora, Raft, scanner e canon disponibili si scrivono nel riquadro HTML "homepage" (`forumfree/3-homepage.html`): ogni riga ha un attributo spiegato in cima al file. Le segnalazioni in diretta, i numeri delle zone e gli avvistati arrivano da soli dal forum.
+
+**Le discussioni.** Manuale: 81316635–81316644 (il modello di scheda è 81316640). Compendio: archetipi 81316645, poteri 81316646, fazioni 81316647, ricercati 81316649, risorse 81316650. Scheda di esempio: Daredevil 81316651.
+
+**I tiri nei post.** `[tira 3d Colpire rischiosa standard]`, `[resisti 2d Corpo]`, `[fortuna 2d]`, `[ingaggio 2d]`, `[orologio 3/6 Nome]`. Il risultato dipende dal numero del messaggio, quindi è uguale per tutti e non cambia se il post viene modificato.
 
 ## Struttura del forum
 
