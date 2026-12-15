@@ -754,7 +754,7 @@ const CHANNELS = [
 
 /* ============ sistema DOPPIA VITA ============ */
 const ACTIONS = {
-  "Azione": ["Colpire", "Muoversi", "Celarsi", "Distruggere"],
+  "Corpo": ["Colpire", "Muoversi", "Celarsi", "Distruggere"],
   "Ingegno": ["Indagare", "Studiare", "Inventare", "Hackerare"],
   "Cuore": ["Ispirare", "Convincere", "Contatti", "Intimidire"]
 };
@@ -767,7 +767,7 @@ const ACT_D = {
 const CHAPTERS = [
   ["Il tiro", "Tiri tanti d6 quanti sono i punti nell'azione e tieni il più alto. Nessun punto? Tiri 2d6 e tieni il più basso.", [["6", "successo pieno"], ["4–5", "successo con un prezzo"], ["1–3", "le cose vanno storte"], ["6+6", "critico: effetto aumentato"]]],
   ["Posizione ed effetto", "Prima di ogni tiro si dichiara quanto è pericoloso (posizione) e quanto otterrai se va bene (effetto). La posizione decide il peso delle conseguenze.", [["Controllata", "puoi ritirarti"], ["Rischiosa", "il default di ogni notte"], ["Disperata", "segna esperienza, comunque vada"]]],
-  ["Le dodici azioni", "Tre attributi, quattro azioni ciascuno. Alla creazione distribuisci 11 punti: 3 vengono dall'archetipo, 8 sono a tua scelta. Massimo 3 per azione.", [["Azione", "Colpire, Muoversi, Celarsi, Distruggere"], ["Ingegno", "Indagare, Studiare, Inventare, Hackerare"], ["Cuore", "Ispirare, Convincere, Contatti, Intimidire"]]],
+  ["Le dodici azioni", "Tre attributi (Corpo, Ingegno, Cuore), quattro azioni ciascuno. Alla creazione distribuisci 11 punti: 3 vengono dall'archetipo, 8 sono a tua scelta. Massimo 3 per azione.", [["Corpo", "Colpire, Muoversi, Celarsi, Distruggere"], ["Ingegno", "Indagare, Studiare, Inventare, Hackerare"], ["Cuore", "Ispirare, Convincere, Contatti, Intimidire"]]],
   ["Poteri e Power Grid", "La Power Grid ufficiale (1–7 su sei voci) stabilisce il tuo Livello. I poteri non sono dadi: cambiano cosa puoi tentare e con quale posizione. Al massimo, costano stress.", [["Al massimo", "+1 effetto o +1d, 1 stress"], ["Contraccolpo", "con 1–3 il potere ti sfugge"], ["Limite", "se entra in gioco, segni esperienza"]]],
   ["Stress e traumi", "Nove caselle di stress per spingersi, aiutare, resistere. Alla decima scatta un trauma. Al quarto trauma il personaggio appende la maschera.", [["Spingersi", "+1d o +1 effetto, 2 stress"], ["Resistere", "6 meno il dado più alto"], ["Traumi", "Ossessionato, Paranoico, Spezzato, Freddo, Spericolato, Instabile, Solitario, Vendicativo"]]],
   ["Danni", "Tre livelli di danno, più il quarto che chiude la storia. Il costume conta come armatura: una casella per scena, due se è rinforzato.", [["1", "lieve: meno efficace"], ["2", "moderato: −1d"], ["3", "grave: serve aiuto"], ["4", "fatale"]]],
@@ -804,7 +804,7 @@ const DOS = {
   info: [["Archetipo", "Vigilante"], ["Livello", "Strada"], ["Zona", "Hell's Kitchen"], ["Giocatore", "@esempio"], ["Prima segnalazione", "19 ottobre 2026"]],
   grid: [["Intelligenza", 3], ["Forza", 3], ["Velocità", 2], ["Resistenza", 2], ["Proiezione d'energia", 1], ["Combattimento", 4]],
   acts: { Colpire: 3, Muoversi: 2, Celarsi: 1, Distruggere: 0, Indagare: 1, Studiare: 1, Inventare: 0, Hackerare: 0, Ispirare: 0, Convincere: 2, Contatti: 0, Intimidire: 1 },
-  xp: { Azione: 3, Ingegno: 1, Cuore: 4 }, xpArch: 5,
+  xp: { Corpo: 3, Ingegno: 1, Cuore: 4 }, xpArch: 5,
   stress: 3, trauma: ["Ossessionato"], esp: 4, idc: 2, fama: 0,
   harm: [[3, "", "serve aiuto"], [2, "", "−1d"], [1, "Costole incrinate", "meno efficace"]],
   powers: [
