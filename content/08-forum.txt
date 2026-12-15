@@ -1,0 +1,20 @@
+Giocare su forum|Capitolo VIII · Scene, narratori, turni
+#capitolo
+Come si apre una scena, chi decide le conseguenze e come si chiude un caso.
+
+[b]Aprire una scena[/b]
+Si apre una discussione nella zona dove si svolge. Nel primo post si scrivono il livello, la posizione di partenza e chi può entrare (aperta a tutti o su invito), poi si scrive l’apertura.
+
+[b]Scene libere e Allerte[/b]
+- [b]Scene libere[/b]: nelle zone e in Vita privata. Posizione ed effetto si concordano tra giocatori; in caso di dubbio decide chi ha aperto.
+- [b]Allerte[/b]: casi ufficiali con un narratore dello staff, divisi per livello di minaccia. Il narratore fissa posizione ed effetto e racconta le conseguenze.
+- [b]Bacheca delle Allerte[/b]: gli orologi di città e i casi in arrivo.
+
+[b]Turni[/b]
+72 ore per rispondere quando la scena ha un ordine di turno. Il forum ricorda a chi tocca: il taccuino in alto mostra le scene che aspettano te.
+
+[b]Chiudere un caso[/b]
+Chi ha aperto la scena (o il narratore) scrive l’esito nell’ultimo post: esperienza, Esposizione, Fama, orologi. Lo staff aggiorna i fascicoli e la scena va in Archivio dei casi chiusi.
+
+[b]Il Bugle[/b]
+Ogni settimana lo staff pubblica un editoriale di J. Jonah Jameson in Redazione. Può spostare la Fama di un personaggio: si risponde in gioco, non in Off Topic.

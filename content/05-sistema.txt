@@ -1,0 +1,44 @@
+Il sistema Doppia Vita|Capitolo V · Tiri, posizione, effetto, stress
+#capitolo
+Doppia Vita è un hack di Forged in the Dark per eroi che di giorno hanno un affitto da pagare. Pochi dadi, conseguenze vere, e una domanda a ogni scena: quanto ti costa salvare la città, stanotte?
+
+[b]Il tiro[/b]
+Tiri tanti d6 quanti sono i punti nell’azione e tieni il più alto. Con zero punti tiri 2d6 e tieni il più basso.
+{{esiti}}
+
+[b]Dadi extra[/b]
+- [b]Spingersi[/b]: +1d o +1 effetto, costa 2 stress.
+- [b]Aiuto[/b]: un compagno presente ti dà +1d e paga 1 stress.
+- [b]Patto col diavolo[/b]: +1d in cambio di una complicazione che accetti prima di tirare.
+- [b]Potere al massimo[/b]: +1 effetto, costa 1 stress.
+
+[b]Posizione ed effetto[/b]
+Prima del tiro si dichiara quanto è pericoloso e quanto ottieni se va bene.
+- [b]Controllata[/b]: con 1–3 puoi ritirarti o accettare una conseguenza lieve.
+- [b]Rischiosa[/b]: il default di ogni notte. Danni, complicazioni, orologi che avanzano.
+- [b]Disperata[/b]: conseguenze gravi, ma segni sempre esperienza.
+- [b]Effetto[/b]: limitato (1 segmento), standard (2), notevole (3), eccezionale (5).
+
+[b]La scala[/b]
+Contro una minaccia di livello più alto l’effetto scende di un grado per ogni livello di differenza, a meno che un potere, un compagno o un piano non lo compensino.
+{{livelli}}
+
+[b]Stress, traumi, danni[/b]
+- [b]Stress[/b]: nove caselle. Si spende per spingersi, aiutare, usare i poteri al massimo e resistere.
+- [b]Resistere[/b]: tiri l’attributo adatto (Corpo, Ingegno o Cuore) e prendi stress pari a 6 meno il dado più alto.
+- [b]Trauma[/b]: alla decima casella di stress. Al quarto trauma il personaggio appende la maschera.
+- [b]Danni[/b]: livello 1 meno efficace, livello 2 −1d, livello 3 serve aiuto, livello 4 fatale. Il costume vale una casella di armatura per scena.
+
+[b]I tiri nei post[/b]
+Si scrivono tra parentesi quadre e il forum li tira da solo. Il risultato dipende dal numero del messaggio: è uguale per tutti e modificare il post non lo cambia. Ecco i quattro tiri, da copiare:
+[code]
+[tira 3d Colpire rischiosa standard]
+[resisti 2d Corpo]
+[fortuna 2d]
+[ingaggio 2d]
+[orologio 3/6 Le guardie se ne accorgono]
+[/code]
+- [b]tira[/b]: un tiro d’azione. Dopo i dadi si possono scrivere l’azione, la posizione e l’effetto.
+- [b]resisti[/b]: un tiro di resistenza con l’attributo (Corpo, Ingegno o Cuore).
+- [b]fortuna e ingaggio[/b]: la sorte e l’inizio di un caso.
+- [b]orologio[/b]: segmenti pieni su segmenti totali, poi il nome.

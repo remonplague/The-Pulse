@@ -1,0 +1,27 @@
+Vita privata, squadre e orologi|Capitolo VII · Tra un caso e l’altro
+#capitolo
+Dopo ogni caso il personaggio torna a casa. Ha due attività da spendere, una vita civile che lo aspetta e una città che nel frattempo non si è fermata.
+
+[b]Le attività[/b]
+- [b]Recuperare[/b]: un orologio di guarigione da 4 segmenti.
+- [b]Sfogo[/b]: scarichi stress pari al dado più alto. Se esageri, Esposizione +1 o un legame si incrina.
+- [b]Coltivare un legame[/b]: riduci un orologio di crisi o alzi di 1 un legame.
+- [b]Progetto[/b]: un orologio a lungo termine (un’armatura, una ricerca, un’indagine).
+- [b]Sparire[/b]: abbassi l’Esposizione (1–3: −1, 4–5: −2, 6: −3, critico: −5).
+- [b]Allenarsi[/b]: segni esperienza in un attributo o nell’archetipo.
+Le attività si scrivono in Vita privata, una discussione per personaggio o per scena.
+
+[b]Legami e crisi[/b]
+Ogni personaggio ha almeno tre legami civili e un orologio di vita privata. Se la vita civile resta trascurata per due casi di fila, un orologio di crisi avanza.
+
+[b]Squadre[/b]
+Due o più personaggi possono fondare una squadra con una base (Torri e covi), una rete di contatti e Risorse da 0 a 4. La squadra ha un rapporto da −3 a +3 con ogni fazione della città.
+
+[b]Orologi di città[/b]
+- [b]Ogni lunedì[/b] lo staff fa un turno di città: ogni orologio attivo avanza di uno.
+- [b]Fallimenti[/b] legati a una minaccia: +1 o +2 segmenti.
+- [b]Vittorie[/b]: −1, −2, oppure l’orologio si spezza e la minaccia cambia forma.
+- [b]Quando un orologio si riempie[/b], la minaccia ottiene quello che voleva: la zona cambia padrone, arriva una nuova Allerta.
+
+[b]Esperienza[/b]
+A fine scena si segna esperienza per una sfida pericolosa, per il credo messo alla prova, per la doppia vita o un trauma che pesano. Sei caselle in un attributo danno un punto azione; otto di archetipo danno una nuova abilità.

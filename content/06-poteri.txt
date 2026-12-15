@@ -1,0 +1,25 @@
+Poteri, Esposizione e Fama|Capitolo VI · Quanto costa essere un eroe
+#capitolo
+I poteri non aggiungono dadi: cambiano cosa puoi tentare e con quale posizione. Il prezzo arriva dopo, sotto forma di stress, di telecamere e di prime pagine.
+
+[b]I poteri[/b]
+- [b]Uso normale[/b]: il potere rende possibile l’azione e spesso migliora la posizione. Chi si arrampica sui grattacieli non tira per arrampicarsi.
+- [b]Al massimo[/b]: +1 effetto su un’azione in cui il potere conta, per 1 stress.
+- [b]Contraccolpo[/b]: se tiri 1–3 con un potere al massimo, il narratore può scegliere un contraccolpo: danni collaterali, il potere sfugge al controllo, ferisci chi non volevi.
+- [b]Limite[/b]: la debolezza del potere. Quando entra in gioco e ti mette davvero in difficoltà, segni esperienza di archetipo.
+
+[b]Esposizione e identità segreta[/b]
+Ogni caso lascia tracce. A fine caso si aggiunge Esposizione, da 0 a 9.
+- [b]+1[/b]: testimoni o telecamere.
+- [b]+2[/b]: danni seri, feriti, un video virale.
+- [b]+3[/b]: diretta nazionale, un morto, la prima pagina del Bugle.
+- [b]−1[/b]: sei registrato all’Ordinanza 77.
+Quando l’Esposizione arriva a 9 si azzera e avanza di un segmento l’orologio Identità (8 segmenti). Quando si riempie, qualcuno sa: un nemico, il Bugle o l’Unità 77. Chi ha un’identità pubblica usa lo stesso orologio come Pressione.
+
+[b]La Fama[/b]
+Da −3 (minaccia pubblica) a +3 (eroe di New York). Cambia a fine caso, con i testimoni e con l’editoriale settimanale del Bugle.
+- [b]+2 o +3[/b]: +1d a Ispirare e Convincere con i civili.
+- [b]−2 o −3[/b]: −1d con i civili. A −3 l’Unità 77 ti dà la caccia.
+
+[b]Registrarsi o no[/b]
+Chi si registra prende −1 Esposizione per caso, ma apre l’orologio Sorveglianza (6 segmenti): quando si riempie, l’Unità 77 chiede un favore che non si può rifiutare. Chi non si registra, dal 1° gennaio, commette un reato.

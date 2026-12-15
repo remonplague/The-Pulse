@@ -1,0 +1,95 @@
+Creare un personaggio|Capitolo IV · Il fascicolo, passo per passo
+#capitolo
+Il fascicolo è la scheda del personaggio. Il forum la legge da sola e la impagina con il fotogramma, il timbro dell’Ordinanza, la Power Grid e le azioni: basta scrivere ogni campo sulla sua riga, nella forma “Campo: valore”, e le sezioni lunghe con il titolo in grassetto.
+
+[b]1. Chi è[/b]
+Nome in codice, vero nome, età, zona di New York, vita civile. Il vero nome resta coperto da una barra nera: chi legge può scoprirlo con un clic, i personaggi no.
+
+[b]2. L’archetipo[/b]
+L’archetipo è il modo in cui il personaggio risolve i problemi. Dà tre punti azione già assegnati e una lista di abilità speciali: se ne sceglie una alla creazione.
+{{archetipi}}
+
+[b]3. La Power Grid[/b]
+Sei voci da 1 a 7, come la Power Grid ufficiale Marvel: per i canon si parte dai valori ufficiali. Il totale decide il Livello.
+{{griglia}}
+- [b]Strada[/b]: 6–17
+- [b]Città[/b]: 18–23
+- [b]Nazione[/b]: 24–29
+- [b]Mondo[/b]: 30–35
+- [b]Cosmo[/b]: 36 o più
+
+[b]4. Le azioni[/b]
+Undici punti in tutto: tre dall’archetipo, otto a scelta. Massimo tre per azione alla creazione.
+{{azioni}}
+
+[b]5. Poteri, limite, credo[/b]
+Da uno a tre poteri, scritti nella sezione Poteri con il nome, cosa fanno, l’uso al massimo e il limite. Il credo è la frase che il personaggio mette alla prova: quando lo fa, segna esperienza.
+
+[b]6. Vita privata e legami[/b]
+Almeno tre legami civili (da −3 a +3) e un orologio di vita privata. Negli orologi si usa la forma [orologio 3/6 Nome]: il forum lo disegna.
+
+[b]Il modello[/b]
+Copia il modello, compilalo e apri una discussione in Schede in revisione con il nome in codice come titolo.
+[code]
+Nome in codice:
+Vero nome:
+Ritratto: (indirizzo dell'immagine)
+Identità: Segreta / Pubblica
+Archetipo:
+Livello:
+Zona:
+Base:
+Squadra:
+Età:
+Origine:
+Vita civile:
+Ordinanza 77: Registrato / Non registrato
+Fama: 0
+Esposizione: 0
+Orologio identità: 0/8
+Intelletto:
+Forza:
+Velocità:
+Resistenza:
+Proiezione d'energia:
+Combattimento:
+Colpire:
+Muoversi:
+Celarsi:
+Distruggere:
+Indagare:
+Studiare:
+Inventare:
+Hackerare:
+Ispirare:
+Convincere:
+Contatti:
+Intimidire:
+Stress: 0
+Traumi: nessuno
+Danni:
+Armatura: Costume
+Sfogo:
+Credo:
+Equipaggiamento:
+Carico: Normale
+Prestavolto:
+
+[b]Poteri[/b]
+- Nome del potere: cosa fa. Al massimo: cosa ottieni spendendo 1 stress. Limite: dove si rompe.
+
+[b]Abilità speciali[/b]
+- Nome dell'abilità: descrizione. Effetto: cosa fa nel gioco.
+
+[b]Aspetto[/b]
+
+[b]Carattere[/b]
+
+[b]Storia[/b]
+
+[b]Vita privata[/b]
+[orologio 0/6 Nome dell'orologio]
+
+[b]Legami[/b]
+- Nome: chi è, +1
+[/code]

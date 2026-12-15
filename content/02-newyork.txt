@@ -1,0 +1,23 @@
+New York, oggi|Capitolo II · Il Blackout, l’Ordinanza 77, la mappa
+#capitolo
+Dalla mezzanotte del 17 ottobre 2026, per settantadue ore, New York è rimasta senza corrente: cinque distretti, otto milioni di persone, metropolitana ferma, telefoni muti. La causa ufficiale è un guasto a cascata nella rete Con Ed. Nessuno ci crede.
+
+[b]Le tre notti[/b]
+- [b]Gli Avengers non c’erano[/b]: fuori dal pianeta per una missione di cui ancora non si può parlare. Sono rientrati il quarto giorno, a luci già riaccese.
+- [b]La città si è difesa da sola[/b]: vigilanti, mutanti, mistici, ragazzini con una maschera fatta in casa. Undici morti, più di quattrocento feriti.
+- [b]Il Raft si è aperto[/b]: le porte del carcere per detenuti potenziati si sono sbloccate da sole. Dodici evasi; tre ripresi, nove ancora liberi.
+- [b]The Pulse è nato[/b]: l’app del Daily Bugle per segnalare gli avvistamenti in tempo reale. Due milioni di download in tre giorni. È l’interfaccia di questo forum.
+
+[b]L’Ordinanza 77[/b]
+Il 2 dicembre il Consiglio comunale ha approvato l’Ordinanza 77. Dal 1° gennaio 2027 chi usa poteri o opera in costume dentro la città deve registrarsi presso l’Unità 77, il reparto misto NYPD e Damage Control: nome vero, recapito, elenco delle capacità.
+- [b]Chi si registra[/b] ha copertura legale e un numero da chiamare. In cambio, l’Unità 77 sa dove trovarlo.
+- [b]Chi non si registra[/b], dal 1° gennaio, commette un reato.
+- [b]Il Bugle[/b] ha promesso di pubblicare ogni giorno in prima pagina il nome di chi non si registra. Jameson dice di averne già trenta.
+- [b]Wilson Fisk[/b], tornato in pubblico come filantropo con la Fisk Renewal, ha finanziato la campagna e la ricostruzione. Soprattutto a Hell’s Kitchen.
+
+[b]La mappa[/b]
+Il forum è la città: ogni sezione di gioco è un luogo. Le zone di Manhattan e degli altri distretti stanno sulla mappa in prima pagina; le Allerte sono i casi ufficiali; Oltre New York e il Multiverso sono per le storie lontane.
+{{mappa}}
+
+[b]Le minacce aperte[/b]
+La Bacheca delle Allerte raccoglie gli orologi di città: il Rinascimento di Fisk a Hell’s Kitchen, le campane della Mano a Chinatown, una sostanza nera nella linea 7, teste dell’Hydra dentro l’Unità 77. Avanzano ogni lunedì. Si fermano giocando.
