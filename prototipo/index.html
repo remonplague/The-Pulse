@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pulse · Marvel GDR · prototipo</title>
+<meta name="description" content="The Pulse: GDR play-by-forum Marvel ambientato a New York, oggi. Prototipo della skin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;650;700;750;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,800;1,6..72,400;1,6..72,500;1,6..72,600;1,6..72,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060607;--bg1:#0b0b0d;--bg2:#111114;--bg3:#18181c;
+  --ink:#eeece6;--ink2:#cfccc4;--mute:#8d8b85;--dim:#55544f;
+  --line:rgba(255,255,255,.085);--line2:rgba(255,255,255,.17);
+  --red:#ff2b2b;--red2:#b3121a;--tape:#ffd21f;
+  --t1:#c9c7c0;--t2:#ffd21f;--t3:#ff8a1f;--t4:#ff2b2b;--t5:#b07cff;
+  --wrap:1440px;--pad:clamp(16px,4vw,56px);
+  --disp:'Anton',Impact,'Arial Narrow',sans-serif;
+  --ui:'Inter Tight','Inter',system-ui,sans-serif;
+  --ser:'Newsreader',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --cut:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:100px}
+body{overflow-x:hidden;min-height:100vh}
+#view,.foot{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:#26262b}::-webkit-scrollbar-thumb:hover{background:var(--red)}
+.w{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.grain{position:fixed;inset:-60%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-4%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(0,0)}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mono{font-family:var(--mono)}
+.rd{background:var(--ink);color:transparent!important;user-select:none;padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lv1{--lv:var(--t1)}.lv2{--lv:var(--t2)}.lv3{--lv:var(--t3)}.lv4{--lv:var(--t4)}.lv5{--lv:var(--t5)}
+
+/* ---------- barra app ---------- */
+.bar{position:sticky;top:0;z-index:60;height:58px;display:flex;align-items:center;gap:22px;padding:0 var(--pad);background:rgba(6,6,7,.84);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;flex:none}
+.logo svg{width:46px;height:24px;overflow:visible}
+.logo svg path{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:120;animation:ecg 3.2s linear infinite}
+@keyframes ecg{0%{stroke-dashoffset:120}60%,100%{stroke-dashoffset:0}}
+.logo b{display:block;font:400 26px/.9 var(--disp);letter-spacing:.015em;text-transform:uppercase}
+.logo small{display:block;font:500 8.5px/1 var(--mono);color:var(--mute);letter-spacing:.2em;text-transform:uppercase;margin-top:3px}
+.nav{display:flex;gap:0;margin-left:10px}
+.nav a{font:650 11.5px/1 var(--ui);font-weight:650;letter-spacing:.11em;text-transform:uppercase;padding:10px 12px;color:var(--mute);position:relative;transition:color .2s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-14px;height:2px;background:var(--red)}
+.bar-r{margin-left:auto;display:flex;align-items:center;gap:18px;font:500 11.5px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.bar-r .wx b,.bar-r .clk b{color:var(--ink);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:7px;color:#fff;background:var(--red);padding:6px 9px;font:700 10.5px/1 var(--mono);letter-spacing:.14em}
+.live i,.dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.1s infinite;display:inline-block}
+.acc{height:34px;padding:0 14px;display:inline-flex;align-items:center;font:700 11px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink)}
+.acc:hover{background:var(--ink);color:#000}
+
+/* ---------- ticker ---------- */
+.tick{display:flex;height:34px;border-bottom:1px solid var(--line);background:#09090a;overflow:hidden;font:500 11.5px/34px var(--mono);color:var(--ink2);position:relative;z-index:5}
+.tick>b{flex:none;background:var(--tape);color:#000;padding:0 26px 0 var(--pad);font-weight:800;letter-spacing:.16em;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);position:relative;z-index:2}
+.tick-in{display:flex;gap:54px;white-space:nowrap;animation:mq 95s linear infinite;padding-left:30px}
+.tick-in span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--red);margin-right:12px;vertical-align:1px}
+
+/* ---------- elementi comuni ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:50px;padding:0 24px;font:750 12.5px/1 var(--ui);font-weight:750;letter-spacing:.1em;text-transform:uppercase;clip-path:var(--cut);transition:background .2s,color .2s,transform .2s;white-space:nowrap}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#fff;color:#000}
+.btn.gh{background:rgba(255,255,255,.09);color:var(--ink)}.btn.gh:hover{background:var(--ink);color:#000}
+.btn .arr{font:400 18px/1 var(--ui);transition:transform .2s}.btn:hover .arr{transform:translateX(4px)}
+.kick{font:600 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:30px;height:2px;background:currentColor}
+.tag{display:inline-flex;align-items:center;gap:6px;font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 7px;background:rgba(255,255,255,.07);color:var(--ink2)}
+.tag.lv{background:color-mix(in srgb,var(--lv) 16%,transparent);color:var(--lv)}
+.pill{font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px}
+.pill.free{background:rgba(255,255,255,.09);color:var(--ink2)}
+.pill.play{background:var(--red);color:#fff}
+.pill.want{background:var(--tape);color:#000}
+.sec{padding-top:130px;padding-bottom:20px;position:relative}
+.sh{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,420px);gap:24px;align-items:end;margin-bottom:44px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.sh .n{font:500 12px/1 var(--mono);color:var(--red);letter-spacing:.12em;align-self:start;padding-top:10px}
+.sh h2{font:400 clamp(46px,5.8vw,96px)/.86 var(--disp);text-transform:uppercase;letter-spacing:.002em}
+.sh h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.sh p{font:italic 400 17px/1.45 var(--ser);color:#b9b6ae}
+.meter{display:flex;gap:3px}.meter i{flex:1;height:6px;background:#232328}.meter i.f{background:var(--lv,var(--red))}
+
+/* ---------- CCTV ---------- */
+.cctv{position:relative;overflow:hidden;background:#111 linear-gradient(135deg,#19191d,#0a0a0c);isolation:isolate}
+.cctv img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.28) brightness(.74);transition:transform 6s ease,filter .4s}
+.cctv:hover img{transform:scale(1.06)}
+.cctv::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%)}
+.cctv::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(transparent 0,rgba(255,255,255,.06) 50%,transparent 100%) 0 0/100% 40%;background-repeat:no-repeat;animation:roll 7s linear infinite;mix-blend-mode:screen}
+@keyframes roll{from{background-position:0 -40%}to{background-position:0 160%}}
+.cctv .hd{position:absolute;inset:0;z-index:2;pointer-events:none;font:500 9.5px/1.25 var(--mono);color:rgba(255,255,255,.88);text-transform:uppercase;letter-spacing:.06em;text-shadow:0 0 4px #000}
+.cctv .hd .rec{position:absolute;top:9px;left:11px;display:flex;gap:6px;align-items:center;font-weight:700;letter-spacing:.12em}
+.cctv .hd .rec .dot{color:var(--red);width:6px;height:6px}
+.cctv .hd .ts{position:absolute;top:9px;right:11px}
+.cctv .hd .cam{position:absolute;left:11px;bottom:9px;right:11px}
+.cctv .bk{position:absolute;inset:9px;z-index:2;pointer-events:none;--c:rgba(255,255,255,.75);--l:14px;background:linear-gradient(var(--c),var(--c)) 0 0/var(--l) 1px,linear-gradient(var(--c),var(--c)) 0 0/1px var(--l),linear-gradient(var(--c),var(--c)) 100% 0/var(--l) 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px var(--l),linear-gradient(var(--c),var(--c)) 0 100%/var(--l) 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px var(--l),linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px var(--l);background-repeat:no-repeat}
+.cctv.sm .hd{display:none}.cctv.sm .bk{inset:5px;--l:8px}
+.cctv.color img{filter:saturate(.55) contrast(1.12) brightness(.7)}
+
+/* ---------- nastro ---------- */
+.tape{position:relative;height:0;z-index:8;pointer-events:none}
+.tape div{position:absolute;left:-4%;right:-4%;height:42px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font:800 14px/1 var(--ui);letter-spacing:.3em;text-transform:uppercase;box-shadow:0 14px 34px rgba(0,0,0,.7)}
+.tape div span{display:inline-block;animation:mq 60s linear infinite;padding-left:20px}
+.tape .t1{top:-21px;background:var(--tape) linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 7px);color:#0b0b0b;transform:rotate(-1.4deg)}
+.tape .t2{top:-10px;background:#0b0b0b;color:var(--red);transform:rotate(1.2deg);border-top:1px solid #222;border-bottom:1px solid #222}
+.tape .t2 span{animation-direction:reverse}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100vh - 92px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:#0b0b0d}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.5) contrast(1.15) brightness(.62);transform:scale(1.05);animation:drift 34s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.15) translate(-1.6%,-1.2%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,6,7,.95) 0%,rgba(6,6,7,.7) 42%,rgba(6,6,7,.2) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 45%),linear-gradient(180deg,rgba(6,6,7,.6) 0%,transparent 20%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.hud{position:absolute;z-index:3;font:500 10.5px/1.5 var(--mono);color:rgba(255,255,255,.6);letter-spacing:.12em;text-transform:uppercase}
+.hud.tl{top:26px;left:var(--pad)}.hud.tr{top:26px;right:var(--pad);text-align:right}
+.hud .rec{color:#fff;display:inline-flex;gap:7px;align-items:center}.hud .rec .dot{color:var(--red)}
+.hero .frame{position:absolute;inset:18px var(--pad) auto;height:calc(100% - 36px);pointer-events:none;--c:rgba(255,255,255,.35);--l:26px;background:linear-gradient(var(--c),var(--c)) 0 0/var(--l) 1px,linear-gradient(var(--c),var(--c)) 0 0/1px var(--l),linear-gradient(var(--c),var(--c)) 100% 0/var(--l) 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px var(--l);background-repeat:no-repeat;margin:0 -14px}
+.hero-in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,.7fr);gap:clamp(28px,4.5vw,80px);align-items:end;padding-top:110px;padding-bottom:60px}
+.hero h1{font:400 clamp(60px,8.6vw,150px)/.84 var(--disp);text-transform:uppercase;margin:24px 0 28px;letter-spacing:.003em}
+.hero h1 .l{display:block;animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .l:nth-child(2){animation-delay:.12s}.hero h1 .l:nth-child(3){animation-delay:.24s}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.6px var(--ink)}
+.hero h1 .r{color:var(--red)}
+.lede{font:400 clamp(17px,1.32vw,21px)/1.48 var(--ser);color:#d2cfc7;max-width:610px}
+.lede b{color:#fff;font-weight:600}
+.ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.feed{display:grid;gap:10px;animation:up 1s .3s both}
+.feed-h{display:flex;justify-content:space-between;align-items:center;font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink2);text-transform:uppercase;padding-bottom:8px}
+.feed-h .dot{color:var(--red);margin-right:8px}
+.inc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:10px 14px 10px 10px;background:rgba(9,9,11,.76);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-left:3px solid var(--lv);transition:transform .25s,border-color .25s,background .25s;cursor:pointer;text-align:left}
+.inc:hover{transform:translateX(-6px);border-color:var(--line2);background:rgba(16,16,19,.9)}
+.inc .cctv{aspect-ratio:1}
+.inc .tg{font:700 9.5px/1 var(--mono);letter-spacing:.14em;color:var(--lv);text-transform:uppercase;display:flex;justify-content:space-between}
+.inc .tg span{color:var(--mute);font-weight:500}
+.inc h4{font:700 15.5px/1.2 var(--ui);margin:7px 0 6px;letter-spacing:-.005em}
+.inc p{font:500 10.5px/1.35 var(--mono);color:var(--mute);letter-spacing:.02em}
+.inc p b{color:var(--ink2);font-weight:600}
+.feed .more{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:10px 0;text-align:right}
+.feed .more:hover{color:var(--red)}
+.hstat{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hstat div{padding:26px var(--pad) 24px;border-left:1px solid var(--line)}
+.hstat div:first-child{border-left:0}
+.hstat b{display:block;font:400 clamp(38px,3.6vw,56px)/1 var(--disp);letter-spacing:.01em}
+.hstat b small{font-size:.5em;color:var(--mute)}
+.hstat span{display:block;font:500 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.hstat .meter{margin-top:12px;max-width:220px}
+
+/* ---------- mappa ---------- */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(340px,.78fr);border:1px solid var(--line);background:var(--bg1)}
+.map{position:relative;aspect-ratio:1/1;max-height:880px;width:100%;overflow:hidden;background:#040405}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .radar{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 318deg,rgba(255,43,43,.06) 340deg,rgba(255,43,43,.2) 359.5deg,transparent 360deg);animation:spin 10s linear infinite;pointer-events:none;mix-blend-mode:screen}
+.map .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 50%,transparent 55%,rgba(0,0,0,.75) 100%)}
+.wat{fill:#040405}
+.land{fill:#131316;stroke:#2b2b30;stroke-width:1.1}
+.land.ext{fill:#0b0b0d;stroke:#1d1d21}
+.st{stroke:#1f1f24;stroke-width:.75;fill:none}
+.av{stroke:#2d2d33;stroke-width:1.7;fill:none}
+.park{fill:#0f1410;stroke:#1a2419}
+.brg{stroke:#3b3b42;stroke-width:2.4;fill:none;stroke-dasharray:1 0}
+.wl{font:italic 500 11px var(--mono);fill:#34343a;letter-spacing:.32em;text-transform:uppercase}
+.bl{font:400 34px var(--disp);fill:rgba(255,255,255,.055);letter-spacing:.06em;text-transform:uppercase}
+.grid-ln{stroke:rgba(255,255,255,.035);stroke-width:1}
+.pin{cursor:pointer}
+.pin .hit{fill:transparent}
+.pin .core{fill:var(--lv);stroke:#060607;stroke-width:2.5;transition:r .2s}
+.pin .ring{fill:none;stroke:var(--lv);stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:ring 2.6s cubic-bezier(.2,.6,.3,1) infinite}
+.pin .ring.b{animation-delay:1.3s}
+@keyframes ring{from{transform:scale(.5);opacity:.95}to{transform:scale(3.6);opacity:0}}
+.pin text{font:700 12px var(--ui);fill:#fff;letter-spacing:.1em;text-transform:uppercase;paint-order:stroke;stroke:#060607;stroke-width:5px;stroke-linejoin:round}
+.pin text.c{font:500 9.5px var(--mono);fill:var(--lv);letter-spacing:.12em}
+.pin:hover .core,.pin.on .core{r:10;stroke:#fff;stroke-width:2}
+.pin.on text{fill:var(--lv)}
+.poi{cursor:help}
+.poi rect{fill:#060607;stroke:#a7a59f;stroke-width:1.3}
+.poi:hover rect{fill:var(--red);stroke:var(--red)}
+.poi text{font:600 10px var(--mono);fill:#d7d4cc;letter-spacing:.08em;text-transform:uppercase;opacity:0;transition:opacity .2s;paint-order:stroke;stroke:#060607;stroke-width:4px}
+.poi:hover text{opacity:1}
+.map-ui{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.chip{font:650 10.5px/1 var(--mono);font-weight:650;letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;background:rgba(10,10,12,.85);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2);backdrop-filter:blur(8px)}
+.chip.on{background:var(--ink);color:#000;box-shadow:none}
+.chip:hover:not(.on){color:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.mcoord{font:500 10px/1.5 var(--mono);color:var(--mute);letter-spacing:.12em;text-align:right;text-transform:uppercase}
+.legend{position:absolute;left:18px;bottom:18px;z-index:3;display:flex;gap:14px;flex-wrap:wrap;font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);background:rgba(6,6,7,.8);padding:10px 12px;backdrop-filter:blur(8px)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:8px;height:8px;border-radius:50%;background:var(--lv)}
+.zp{display:flex;flex-direction:column;border-left:1px solid var(--line);min-width:0}
+.zp .cctv{aspect-ratio:16/10;flex:none}
+.zp-b{padding:26px 28px 28px;display:flex;flex-direction:column;gap:20px;flex:1;animation:up .5s both}
+.zp .area{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lv)}
+.zp h3{font:400 clamp(40px,3.6vw,56px)/.88 var(--disp);text-transform:uppercase;margin-top:10px}
+.zp .d{font:400 15.5px/1.5 var(--ser);color:#c4c1b9}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kv>div>span{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.kv>div>b{font:700 14px/1.2 var(--ui)}
+.ctl{display:flex;height:6px;gap:2px}.ctl i{display:block;height:100%}
+.ctl-l{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font:500 10px/1.3 var(--mono);color:var(--ink2)}
+.ctl-l span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--c);margin-right:6px}
+.mini-h{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:4px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sc b{font:650 14px/1.25 var(--ui);font-weight:650;display:block}
+.sc small{font:500 10.5px/1.3 var(--mono);color:var(--mute)}
+.sc em{font:500 10.5px/1 var(--mono);font-style:normal;color:var(--ink2);text-align:right}
+.zp .btn{margin-top:auto}
+
+/* ---------- orologi ---------- */
+.clocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ck{background:var(--bg);position:relative;display:flex;flex-direction:column;min-width:0}
+.ck-ph{height:200px;position:relative;overflow:hidden}
+.ck-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.55)}
+.ck-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(6,6,7,.2) 60%),linear-gradient(135deg,rgba(255,43,43,.28),transparent 60%);mix-blend-mode:normal}
+.ck .clock{position:absolute;top:130px;left:22px;width:124px;height:124px;z-index:2;filter:drop-shadow(0 8px 20px rgba(0,0,0,.7))}
+.clock path{fill:#1d1d22;stroke:var(--bg);stroke-width:3.5}
+.clock path.f{fill:var(--red)}
+.clock path.nx{fill:#3a1012;animation:blink 1.6s infinite}
+.clock circle{fill:var(--bg)}
+.ck .cnt{position:absolute;top:150px;right:22px;z-index:2;text-align:right;font:400 64px/.9 var(--disp)}
+.ck .cnt small{display:block;font:500 9.5px/1.4 var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.ck-b{padding:82px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ck .fac{font:600 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.ck h3{font:400 30px/.95 var(--disp);text-transform:uppercase}
+.ck p{font:400 15px/1.5 var(--ser);color:#bdbab2}
+.ck ul{list-style:none;font:500 11px/1.45 var(--mono);color:var(--ink2);display:grid;gap:5px;border-top:1px solid var(--line);padding-top:12px}
+.ck ul li::before{content:"↳ ";color:var(--red)}
+.ck .ft{margin-top:auto;padding-top:14px;font:500 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:10px}
+
+/* ---------- avvistati ---------- */
+.sight{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px}
+.sg{scroll-snap-align:start;background:var(--bg1);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.sg:hover{border-color:var(--line2);transform:translateY(-4px)}
+.sg .cctv{aspect-ratio:3/4}
+.sg-b{padding:16px 16px 18px;display:grid;gap:10px}
+.sg .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sg h4{font:400 31px/.92 var(--disp);text-transform:uppercase}
+.sg .id{font:500 12px/1.4 var(--mono);color:var(--mute)}
+.sg .seen{font:500 10.5px/1.45 var(--mono);color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+.sg .seen b{color:var(--red);font-weight:600}
+.fama{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;position:relative}
+.fama i{height:5px;background:#24242a}
+.fama i.c{background:#3a3a40}
+.fama i.on{background:var(--fc,#fff)}
+.fama-l{display:flex;justify-content:space-between;font:500 8.5px/1 var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-top:5px}
+
+/* ---------- bugle ---------- */
+.bugle{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,.68fr);gap:clamp(28px,4vw,64px);align-items:start}
+.ed{position:relative;background:#e8e3d6;color:#141414;padding:clamp(26px,3.5vw,48px);box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(-.5deg);background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.55),transparent 50%),radial-gradient(ellipse at 90% 90%,rgba(120,100,60,.18),transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E")}
+.ed::after{content:"";position:absolute;right:-10px;top:30px;width:120px;height:34px;background:rgba(255,236,170,.55);transform:rotate(8deg);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ed-mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double #141414;padding-bottom:10px;margin-bottom:6px;font:600 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.ed-mast b{font:italic 800 30px/1 var(--ser);letter-spacing:-.01em;text-transform:none}
+.ed-sub{display:flex;justify-content:space-between;font:500 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 0 18px;border-bottom:1px solid #141414;margin-bottom:22px;color:#3c3a35}
+.ed h3{font:400 clamp(54px,6vw,96px)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+.ed .deck{font:italic 500 21px/1.3 var(--ser);margin:16px 0 22px;color:#2a2925;max-width:620px}
+.ed-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.ed-cols p{font:400 15.5px/1.55 var(--ser);color:#22211e;margin-bottom:12px;text-align:justify;hyphens:auto}
+.ed-cols p:first-child::first-letter{font:400 64px/.8 var(--disp);float:left;margin:6px 8px 0 0}
+.ed .sig{font:italic 600 15px/1 var(--ser);margin-top:6px}
+.ed .ph{position:relative;aspect-ratio:4/3;overflow:hidden;margin-bottom:12px;background:#222}
+.ed .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.5) brightness(.95)}
+.ed .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;mix-blend-mode:soft-light;opacity:.9}
+.ed .cap{font:500 9.5px/1.4 var(--mono);color:#4a4740;letter-spacing:.04em}
+.side{display:grid;gap:26px}
+.box{border:1px solid var(--line);background:var(--bg1);padding:24px}
+.box-h{display:flex;justify-content:space-between;align-items:center;font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.box-h b{color:var(--ink);font-weight:600}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cd div{background:#0e0e11;border:1px solid var(--line);padding:12px 6px 10px;text-align:center}
+.cd b{display:block;font:400 clamp(36px,3.2vw,52px)/1 var(--disp);font-variant-numeric:tabular-nums}
+.cd span{font:500 8.5px/1 var(--mono);letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.box .note{font:400 14px/1.45 var(--ser);color:#bab7af;margin-top:14px}
+.reg{display:flex;height:8px;margin-top:14px;gap:2px}.reg i{background:var(--ink)}.reg i+i{background:var(--red)}
+.reg-l{display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:var(--mute);margin-top:8px;letter-spacing:.06em}
+.poll .row{display:grid;grid-template-columns:118px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font:650 13px/1.2 var(--ui)}
+.poll .row:first-of-type{border-top:0}
+.poll .bar2{display:flex;height:8px;gap:2px}.poll .bar2 i{display:block;height:100%;background:var(--ink);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}.poll .bar2 i+i{background:var(--red)}
+.poll .row em{font:500 11px/1 var(--mono);font-style:normal;text-align:right;color:var(--ink2)}
+.poll-l{display:flex;justify-content:space-between;font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+.poll-l span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--ink);margin-right:6px;vertical-align:-1px}
+.poll-l span+span::before{background:var(--red)}
+
+/* ---------- raft ---------- */
+.raft{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.mug{position:relative;aspect-ratio:3/4.1;overflow:hidden;border:1px solid var(--line);background:#0d0d10;isolation:isolate}
+.mug .hc{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(180deg,transparent 0 21px,rgba(255,255,255,.1) 21px 22px),linear-gradient(180deg,#141418,#0b0b0d)}
+.mug .hc::before{content:"7' 6' 5' 4'";position:absolute;right:6px;top:10%;font:500 9px/88px var(--mono);color:rgba(255,255,255,.2);white-space:pre;width:10px;word-break:break-all}
+.mug svg{position:absolute;left:50%;bottom:62px;width:78%;translate:-50% 0;fill:#1d1d22;stroke:#2c2c32;stroke-width:1}
+.mug .no{position:absolute;top:10px;left:10px;font:600 9.5px/1 var(--mono);letter-spacing:.12em;color:var(--mute)}
+.mug .pl{position:absolute;left:8px;right:8px;bottom:8px;background:#000;border:1px solid #2a2a2f;padding:8px 9px}
+.mug .pl b{display:block;font:400 19px/1 var(--disp);text-transform:uppercase}
+.mug .pl span{display:block;font:500 9.5px/1.35 var(--mono);color:var(--mute);margin-top:4px}
+.mug .st{position:absolute;top:10px;right:10px;font:800 9.5px/1 var(--mono);letter-spacing:.12em;padding:5px 6px;text-transform:uppercase}
+.mug.run .st{background:var(--tape);color:#000}
+.mug.got .stamp{position:absolute;top:38%;left:50%;translate:-50% -50%;rotate:-14deg;border:3px solid var(--red);color:var(--red);font:800 15px/1 var(--ui);letter-spacing:.16em;padding:7px 10px;text-transform:uppercase;opacity:.92;background:rgba(6,6,7,.4);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23s)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23s)'/%3E%3C/svg%3E")}
+.mug.got{filter:grayscale(.6)}
+.mug .tip{position:absolute;inset:0;z-index:3;background:rgba(6,6,7,.94);padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;opacity:0;transition:opacity .25s;font:400 14px/1.4 var(--ser);color:var(--ink2)}
+.mug .tip b{font:400 22px/1 var(--disp);text-transform:uppercase;color:var(--ink)}
+.mug .tip small{font:600 10px/1.4 var(--mono);letter-spacing:.08em;color:var(--red);text-transform:uppercase}
+.mug:hover .tip{opacity:1}
+
+/* ---------- scanner e canali ---------- */
+.ops{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:start}
+.scan{background:#030303;border:1px solid var(--line);font:500 12px/1.5 var(--mono);position:sticky;top:110px}
+.scan-h{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.scan-h b{color:var(--ink);font-weight:600}
+.eq{display:flex;gap:2px;align-items:flex-end;height:18px;margin-left:auto}
+.eq i{width:3px;background:var(--red);animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{from{height:15%}to{height:100%}}
+.scan-b{height:460px;overflow:hidden;position:relative}
+.scan-b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#030303);pointer-events:none}
+.ln{display:grid;grid-template-columns:52px 96px minmax(0,1fr);gap:12px;padding:10px 18px;border-bottom:1px dashed #1a1a1d;color:#b9b7b0;animation:up .45s both}
+.ln time{color:var(--dim)}
+.ln b{font-weight:700;color:var(--ink)}
+.ln.r b{color:var(--red)}.ln.y b{color:var(--tape)}.ln.v b{color:var(--t5)}
+.ch{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline;transition:padding .25s}
+.ch:last-child{border-bottom:1px solid var(--line)}
+.ch .i{font:500 11px/1 var(--mono);color:var(--red);letter-spacing:.1em}
+.ch b{display:block;font:400 clamp(28px,2.4vw,38px)/.95 var(--disp);text-transform:uppercase;transition:color .2s}
+.ch small{display:block;font:500 13px/1.45 var(--ui);color:var(--mute);margin-top:7px}
+.ch em{font:500 10.5px/1 var(--mono);font-style:normal;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.ch:hover{padding-left:10px}.ch:hover b{color:var(--red)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:140px;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.foot .big{font:400 clamp(90px,21vw,340px)/.8 var(--disp);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.14);white-space:nowrap;text-align:center;padding:60px 0 10px;letter-spacing:-.01em}
+.foot .big span{-webkit-text-stroke:0;color:var(--red)}
+.foot-r{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px var(--pad) 34px;font:500 10.5px/1.6 var(--mono);color:var(--dim);letter-spacing:.06em;border-top:1px solid var(--line)}
+.foot-r a{color:var(--ink2)}.foot-r a:hover{color:var(--red)}
+
+/* ---------- zona ---------- */
+.zh{position:relative;min-height:80vh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.zh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.5) contrast(1.15) brightness(.58);animation:drift 40s ease-in-out infinite alternate}
+.zh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 2%,rgba(6,6,7,.25) 55%,rgba(6,6,7,.55) 100%),linear-gradient(90deg,rgba(6,6,7,.8),transparent 70%)}
+.zh::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(0deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/80px 80px}
+.zh-in{width:100%;padding-bottom:48px;padding-top:120px}
+.zh .back{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);display:inline-flex;gap:10px;margin-bottom:34px}
+.zh .back:hover{color:var(--red)}
+.zh h1{font:400 clamp(76px,12.5vw,210px)/.8 var(--disp);text-transform:uppercase;margin:16px 0 24px;letter-spacing:-.005em;animation:up .8s both}
+.zh .zd{font:italic 400 clamp(18px,1.5vw,23px)/1.45 var(--ser);color:#d4d1c9;max-width:720px}
+.zstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg1)}
+.zstrip>div{padding:22px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-width:0}
+.zstrip>div:first-child{border-left:0}
+.zstrip span{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.zstrip b{font:400 30px/1 var(--disp);text-transform:uppercase}
+.zbody{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(320px,.58fr);gap:clamp(30px,4.5vw,72px);padding-top:70px}
+.zbody h2{font:400 46px/.9 var(--disp);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:18px}
+.zbody h2 small{font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--mute)}
+.scene{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:20px;padding:24px 0;border-top:1px solid var(--line);transition:background .2s}
+.scene:hover{background:linear-gradient(90deg,rgba(255,255,255,.03),transparent)}
+.scene .lvb{background:var(--lv)}
+.scene .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.scene h3{font:700 21px/1.2 var(--ui);letter-spacing:-.01em}
+.scene p{font:400 15.5px/1.5 var(--ser);color:#b8b5ad;margin-top:8px;max-width:640px}
+.who{display:flex;gap:4px;margin-top:14px}
+.who i{width:30px;height:30px;display:grid;place-items:center;font:700 10.5px/1 var(--mono);font-style:normal;background:#1b1b20;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line2)}
+.who i.me{background:var(--red);color:#fff;box-shadow:none}
+.scene .rt{text-align:right;font:500 10.5px/1.6 var(--mono);color:var(--mute);white-space:nowrap}
+.scene .rt b{display:block;font:400 34px/1 var(--disp);color:var(--ink)}
+.newsc{display:flex;justify-content:space-between;align-items:center;gap:18px;border:1px dashed var(--line2);padding:20px 22px;margin-top:20px;font:italic 400 16px/1.4 var(--ser);color:var(--ink2)}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.place{background:var(--bg);padding:24px 22px;display:grid;gap:8px;align-content:start}
+.place span{font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--red)}
+.place b{font:400 27px/.95 var(--disp);text-transform:uppercase}
+.place p{font:400 14.5px/1.45 var(--ser);color:#b3b0a8}
+.vc{padding:16px 18px;background:var(--bg1);border:1px solid var(--line);margin-bottom:10px;display:grid;gap:10px}
+.vc .u{display:flex;justify-content:space-between;font:500 10.5px/1 var(--mono);color:var(--mute)}
+.vc .u b{color:var(--ink2);font-weight:600}
+.vc p{font:500 14px/1.45 var(--ui);color:var(--ink2)}
+.vc .acts{display:flex;gap:14px;font:600 10px/1 var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.vc .acts b{color:var(--red)}
+.npc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.npc i{width:44px;height:44px;display:grid;place-items:center;font:400 18px/1 var(--disp);font-style:normal;background:#18181c;box-shadow:inset 0 0 0 1px var(--line2)}
+.npc b{display:block;font:700 14.5px/1.2 var(--ui)}
+.npc small{font:500 10.5px/1.3 var(--mono);color:var(--mute)}
+.zclock{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.zclock svg{width:96px;height:96px}
+.zclock b{font:400 24px/1 var(--disp);text-transform:uppercase;display:block;margin-bottom:6px}
+.zclock p{font:400 14px/1.45 var(--ser);color:#b3b0a8}
+.znav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:100px}
+.znav a{position:relative;height:190px;overflow:hidden;background:#000;display:flex;align-items:flex-end;padding:18px}
+.znav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.4) contrast(1.2);transition:filter .4s,transform 1s}
+.znav a:hover img{filter:grayscale(.2) brightness(.55);transform:scale(1.05)}
+.znav b{position:relative;font:400 30px/.9 var(--disp);text-transform:uppercase}
+.znav span{position:absolute;top:16px;left:18px;font:600 9.5px/1 var(--mono);letter-spacing:.14em;color:var(--lv);text-transform:uppercase}
+
+/* ---------- dossier ---------- */
+.dos-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 0 22px;border-bottom:1px solid var(--line);font:500 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dos-top b{color:var(--ink);font-weight:600}
+.dos{display:grid;grid-template-columns:380px minmax(0,1fr);gap:clamp(28px,3.5vw,56px);padding-top:40px;align-items:start}
+.dos-l{position:sticky;top:110px;display:grid;gap:18px}
+.dos-l .cctv{aspect-ratio:3/4}
+.stamp2{position:absolute;z-index:4;left:50%;top:56%;translate:-50% -50%;rotate:-12deg;border:4px solid var(--red);color:var(--red);padding:9px 14px;font:800 20px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;background:rgba(6,6,7,.35);white-space:nowrap;text-align:center;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='160' height='80' filter='url(%23s)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='160' height='80' filter='url(%23s)'/%3E%3C/svg%3E")}
+.stamp2 small{display:block;font:600 9px/1.3 var(--mono);letter-spacing:.14em;margin-top:4px}
+.dos-l h1{font:400 clamp(64px,6vw,96px)/.82 var(--disp);text-transform:uppercase}
+.ident{font:500 13px/1.6 var(--mono);color:var(--ink2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ident button{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--mute)}
+.ident button:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ident .rd{transition:background .5s,color .5s}
+.ident.open .rd{background:transparent;color:var(--ink)!important}
+.tbl{display:grid;border-top:1px solid var(--line)}
+.tbl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font:600 13.5px/1.3 var(--ui)}
+.tbl span{font:500 9.5px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.trk{display:flex;gap:3px}.trk i{flex:1;height:16px;background:#1d1d22;box-shadow:inset 0 0 0 1px #2a2a30}.trk i.f{background:var(--red);box-shadow:none}.trk i.t{background:var(--tape)}
+.blk{border:1px solid var(--line);background:var(--bg1);padding:24px;position:relative}
+.blk>h3{font:400 30px/.9 var(--disp);text-transform:uppercase;margin-bottom:18px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.blk>h3 small{font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--mute)}
+.dos-r{display:grid;gap:18px;min-width:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pg{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:center}
+.pg svg{width:100%;height:auto;overflow:visible}
+.pg .ax{stroke:#2a2a30;fill:none}
+.pg .val{fill:rgba(255,43,43,.22);stroke:var(--red);stroke-width:2}
+.pg .lb{font:600 9px var(--mono);fill:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.pgr{display:grid;grid-template-columns:110px minmax(0,1fr) 22px;gap:10px;align-items:center;padding:5px 0;font:600 12.5px/1.2 var(--ui)}
+.pgr .cells{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.pgr .cells i{height:9px;background:#222227}.pgr .cells i.f{background:var(--ink)}
+.pgr em{font:400 20px/1 var(--disp);font-style:normal;text-align:right}
+.pgt{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pgt b{color:var(--t1);font:400 24px/1 var(--disp)}
+.acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.attr h4{display:flex;justify-content:space-between;align-items:center;font:400 24px/1 var(--disp);text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.attr h4 em{font:500 10px/1 var(--mono);font-style:normal;color:var(--mute);letter-spacing:.1em}
+.xp{display:flex;gap:2px;margin:8px 0 10px}.xp i{flex:1;height:4px;background:#25252a}.xp i.f{background:var(--tape)}
+.ac{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font:600 13.5px/1.2 var(--ui)}
+.ac.z{color:var(--dim)}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;transform:rotate(45deg);box-shadow:inset 0 0 0 1.5px #3a3a40}.dots i.f{background:var(--red);box-shadow:none}
+.chipz{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chipz span{font:650 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--dim)}
+.chipz span.on{background:var(--red);color:#fff;box-shadow:none}
+.harm{display:grid;gap:4px;margin-top:14px}
+.harm div{display:grid;grid-template-columns:24px minmax(0,1fr) 110px;gap:10px;align-items:center;font:500 12px/1.3 var(--mono);color:var(--mute)}
+.harm div>b{font:400 18px/1 var(--disp);color:var(--ink2)}
+.harm div>span{height:30px;background:#0e0e11;box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;padding:0 10px;color:var(--ink);font:500 12.5px/1 var(--ui)}
+.harm div>em{font-style:normal;text-align:right;font-size:10px;letter-spacing:.06em}
+.pw{display:grid;gap:12px}
+.pwc{display:grid;grid-template-columns:4px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.pwc:first-child{border-top:0;padding-top:0}
+.pwc>i{background:var(--red)}
+.pwc.ab>i{background:var(--tape)}
+.pwc b{font:400 24px/1 var(--disp);text-transform:uppercase;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pwc b small{font:600 9.5px/1 var(--mono);letter-spacing:.14em;color:var(--mute)}
+.pwc p{font:400 15px/1.5 var(--ser);color:#c0bdb5;margin-top:6px}
+.pwc dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px;margin-top:10px;font:500 11.5px/1.45 var(--mono);color:var(--ink2)}
+.pwc dt{color:var(--red);letter-spacing:.1em;text-transform:uppercase;font-size:9.5px;padding-top:2px}
+.credo{font:italic 400 clamp(24px,2.3vw,34px)/1.25 var(--ser);color:var(--ink);padding:30px 0 30px 28px;border-left:3px solid var(--red)}
+.credo small{display:block;font:500 10px/1 var(--mono);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:16px}
+.bond{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.bond b{font:700 14px/1.2 var(--ui)}.bond small{display:block;font:500 10.5px/1.3 var(--mono);color:var(--mute)}
+.bpips{display:flex;gap:3px}.bpips i{width:14px;height:6px;background:#222227}.bpips i.p{background:var(--ink)}.bpips i.n{background:var(--red)}
+.lclk{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;padding:8px 0}
+.lclk svg{width:70px;height:70px}
+.lclk b{font:700 14px/1.25 var(--ui);display:block}.lclk small{font:500 10.5px/1.4 var(--mono);color:var(--mute)}
+.gear{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font:600 13px/1.2 var(--ui)}
+.gear .ld{display:flex;gap:3px}.gear .ld i{width:9px;height:9px;box-shadow:inset 0 0 0 1.5px #44444a}.gear .ld i.f{background:var(--ink2);box-shadow:none}
+.load{display:flex;gap:6px;margin-bottom:12px}
+.load span{flex:1;text-align:center;font:650 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 4px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--mute)}
+.load span.on{background:var(--ink);color:#000;box-shadow:none}
+.diary{display:grid}
+.diary a{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font:600 14px/1.3 var(--ui)}
+.diary a:hover{color:var(--red)}
+.diary time{font:500 10.5px/1 var(--mono);color:var(--mute)}
+.diary em{font:500 10px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.diary em.on{color:var(--red)}
+
+/* ---------- sistema ---------- */
+.sys-h{position:relative;min-height:72vh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.sys-h>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(.6) contrast(1.2) brightness(.45)}
+.sys-h::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 3%,transparent 60%),linear-gradient(90deg,rgba(6,6,7,.9),rgba(6,6,7,.2))}
+.sys-h h1{font:400 clamp(90px,15vw,250px)/.78 var(--disp);text-transform:uppercase;margin:18px 0 26px;animation:up .8s both}
+.sys-h h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.roller{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);background:var(--bg1)}
+.rl-c{padding:28px;display:grid;gap:22px;border-right:1px solid var(--line);align-content:start}
+.rl-c label{display:block;font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.rl-c select{width:100%;height:46px;background:#0e0e11;color:var(--ink);border:1px solid var(--line2);font:600 14px var(--ui);padding:0 12px;border-radius:0;outline:0}
+.stp{display:flex;align-items:center;gap:0;box-shadow:inset 0 0 0 1px var(--line2);width:max-content}
+.stp button{width:46px;height:46px;font:400 22px/1 var(--ui)}.stp button:hover{background:var(--ink);color:#000}
+.stp b{width:60px;text-align:center;font:400 30px/46px var(--disp)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.seg button{height:42px;font:650 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2);padding:0 4px}
+.seg button.on{background:var(--ink);color:#000;box-shadow:none}
+.seg.pos button.on[data-v="2"]{background:var(--tape)}.seg.pos button.on[data-v="3"]{background:var(--red);color:#fff}
+.tog{display:grid;gap:6px}
+.tog button{display:flex;justify-content:space-between;align-items:center;height:42px;padding:0 14px;font:600 13px/1 var(--ui);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2);text-align:left}
+.tog button em{font:500 10px/1 var(--mono);font-style:normal;color:var(--mute);letter-spacing:.08em}
+.tog button.on{background:rgba(255,43,43,.14);box-shadow:inset 0 0 0 1px var(--red);color:#fff}
+.rl-o{padding:28px;display:flex;flex-direction:column;gap:22px;min-height:540px;position:relative;overflow:hidden}
+.rl-o::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,43,43,.09),transparent 60%);pointer-events:none}
+.pool{display:flex;flex-wrap:wrap;gap:12px;min-height:76px;align-items:center}
+.die{width:70px;height:70px;background:#f1efe9;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:11px;gap:2px;box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 -4px 0 rgba(0,0,0,.18);animation:roll .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes roll{0%{transform:translateY(-40px) rotate(-200deg) scale(.6);opacity:0}70%{transform:translateY(4px) rotate(10deg)}100%{transform:none;opacity:1}}
+.die i{width:11px;height:11px;border-radius:50%;background:#101012;align-self:center;justify-self:center;visibility:hidden}
+.die.lo{background:#2a2a30;box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 -4px 0 rgba(0,0,0,.3)}.die.lo i{background:#7a7a80}
+.die.hi{background:var(--red)}.die.hi i{background:#fff}
+.die.dim{opacity:.32}
+.die[data-v="1"] i:nth-child(5),.die[data-v="2"] i:nth-child(1),.die[data-v="2"] i:nth-child(9),.die[data-v="3"] i:nth-child(1),.die[data-v="3"] i:nth-child(5),.die[data-v="3"] i:nth-child(9),.die[data-v="4"] i:nth-child(1),.die[data-v="4"] i:nth-child(3),.die[data-v="4"] i:nth-child(7),.die[data-v="4"] i:nth-child(9),.die[data-v="5"] i:nth-child(1),.die[data-v="5"] i:nth-child(3),.die[data-v="5"] i:nth-child(5),.die[data-v="5"] i:nth-child(7),.die[data-v="5"] i:nth-child(9),.die[data-v="6"] i:nth-child(1),.die[data-v="6"] i:nth-child(3),.die[data-v="6"] i:nth-child(4),.die[data-v="6"] i:nth-child(6),.die[data-v="6"] i:nth-child(7),.die[data-v="6"] i:nth-child(9){visibility:visible}
+.res{animation:up .5s .35s both}
+.res .big{font:400 clamp(54px,5vw,84px)/.85 var(--disp);text-transform:uppercase}
+.res .big.s6{color:var(--ink)}.res .big.s4{color:var(--tape)}.res .big.s1{color:var(--red)}.res .big.cr{color:var(--red);-webkit-text-stroke:0}
+.res p{font:400 17px/1.5 var(--ser);color:#cbc8c0;margin-top:14px;max-width:560px}
+.res .fx{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.code{margin-top:auto;font:500 11px/1.5 var(--mono);color:var(--mute);background:#060607;border:1px dashed var(--line2);padding:12px 14px;word-break:break-all}
+.code b{color:var(--ink2)}
+.hist{display:flex;gap:6px;flex-wrap:wrap}
+.hist span{font:600 10px/1 var(--mono);padding:6px 7px;background:#141417;color:var(--mute)}
+.hist span.c6{color:var(--ink)}.hist span.c4{color:var(--tape)}.hist span.c1{color:var(--red)}
+.empty{font:italic 400 18px/1.5 var(--ser);color:var(--dim);margin:auto 0}
+.chap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cp{background:var(--bg);padding:28px 26px 30px;display:grid;gap:12px;align-content:start;transition:background .25s}
+.cp:hover{background:var(--bg1)}
+.cp span{font:500 11px/1 var(--mono);color:var(--red);letter-spacing:.1em}
+.cp b{font:400 30px/.95 var(--disp);text-transform:uppercase}
+.cp p{font:400 15.5px/1.52 var(--ser);color:#bebbb3}
+.cp ul{list-style:none;display:grid;gap:5px;font:500 11.5px/1.45 var(--mono);color:var(--ink2)}
+.cp li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.cp li em{font-style:normal;color:var(--red)}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line)}
+.scale>div{padding:26px 22px 24px;border-left:1px solid var(--line);position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--lv) 10%,transparent),transparent 60%);display:grid;gap:10px;align-content:start}
+.scale>div:first-child{border-left:0}
+.scale>div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lv)}
+.scale span{font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--lv)}
+.scale b{font:400 40px/.9 var(--disp);text-transform:uppercase}
+.scale p{font:400 14.5px/1.45 var(--ser);color:#b8b5ad}
+.scale small{font:500 10.5px/1.45 var(--mono);color:var(--ink2)}
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ar{border:1px solid var(--line);background:var(--bg1);padding:22px;display:grid;gap:10px;align-content:start;position:relative;overflow:hidden;transition:border-color .25s}
+.ar:hover{border-color:var(--red)}
+.ar .n{position:absolute;right:14px;top:6px;font:400 80px/1 var(--disp);color:rgba(255,255,255,.04)}
+.ar b{font:400 32px/.9 var(--disp);text-transform:uppercase}
+.ar p{font:400 14.5px/1.45 var(--ser);color:#bab7af}
+.ar small{font:500 10.5px/1.45 var(--mono);color:var(--mute)}
+.ar small b{font:600 10.5px/1 var(--mono);color:var(--ink2);text-transform:none}
+.ar .ab{display:flex;flex-wrap:wrap;gap:5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .nav{display:none}
+  .clocks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .raft{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .arch{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dos{grid-template-columns:320px minmax(0,1fr)}
+  .acts3{grid-template-columns:1fr}
+}
+@media (max-width:980px){
+  .hero-in,.mapwrap,.bugle,.ops,.zbody,.dos,.roller{grid-template-columns:1fr}
+  .zp{border-left:0;border-top:1px solid var(--line)}
+  .sh{grid-template-columns:1fr}
+  .hstat,.zstrip{grid-template-columns:repeat(2,1fr)}
+  .scale{grid-template-columns:1fr}.scale>div{border-left:0;border-top:1px solid var(--line)}
+  .dos-l,.scan{position:static}
+  .pg{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .znav{grid-template-columns:repeat(2,1fr)}
+  .rl-c{border-right:0;border-bottom:1px solid var(--line)}
+  .bar-r .wx{display:none}
+}
+@media (max-width:640px){
+  .clocks,.arch,.chap,.places{grid-template-columns:1fr}
+  .raft{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ed-cols{grid-template-columns:1fr}
+  .bar-r .clk,.acc{display:none}
+  .hstat div{padding:18px 16px}
+}
+
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="bar">
+  <a class="logo" href="#live"><svg viewBox="0 0 46 24"><path d="M0 13h11l3-8 5 15 5-19 4 12h18"/></svg><div><b>The Pulse</b><small>Daily Bugle · NYC</small></div></a>
+  <nav class="nav"><a href="#live" data-v="live">Live</a><a href="#mappa" data-v="mappa">Mappa</a><a href="#minacce" data-v="minacce">Minacce</a><a href="#avvistati" data-v="avvistati">Avvistati</a><a href="#raft" data-v="raft">Ricercati</a><a href="#dossier" data-v="dossier">Dossier</a><a href="#sistema" data-v="sistema">Sistema</a></nav>
+  <div class="bar-r"><span class="wx">NYC <b data-wx>--</b></span><span class="clk"><b data-ts>--:--:--</b> EST</span><span class="live"><i></i>Live</span><a class="acc" href="#dossier">Accedi</a></div>
+</header>
+<div class="tick"><b>Ultim'ora</b><div class="tick-in" id="tick-in"></div></div>
+<main id="view"></main>
+<footer class="foot">
+  <div class="big">The <span>·</span> Pulse</div>
+  <div class="foot-r"><span>The Pulse · GDR play-by-forum Marvel · New York, oggi · sistema Doppia Vita (hack di Forged in the Dark)</span><span>Prototipo della skin · dati di esempio · foto Unsplash</span><span>GDR amatoriale e non ufficiale. Marvel e i suoi personaggi appartengono ai rispettivi proprietari.</span></div>
+</footer>
+<script>
+const MAP = {"land":{"nj":"M0.0 0.0 725.0 211.1 710.0 240.5 685.0 264.8 662.5 290.4 642.5 317.2 624.0 344.7 607.7 373.4 591.6 402.3 575.7 431.2 560.3 460.3 544.9 489.5 529.5 518.7 514.0 547.8 498.0 576.6 485.8 607.5 466.9 634.8 457.3 666.9 449.6 700.0 445.4 734.9 432.0 772.0 402.0 800.0 350.0 806.0 300.0 800.0 240.0 810.0 150.0 840.0 60.0 880.0 0.0 900.0Z","bronx":"M709.9 379.4 715.8 362.0 721.5 344.5 726.9 326.8 731.7 308.9 735.4 290.3 735.1 269.7 741.9 252.8 750.2 236.5 700.0 20.0 880.0 20.0 900.0 120.0 880.0 230.0 840.0 270.0 800.0 285.0 760.0 290.0 720.0 300.0Z","queens":"M603.8 620.8 614.4 597.9 625.5 575.3 636.6 552.6 647.7 530.0 658.8 507.4 669.9 484.8 680.8 462.0 691.4 439.1 702.0 416.2 712.4 393.3 700.0 315.0 760.0 330.0 820.0 322.0 890.0 300.0 1000.0 290.0 1000.0 720.0 930.0 760.0 840.0 780.0 790.0 750.0 720.0 700.0 640.0 650.0Z","brooklyn":"M605.6 621.7 601.1 645.3 594.1 667.7 587.5 690.3 576.0 710.3 557.2 726.7 539.9 743.8 521.9 760.5 489.6 770.0 496.0 800.0 504.0 842.0 520.0 882.0 545.0 920.0 580.0 948.0 640.0 952.0 710.0 930.0 780.0 890.0 835.0 835.0 840.0 780.0 790.0 750.0 720.0 700.0 640.0 650.0Z","staten":"M270.0 836.0 320.0 822.0 372.0 830.0 404.0 858.0 402.0 900.0 372.0 940.0 320.0 980.0 262.0 996.0 200.0 996.0 168.0 960.0 186.0 910.0 222.0 868.0Z","li":"M1000.0 290.0 1000.0 1000.0 900.0 1000.0 930.0 930.0 960.0 850.0 990.0 760.0Z","manhattan":"M470.0 760.0 465.6 750.2 463.9 734.9 469.4 709.4 476.1 681.4 481.3 652.6 493.7 633.8 513.5 606.2 535.4 554.5 566.8 495.1 598.2 435.7 625.4 386.7 647.5 347.7 667.3 320.0 687.9 292.8 707.7 271.5 724.2 261.0 724.2 261.0 725.5 280.5 719.9 309.1 710.0 341.8 699.2 374.0 680.7 414.8 657.0 465.6 627.4 526.0 597.8 586.3 579.4 639.8 570.4 672.9 563.3 694.4 540.3 714.1 519.3 734.8 499.6 753.1 483.4 759.3 470.0 760.0Z"},"isl":{"roosevelt":"M631.4 528.0 638.5 531.6 662.1 487.5 655.0 483.9Z","governors":"M470.0 792.0 490.0 786.0 502.0 800.0 488.0 814.0 472.0 808.0Z","liberty":"M420.0 808.0 430.0 802.0 436.0 812.0 426.0 818.0Z","rikers":"M752.0 304.0 778.0 298.0 788.0 310.0 768.0 320.0 750.0 316.0Z"},"cp":"M594.5 471.5 630.3 489.7 669.6 409.2 636.5 392.3Z","streets":{"manhattan":"M652 70L283 734M675 82L306 747M697 95L329 760M720 108L352 772M743 120L374 785M765 133L397 798M788 145L420 810M811 158L443 823M834 171L465 835M856 183L488 848M879 196L511 861M652 70L897 206M647 79L892 214M642 87L887 223M637 96L882 232M632 105L877 241M628 114L872 249M623 122L868 258M618 131L863 267M613 140L858 275M608 148L853 284M603 157L848 293M598 166L843 302M594 175L838 310M589 183L834 319M584 192L829 328M579 201L824 337M574 210L819 345M569 218L814 354M565 227L809 363M560 236L805 372M555 245L800 380M550 253L795 389M545 262L790 398M540 271L785 407M535 280L780 415M531 288L775 424M526 297L771 433M521 306L766 442M516 315L761 450M511 323L756 459M506 332L751 468M501 341L746 477M497 350L742 485M492 358L737 494M487 367L732 503M482 376L727 512M477 385L722 520M472 393L717 529M468 402L712 538M463 411L708 547M458 420L703 555M453 428L698 564M448 437L693 573M443 446L688 582M438 455L683 590M434 463L679 599M429 472L674 608M424 481L669 617M419 490L664 625M414 498L659 634M409 507L654 643M405 516L649 652M400 525L645 660M395 533L640 669M390 542L635 678M385 551L630 687M380 560L625 695M375 568L620 704M371 577L615 713M366 586L611 722M361 595L606 730M356 603L601 739M351 612L596 748M346 621L591 757M342 630L586 765M337 638L582 774M332 647L577 783M327 656L572 792M322 665L567 800M317 673L562 809M312 682L557 818M308 691L552 826M303 699L548 835M298 708L543 844M293 717L538 853M288 726L533 861M283 734L528 870","bronx":"M644 -32L599 285M660 -30L615 287M676 -28L631 289M691 -25L647 291M707 -23L663 294M723 -21L679 296M739 -19L694 298M755 -17L710 300M771 -14L726 303M787 -12L742 305M802 -10L758 307M818 -8L774 309M834 -5L790 312M850 -3L805 314M866 -1L821 316M882 1L837 318M897 4L853 320M913 6L869 323M929 8L885 325M945 10L900 327M961 12L916 329M977 15L932 332M644 -32L981 15M642 -20L979 27M641 -8L977 39M639 4L976 51M637 15L974 63M636 27L972 75M634 39L971 87M632 51L969 98M631 63L967 110M629 75L966 122M627 87L964 134M626 99L962 146M624 110L961 158M622 122L959 170M621 134L957 182M619 146L956 193M617 158L954 205M616 170L952 217M614 182L951 229M612 194L949 241M611 206L947 253M609 217L946 265M607 229L944 277M606 241L942 289M604 253L941 300M602 265L939 312M601 277L937 324","queens":"M556 316L629 831M574 313L646 828M592 311L664 826M610 308L682 823M627 306L700 821M645 303L718 818M663 301L735 816M681 298L753 813M699 296L771 811M717 293L789 808M734 291L807 806M752 288L825 803M770 286L842 801M788 283L860 798M806 281L878 796M824 278L896 793M841 276L914 791M859 273L932 788M877 271L949 786M895 268L967 783M913 266L985 781M930 263L1003 778M948 261L1021 776M966 258L1038 773M984 256L1056 771M1002 253L1074 768M1020 251L1092 766M556 316L1031 249M558 330L1033 263M560 344L1035 277M562 358L1037 291M564 371L1039 305M566 385L1041 318M568 399L1043 332M570 413L1045 346M572 427L1047 360M574 441L1049 374M576 455L1051 388M578 468L1053 402M580 482L1055 415M581 496L1057 429M583 510L1059 443M585 524L1061 457M587 538L1063 471M589 552L1065 485M591 565L1067 499M593 579L1068 513M595 593L1070 526M597 607L1072 540M599 621L1074 554M601 635L1076 568M603 649L1078 582M605 663L1080 596M607 676L1082 610M609 690L1084 623M611 704L1086 637M613 718L1088 651M615 732L1090 665M617 746L1092 679M619 760L1094 693M620 773L1096 707M622 787L1098 720M624 801L1100 734M626 815L1102 748M628 829L1104 762","brooklyn":"M514 588L418 976M531 592L434 980M547 596L451 984M564 600L467 988M580 604L484 992M597 608L500 996M613 612L517 1000M630 616L533 1004M646 620L550 1009M663 625L566 1013M679 629L583 1017M696 633L599 1021M712 637L615 1025M729 641L632 1029M745 645L648 1033M762 649L665 1037M778 653L681 1041M795 657L698 1046M811 662L714 1050M828 666L731 1054M844 670L747 1058M861 674L764 1062M877 678L780 1066M894 682L797 1070M514 588L902 684M511 600L899 697M508 613L896 710M505 625L893 722M502 638L890 735M499 651L887 747M495 663L884 760M492 676L880 773M489 688L877 785M486 701L874 798M483 714L871 810M480 726L868 823M477 739L865 836M473 752L862 848M470 764L858 861M467 777L855 874M464 789L852 886M461 802L849 899M458 815L846 911M455 827L843 924M451 840L840 937M448 852L836 949M445 865L833 962M442 878L830 974M439 890L827 987M436 903L824 1000M433 916L821 1012M429 928L818 1025M426 941L814 1038M423 953L811 1050M420 966L808 1063","staten":"M196 711L101 974M217 718L121 981M238 726L142 989M258 733L163 996M279 741L183 1004M300 748L204 1011M320 756L225 1019M341 763L245 1026M362 771L266 1034M382 778L287 1041M403 786L307 1049M424 793L328 1056M444 801L349 1064M196 711L459 806M189 729L453 825M183 748L446 844M176 767L439 863M169 786L432 882M162 805L425 900M155 823L418 919M148 842L412 938M142 861L405 957M135 880L398 975M128 898L391 994M121 917L384 1013M114 936L377 1032M107 955L371 1051M101 974L364 1069"},"avenues":"M483 735L719 271M532 603L692 307M550 644L694 340","bridges":"M506 747L516 764M528 727L543 741M559 698L578 708M627 526L645 535M688 293L668 283M706 353L717 358","pts":{"midtown":[594,528],"hellskitchen":[564,519],"harlem":[673,361],"village":[518,659],"downtown":[485,730],"brooklyn":[650,830],"queens":[820,520],"bronx":[790,150],"staten":[290,900],"isole":[486,800],"tower":[597,511],"baxter":[618,502],"sanctum":[504,652],"forest":[860,610],"raft":[770,309],"cp":[633,441]}};
+/* ============ THE PULSE · dati del prototipo ============ */
+const LV = ["", "Strada", "Città", "Nazione", "Mondo", "Cosmo"];
+
+const TICKER = [
+  "Ordinanza 77: dal 1° gennaio registrazione obbligatoria per ogni individuo potenziato che opera nei cinque distretti",
+  "Il Raft conferma: nove evasi del Blackout ancora in libertà",
+  "Fisk Renewal acquista altri tre isolati a Hell's Kitchen. Il Comune ringrazia",
+  "Linea 7 sospesa tra Queensboro Plaza e 74th Street per «perdita di liquido non identificato»",
+  "Avvistamento confermato: l'Uomo Ragno sopra il Queensboro Bridge alle 23:12",
+  "Damage Control: rimosse 41 tonnellate di detriti dal Blackout di ottobre",
+  "Jameson: «Trenta nomi, trenta maschere. Il conto alla rovescia è cominciato»",
+  "Meteo: pioggia mista a neve su Manhattan dopo mezzanotte, vento da nord-ovest"
+];
+
+const FEED = [
+  { lv: 2, z: "hellskitchen", t: "Scontro sui tetti della 47esima", where: "Hell's Kitchen", ago: "4 min fa", eyes: 1284, img: "1606022831434-91293aebf25a" },
+  { lv: 3, z: "queens", t: "Sostanza nera sui binari della linea 7", where: "Queens · 74th St", ago: "11 min fa", eyes: 3411, img: "1643650610254-d6c2cf74e813" },
+  { lv: 3, z: "village", t: "Campane fuori orario a Mott Street", where: "Chinatown", ago: "26 min fa", eyes: 642, img: "1523970887933-5b08c586ad76" }
+];
+
+/* Le otto zone di gioco: ognuna è una sezione del forum */
+const ZONES = [
+  { id: "midtown", name: "Midtown e Times Square", short: "Midtown", area: "Manhattan", lv: 2, img: "1508849789987-4e5333c12b78", coord: "40.7580° N · 73.9855° W", pins: ["midtown"],
+    d: "Insegne accese anche durante il Blackout, grazie ai generatori della Torre. Qui la città si mette in mostra: turisti, telecamere ovunque, la redazione del Daily Bugle e l'ombra lunga della Avengers Tower.",
+    ctl: [["Avengers", 34, "#eeece6"], ["Damage Control", 30, "#ffd21f"], ["Daily Bugle", 20, "#ff2b2b"], ["Nessuno", 16, "#3a3a40"]],
+    places: [["Avengers Tower", "Le luci dell'ultimo piano non si spengono mai. Nessuno risponde al citofono da settimane."], ["Baxter Building", "I Fantastici Quattro sono ancora in città. Più o meno: dipende da quale dimensione intendete."], ["Redazione del Daily Bugle", "Trentanovesimo piano. Caffè pessimo, scrivanie in fila, una porta di vetro con un nome sopra."], ["Grand Central", "Il ventre della città. Chi vuole sparire passa di qui, e quasi sempre ci riesce."]],
+    rumors: [["Qualcuno ha visto un'armatura rossa e oro sopra la 42esima alle quattro del mattino. Gli Avengers non commentano.", 312], ["Damage Control assume. Pagano bene e non fanno domande. O meglio: le fanno a voi, dopo.", 188], ["Al Bugle dicono che Jameson tenga in cassaforte un dossier con trenta nomi veri. Pronto per il 1° gennaio.", 540]],
+    npcs: [["J. Jonah Jameson", "Editore, Daily Bugle"], ["Anne-Marie Hoag", "Direttrice, Damage Control"], ["Robbie Robertson", "Caporedattore, Daily Bugle"]],
+    scenes: [["Il cartellone che parla", "Città", "Un maxischermo di Times Square trasmette nomi e indirizzi. Uno alla volta. Il prossimo potrebbe essere il tuo.", ["SM", "JJ", "+2"], "12 min", 14], ["Colloquio di lavoro al Bugle", "Strada", "Robertson cerca un fotografo. Jameson cerca un capro espiatorio. Tu cerchi l'affitto.", ["PP", "RR"], "1 h", 6], ["Ascensore bloccato alla Baxter", "Città", "Trentadue piani, sei persone, una cabina che continua a salire oltre il tetto.", ["SS", "KB", "+1"], "ieri", 22]],
+    clock: ["La lista di Jameson", 3, 6, "Ogni segmento è un nome pubblicato. A sei, la lista esce in prima pagina."] },
+  { id: "hellskitchen", name: "Hell's Kitchen", short: "Hell's Kitchen", area: "Manhattan", lv: 2, img: "1571366657764-16ca342d3284", coord: "40.7638° N · 73.9918° W", pins: ["hellskitchen"],
+    d: "Il quartiere che ha resistito al buio con le proprie mani. Ora i cantieri della Fisk Renewal sono ovunque, e chi rifiuta di vendere ha smesso di uscire la sera.",
+    ctl: [["Fisk Renewal", 46, "#ff2b2b"], ["Vigilanti", 24, "#eeece6"], ["NYPD · Unità 77", 18, "#ffd21f"], ["Gang locali", 12, "#3a3a40"]],
+    places: [["Nelson & Murdock", "Studio legale al terzo piano, senza ascensore. Clienti che pagano in torte, quando pagano."], ["Josie's", "Il bar dove nessuno ricorda niente. Il vetro della finestra è stato sostituito undici volte."], ["Fogwell's Gym", "Palestra di boxe chiusa da anni. Eppure, di notte, la luce del ring è accesa."], ["Molo 50", "Container che arrivano senza bolla di carico. Gru che si muovono a luci spente."]],
+    rumors: [["La Fisk Renewal offre il doppio del valore per gli appartamenti sulla 48esima. Chi ha detto no ha avuto un incendio.", 421], ["Il diavolo è tornato sui tetti. Mio cugino giura che non si è nemmeno girato a guardarlo.", 276], ["Turk vende di nuovo armi dal retro della lavanderia. Armi strane, che ronzano quando le tocchi.", 97]],
+    npcs: [["Wilson Fisk", "Filantropo, Fisk Renewal"], ["Turk Barrett", "Intermediario, a pagamento"], ["Padre Paul Lantom", "Parroco, Clinton Church"]],
+    scenes: [["Un incendio sulla 48esima", "Città", "Tre famiglie, un palazzo, una tanica di benzina dimenticata vicino al contatore. Qualcuno l'ha lasciata lì apposta.", ["DD", "JJ"], "ieri", 31], ["Josie's, ore 2:00", "Strada", "Un uomo con un cappotto troppo costoso per questo bar chiede di Matt Murdock.", ["DD", "FN", "+1"], "8 min", 9], ["Udienza preliminare: il caso Delgado", "Strada", "Il cliente è innocente. Le prove dicono il contrario. Le prove le ha portate l'Unità 77.", ["DD", "KP"], "3 g", 18]],
+    clock: ["Il Rinascimento di Fisk", 5, 8, "A otto segmenti Hell's Kitchen è sua: la polizia smette di rispondere e gli affitti raddoppiano."] },
+  { id: "harlem", name: "Harlem e Upper Manhattan", short: "Harlem", area: "Manhattan", lv: 1, img: "1542389134-ee23a1aa8e71", coord: "40.8116° N · 73.9465° W", pins: ["harlem"],
+    d: "Harlem ha un eroe che non ha mai chiesto di esserlo e una consigliera comunale che vorrebbe registrarlo. A Sugar Hill si parla di lui come di un vicino di casa: con rispetto, e con un po' di paura.",
+    ctl: [["Luke Cage e amici", 40, "#eeece6"], ["Mariah Dillard", 32, "#ff2b2b"], ["NYPD", 16, "#ffd21f"], ["Nessuno", 12, "#3a3a40"]],
+    places: [["Harlem's Paradise", "Il locale dove si decidono le elezioni, tra un set di jazz e l'altro."], ["Il barbiere di Pop", "Zona neutrale per tradizione. Chi tira fuori una pistola qui dentro non trova più un barbiere in tutta la città."], ["Sugar Hill", "Brownstone, scale di pietra, segreti di famiglia che valgono più delle case."], ["Washington Heights", "Dove finisce la mappa della polizia e comincia quella dei vicini."]],
+    rumors: [["Mariah Dillard ha votato sì all'Ordinanza 77. Dicono per proteggere il quartiere. Dicono.", 388], ["Proiettili che non lo scalfiscono. Ma qualcuno, in un capannone a nord, ne sta producendo di nuovi.", 241], ["Misty Knight ha chiesto il trasferimento all'Unità 77. Nessuno capisce da che parte stia.", 156]],
+    npcs: [["Mariah Dillard", "Consigliera comunale"], ["Misty Knight", "Detective, NYPD"], ["Claire Temple", "Infermiera, Metro-General"]],
+    scenes: [["Il barbiere chiude alle otto", "Strada", "Un ragazzo entra di corsa e si nasconde sotto la poltrona. Fuori, due auto senza targa.", ["LC", "CT"], "40 min", 11], ["Proiettili Judas", "Città", "Un carico intercettato al porto contiene munizioni con un marchio che non dovrebbe più esistere.", ["LC", "MK", "+1"], "2 g", 17], ["Comizio a Marcus Garvey Park", "Strada", "Dillard parla di sicurezza. La folla vuole sentire un altro nome.", ["LC"], "4 g", 5]] },
+  { id: "village", name: "Greenwich Village e Downtown", short: "Village e Downtown", area: "Manhattan", lv: 3, img: "1547602044-adc6f6fa3c25", coord: "40.7336° N · 74.0027° W", pins: ["village", "downtown"],
+    d: "Le strade storte del Village nascondono un portone al 177A di Bleecker Street che non tutti riescono a vedere. Più a sud, a Chinatown, le campane di un tempio suonano a ore sbagliate.",
+    ctl: [["Arti mistiche", 30, "#b07cff"], ["La Mano", 30, "#ff2b2b"], ["Rand Enterprises", 22, "#ffd21f"], ["Nessuno", 18, "#3a3a40"]],
+    places: [["Sanctum Sanctorum", "177A Bleecker Street. Le finestre cambiano forma quando non le guardi."], ["Mott Street", "Ristoranti che chiudono e riaprono con lo stesso nome e proprietari diversi."], ["Empire State University", "Laboratori aperti tutta la notte, borse di studio pagate da sponsor senza nome."], ["Financial District", "La torre della Rand Enterprises, dove un consiglio d'amministrazione decide il destino di un monastero sulle montagne."]],
+    rumors: [["Durante il Blackout il Sanctum era l'unico edificio con le finestre accese. E non era luce elettrica.", 602], ["La Mano compra ristoranti a Chinatown. Paga in contanti e in oro che nessuno sa datare.", 344], ["All'Empire State University un professore di genetica è sparito con i suoi tre studenti migliori.", 129]],
+    npcs: [["Wong", "Bibliotecario, Sanctum Sanctorum"], ["Madame Gao", "La Mano"], ["Colleen Wing", "Insegnante di arti marziali"]],
+    scenes: [["Le campane di Mott Street", "Nazione", "Ogni rintocco fuori orario coincide con una scomparsa. Siamo a sei.", ["IF", "CW", "+2"], "26 min", 24], ["Una porta su Bleecker", "Mondo", "La porta del Sanctum si apre da sola. Dall'altra parte non c'è un corridoio.", ["DS", "WG"], "5 h", 12], ["Consiglio straordinario", "Strada", "Votazione a porte chiuse alla Rand Enterprises. Danny Rand non è invitato.", ["IF"], "2 g", 7]],
+    clock: ["Le campane di Mott Street", 3, 6, "A sei segmenti La Mano completa il rituale sotto Chinatown. Nessuno sa a cosa serva."] },
+  { id: "brooklyn", name: "Brooklyn", short: "Brooklyn", area: "Gli altri distretti", lv: 1, img: "1780587449746-57b764be6b37", coord: "40.6782° N · 73.9442° W", pins: ["brooklyn"],
+    d: "Da Red Hook a Bed-Stuy, Brooklyn ha attraversato il Blackout con i generatori dei vicini e le grigliate in strada. Ma ai moli di Red Hook le gru si sono mosse per tre notti di fila, a luci spente.",
+    ctl: [["Maggia", 34, "#ff2b2b"], ["Comunità di quartiere", 30, "#eeece6"], ["NYPD", 20, "#ffd21f"], ["Nessuno", 16, "#3a3a40"]],
+    places: [["Moli di Red Hook", "Gru, magazzini, un bar di pescatori dove si parla solo italiano e russo."], ["Brooklyn Navy Yard", "Un hangar che risulta vuoto da quarant'anni consuma più corrente di un ospedale."], ["Bed-Stuy", "Palazzine in mattoni, tetti piatti, perfetti per correre e per guardare."], ["Coney Island", "Il luna park d'inverno: giostre ferme, insegne spente, porte sul retro aperte."]],
+    rumors: [["Al Navy Yard c'è un hangar vuoto da quarant'anni. Consuma più elettricità del Brooklyn Hospital.", 214], ["Un ragazzo con la maschera e una felpa nera salta tra i tetti di Bed-Stuy. Non è quello del Queens.", 467], ["La Maggia ha riaperto le bische sul lungomare di Coney Island.", 88]],
+    npcs: [["Hammerhead", "Capo, Maggia"], ["Jefferson Davis", "Agente, NYPD"], ["Kate Bishop", "Avvistata spesso, mai fermata"]],
+    scenes: [["Gru a luci spente", "Città", "Tre notti, tre container. Il quarto arriva stanotte.", ["KB", "+1"], "1 h", 8], ["Bed-Stuy, tetto della 9", "Strada", "Due maschere, un tetto solo, nessuna voglia di presentarsi.", ["MM", "SM"], "6 h", 15], ["La bisca di Coney Island", "Strada", "Un tavolo di poker dove si punta con favori, non con fiches.", ["BC", "HH"], "3 g", 10]] },
+  { id: "queens", name: "Queens", short: "Queens", area: "Gli altri distretti", lv: 3, img: "1636417372074-1cb593fb9c38", coord: "40.7282° N · 73.7949° W", pins: ["queens"],
+    d: "Il distretto più vario della città è anche quello che si lamenta di meno. Forest Hills, Astoria, Flushing: villette, metropolitana sopraelevata e, da ottobre, una sostanza nera che cola dai condotti della linea 7.",
+    ctl: [["Sconosciuto", 38, "#b07cff"], ["Oscorp", 24, "#ff2b2b"], ["Comunità di quartiere", 22, "#eeece6"], ["NYPD", 16, "#ffd21f"]],
+    places: [["Forest Hills", "Villette con il prato, zie che preparano il plumcake, nipoti che rientrano dalla finestra."], ["Flushing Meadows", "L'Unisphere, i resti di una fiera del futuro e un sottosuolo che nessuno ha mai mappato."], ["Astoria", "Un capannone Oscorp senza insegna. Solo guardie e camion frigorifero."], ["Linea 7 sopraelevata", "Il treno che taglia il distretto. Da ottobre lascia una scia nera sui binari."]],
+    rumors: [["Alla fermata di 74th Street un senzatetto giura che l'ombra di un treno gli abbia parlato.", 531], ["L'Uomo Ragno non si vede da quattro giorni. Il Bugle dice che si nasconde. Mia nonna dice che studia.", 702], ["Oscorp ha comprato un capannone ad Astoria. Nessun cartello, solo guardie.", 143]],
+    npcs: [["May Parker", "Volontaria, F.E.A.S.T."], ["Ned Leeds", "Reporter, Daily Bugle"], ["Norman Osborn", "Amministratore, Oscorp"]],
+    scenes: [["Linea 7, ultima corsa", "Nazione", "Il treno delle 2:14 non è mai arrivato a Flushing. Il conducente sì, ma non ricorda niente.", ["SM", "+2"], "11 min", 20], ["Raccolta fondi F.E.A.S.T.", "Strada", "Una cena di beneficenza, un ospite d'onore troppo generoso, un buffet troppo silenzioso.", ["PP", "MP"], "1 g", 9], ["Capannone Oscorp", "Città", "Entrare è facile. Il problema è quello che c'è nelle celle frigorifere.", ["SM", "BC"], "3 g", 16]],
+    clock: ["Nero nella linea 7", 2, 8, "Ogni segmento è una stazione contaminata. A otto, la cosa nei tunnel trova un ospite."] },
+  { id: "bronx", name: "Bronx e Staten Island", short: "Bronx e Staten Island", area: "Gli altri distretti", lv: 1, img: "1673349591415-867e93f1df50", coord: "40.8448° N · 73.8648° W", pins: ["bronx", "staten"],
+    d: "Hunts Point si sveglia alle tre del mattino con i camion del mercato. Staten Island guarda tutto dall'altra parte della baia e, dopo il Blackout, ha fermato il traghetto per due giorni.",
+    ctl: [["Tombstone", 36, "#ff2b2b"], ["Il Punitore", 18, "#eeece6"], ["NYPD · Unità 77", 26, "#ffd21f"], ["Nessuno", 20, "#3a3a40"]],
+    places: [["Hunts Point", "Il mercato all'ingrosso più grande della città. Si compra di tutto, se sai a chi chiedere."], ["Yankee Stadium", "Il parcheggio est è diventato un deposito di mezzi blindati dell'Unità 77."], ["Traghetto di Staten Island", "Gratuito, sempre in orario, perfetto per sparire in mezzo ai pendolari."], ["Fresh Kills", "La vecchia discarica diventata parco. D'inverno gli alberi non perdono le foglie."]],
+    rumors: [["Al mercato di Hunts Point un tizio compra pezzi di armature Stark. Paga molto bene.", 230], ["Un furgone nero con un teschio sul cofano. Tre spacciatori in meno a Mott Haven.", 612], ["A Fresh Kills crescono alberi che d'inverno non perdono le foglie.", 74]],
+    npcs: [["Tombstone", "Boss, South Bronx"], ["Yuri Watanabe", "Capitano, Unità 77"], ["Microchip", "Fornitore, senza indirizzo"]],
+    scenes: [["Il mercato delle tre", "Strada", "Un furgone frigorifero, una consegna sbagliata, un pacco che si muove.", ["FC"], "2 h", 6], ["Un furgone nero a Mott Haven", "Città", "L'Unità 77 ha un nome e un indirizzo. Il Punitore li ha da due giorni.", ["FC", "YW"], "1 g", 13], ["Fresh Kills, sentiero chiuso", "Città", "Il parco è recintato da Damage Control. Gli alberi, dicono, si spostano.", ["DS"], "5 g", 4]] },
+  { id: "isole", name: "Isole e acque", short: "Isole e acque", area: "Gli altri distretti", lv: 3, img: "1565475513174-ee28acb883ef", coord: "40.6892° N · 74.0445° W", pins: ["isole"],
+    d: "Liberty, Ellis, Governors, Roosevelt e, dove le mappe turistiche non arrivano, il Raft: il carcere di massima sicurezza per detenuti potenziati. Durante il Blackout le porte si sono aperte da sole. Dodici non sono rientrati.",
+    ctl: [["S.H.I.E.L.D.", 34, "#eeece6"], ["Damage Control", 26, "#ffd21f"], ["Evasi del Raft", 24, "#ff2b2b"], ["Ignoto", 16, "#b07cff"]],
+    places: [["Il Raft", "Massima sicurezza, minima trasparenza. Tre guardie hanno chiesto il trasferimento dopo il Blackout."], ["Governors Island", "Deposito 9 di Damage Control: i rottami del Blackout. Qualcuno, dentro, si muove ancora."], ["Roosevelt Island", "La funivia, l'ospedale abbandonato, un molo senza luci che si anima ogni giovedì."], ["Liberty Island", "La statua guarda a sud-est. Da ottobre, la torcia resta accesa anche quando la spengono."]],
+    rumors: [["Il Raft è di nuovo operativo. Ma le guardie del turno di notte dicono che le celle vuote parlano.", 489], ["Governors Island: Damage Control ci porta i rottami del Blackout. E qualcosa che si muove ancora.", 351], ["Sotto la funivia di Roosevelt Island un'imbarcazione senza luci attracca ogni giovedì.", 122]],
+    npcs: [["Maria Hill", "Vicedirettrice, S.H.I.E.L.D."], ["Namor", "Avvistato nella baia"], ["Elettro", "Evaso, ricercato"]],
+    scenes: [["Il Raft, ala B", "Mondo", "La ricostruzione delle 72 ore del Blackout, cella per cella. Le registrazioni sono state cancellate. Quasi tutte.", ["MH", "+3"], "3 h", 27], ["Un'ombra nella baia", "Nazione", "Un sottomarino senza bandiera chiede asilo. Solo a voce, solo a voi.", ["NM"], "2 g", 8], ["Deposito 9", "Città", "Inventario dei rottami. Uno dei pezzi ha cambiato posto da solo.", ["AH", "KB"], "4 g", 11]] }
+];
+const ZBY = Object.fromEntries(ZONES.map(z => [z.id, z]));
+
+/* Punti di riferimento (solo indicativi, non sezioni) */
+const POI = [
+  ["tower", "Avengers Tower"], ["baxter", "Baxter Building"], ["sanctum", "Sanctum Sanctorum"], ["forest", "Forest Hills"], ["raft", "Il Raft"], ["cp", "Central Park"]
+];
+
+/* Orologi di città (fronti di minaccia) */
+const CLOCKS = [
+  { fac: "Fisk Renewal · Hell's Kitchen", t: "Il Rinascimento di Fisk", n: 8, f: 5, img: "1788820194578-6391ad798609",
+    d: "Wilson Fisk compra il quartiere un isolato alla volta, con la benedizione del Comune e dei fotografi. A otto segmenti Hell's Kitchen è sua.",
+    stop: ["Prove dei roghi sulla 48esima", "Un testimone protetto fino al processo", "Un voto contrario in consiglio comunale"], last: "2 giorni fa" },
+  { fac: "La Mano · Chinatown", t: "Le campane di Mott Street", n: 6, f: 3, img: "1523970887933-5b08c586ad76",
+    d: "Ogni rintocco fuori orario coincide con una scomparsa. Sotto i ristoranti di Mott Street si scava da settimane.",
+    stop: ["Trovare l'ingresso dei tunnel", "Riportare a casa uno degli scomparsi", "Interrompere il rintocco"], last: "ieri" },
+  { fac: "Sconosciuto · Queens", t: "Nero nella linea 7", n: 8, f: 2, img: "1643650610254-d6c2cf74e813",
+    d: "Una sostanza nera cola dai condotti della sopraelevata. Si muove contro gravità e reagisce al suono dei treni.",
+    stop: ["Un campione analizzato da un genio", "Chiudere una stazione con le buone", "Scoprire chi l'ha portata qui"], last: "6 giorni fa" },
+  { fac: "Hydra · Unità 77", t: "Teste nascoste", n: 8, f: 4, img: "1606022831434-91293aebf25a",
+    d: "Due agenti della nuova Unità 77 hanno lo stesso tatuaggio sotto il cinturino dell'orologio. L'Ordinanza è il loro registro.",
+    stop: ["Smascherare un agente in pubblico", "Rubare il database delle registrazioni", "Convincere Misty Knight"], last: "3 giorni fa" }
+];
+
+/* Avvistati: personaggi canon */
+const SIGHT = [
+  { c: "Daredevil", id: "Matt Murdock", z: "Hell's Kitchen", seen: "Tetti della 47esima, 02:14", st: "play", fama: 0, img: "1706091673677-00874d643d6e", arch: "Vigilante" },
+  { c: "L'Uomo Ragno", id: "Peter Parker", z: "Queens", seen: "Sopra la linea 7, 23:12", st: "free", fama: -2, img: "1561833726-f7edc0273b68", arch: "Genio" },
+  { c: "Jessica Jones", id: "Jessica Jones", z: "Hell's Kitchen", seen: "Alias Investigations, finestra rotta", st: "free", fama: -1, img: "1631521835033-612c70a7b794", arch: "Colosso" },
+  { c: "Luke Cage", id: "Carl Lucas", z: "Harlem", seen: "Barbiere di Pop, 19:40", st: "free", fama: 2, img: "1637059880830-59a90102de77", arch: "Colosso" },
+  { c: "Pugno d'Acciaio", id: "Danny Rand", z: "Chinatown", seen: "Mott Street, 01:05", st: "free", fama: 1, img: "1559654189-342d45b54b1e", arch: "Mistico" },
+  { c: "Il Punitore", id: "Frank Castle", z: "Bronx", seen: "Mott Haven, furgone nero", st: "want", fama: -3, img: "1619390613210-3199cdfeed28", arch: "Vigilante" },
+  { c: "Gatta Nera", id: "Felicia Hardy", z: "Midtown", seen: "Terrazza di un attico, 03:30", st: "free", fama: -1, img: "1607459731846-449736ccc4f5", arch: "Ombra" },
+  { c: "Moon Knight", id: "Marc Spector", z: "Midtown", seen: "Sotto la luna, Central Park", st: "free", fama: -2, img: "1570216601541-fa11cfaf03e5", arch: "Vigilante" },
+  { c: "Occhio di Falco", id: "Kate Bishop", z: "Brooklyn", seen: "Gru del molo di Red Hook", st: "free", fama: 1, img: "1642271040896-1c0ad5ecf785", arch: "Agente" },
+  { c: "Doctor Strange", id: "Stephen Strange", z: "Village", seen: "177A Bleecker St, finestra", st: "free", fama: 1, img: "1415889455891-23bbf19ee5c7", arch: "Mistico" }
+];
+
+const POLL = [["Luke Cage", 71], ["Occhio di Falco", 64], ["Pugno d'Acciaio", 58], ["Daredevil", 49], ["L'Uomo Ragno", 38], ["Il Punitore", 22]];
+
+/* I Dodici del Raft */
+const RAFT = [
+  ["Elettro", "Max Dillon", 1, 2, "$400.000", "Sottostazione Con Ed, Hunts Point. Spegnete le luci, non accendetele."],
+  ["Rhino", "Aleksei Sytsevich", 0, 2, "", "Fermato sul Brooklyn Bridge il 21 ottobre."],
+  ["Bullseye", "Identità incerta", 1, 1, "$500.000", "Non lancia mai due volte. Avvicinarsi solo in gruppo."],
+  ["Typhoid Mary", "Mary Walker", 1, 1, "$200.000", "Due personalità, nessuna amichevole. Vista a Hell's Kitchen."],
+  ["Scorpione", "Mac Gargan", 0, 2, "", "Catturato in un parcheggio del Queens il 3 novembre."],
+  ["Shocker", "Herman Schultz", 1, 1, "$150.000", "Due rapine in banca a Flushing. Lascia crepe nei caveau."],
+  ["Mister Negative", "Martin Li", 1, 2, "$350.000", "Ha finanziato mense per i poveri. Ora finanzia altro."],
+  ["Crossbones", "Brock Rumlow", 1, 2, "$450.000", "Ex agente S.H.I.E.L.D. Possibili legami con l'Hydra."],
+  ["L'Uomo Porpora", "Zebediah Killgrave", 1, 2, "$600.000", "Non ascoltatelo. Non rispondetegli. Non obbedite."],
+  ["Mysterio", "Quentin Beck", 1, 2, "$300.000", "Avvistato in tre punti della città nello stesso minuto."],
+  ["Avvoltoio", "Adrian Toomes", 0, 2, "", "Abbattuto sopra il Navy Yard il 9 novembre."],
+  ["Whiplash", "Mark Scarlotti", 1, 1, "$180.000", "Lavora su commissione. Le fruste tagliano l'acciaio."]
+];
+
+const SCANNER = [
+  ["10-13", "Agente a terra, W 47th e 10th Ave. Unità 77 in arrivo", "r"],
+  ["10-34", "Rissa in corso all'interno di Josie's. Nessun potenziato segnalato", ""],
+  ["AVV", "Sagoma sui cavi del Queensboro Bridge. Nessun intervento richiesto", "y"],
+  ["10-52", "Ambulanza a Mott St. Ferite da lama, armi antiche", "r"],
+  ["10-31", "Effrazione al Navy Yard, hangar 9. Allarme disattivato da remoto", ""],
+  ["D.C.", "Squadra 4 su Bleecker St. Anomalia gravitazionale in esaurimento", "v"],
+  ["10-85", "Blackout localizzato a Hunts Point, quattro isolati. Richiesti rinforzi", "y"],
+  ["10-13", "Contatto con individuo potenziato, linea 7. Sostanza nera sui binari", "r"],
+  ["U-77", "Fermo di individuo non registrato a Harlem. Rilasciato su cauzione", ""],
+  ["10-10", "Possibile reato al Molo 50. Container aperti, nessuno in vista", ""],
+  ["AVV", "Armatura in volo sopra la 42esima. Transponder spento", "y"],
+  ["10-54", "Incidente stradale su Canal St. Un'auto ripiegata a metà", ""],
+  ["S.H.I.", "Divieto di sorvolo sulla baia fino alle 06:00", "v"],
+  ["10-13", "Spari su Hunts Point Ave. Un testimone parla di un teschio bianco", "r"]
+];
+
+const CHANNELS = [
+  ["The Pulse", ["Redazione", "Ingresso", "Il Manuale", "Alleanze"], "#sistema"],
+  ["Dossier", ["Registro", "Schede approvate", "Schede in revisione", "Personaggi occupati", "Cercasi legami", "Risorse e tecnologia"], "#dossier"],
+  ["Basi", ["Torri e covi", "Vita privata", "Laboratori e infermerie", "Bacheca delle Allerte"], "#minacce"],
+  ["Allerte", ["Livello Strada", "Livello Città", "Livello Nazione", "Livello Mondo", "Livello Cosmo"], "#sistema"],
+  ["Manhattan", ["Midtown e Times Square", "Hell's Kitchen", "Harlem e Upper Manhattan", "Greenwich Village e Downtown"], "#mappa"],
+  ["Gli altri distretti", ["Brooklyn", "Queens", "Bronx e Staten Island", "Isole e acque"], "#mappa"],
+  ["Oltre New York", ["Stati Uniti", "Il resto del mondo", "Fuori dal pianeta"], ""],
+  ["Multiverso", ["Universi alternativi", "What If…", "Flashback e flashforward", "Crossover"], ""],
+  ["Fuori dal gioco", ["Off Topic", "Giochi e contest", "Archivio dei casi chiusi"], ""]
+];
+
+/* ============ sistema DOPPIA VITA ============ */
+const ACTIONS = {
+  "Azione": ["Colpire", "Muoversi", "Celarsi", "Distruggere"],
+  "Ingegno": ["Indagare", "Studiare", "Inventare", "Hackerare"],
+  "Cuore": ["Ispirare", "Convincere", "Contatti", "Intimidire"]
+};
+const ACT_D = {
+  Colpire: "combattere corpo a corpo o a distanza", Muoversi: "correre, saltare, arrampicarsi, guidare", Celarsi: "muoversi senza essere visti, pedinare", Distruggere: "sfondare, demolire, usare la forza bruta",
+  Indagare: "cercare indizi, interrogare la scena", Studiare: "conoscere, analizzare, leggere una persona", Inventare: "costruire, riparare, improvvisare tecnologia", Hackerare: "entrare in sistemi, reti, serrature elettroniche",
+  Ispirare: "guidare, rassicurare, dare coraggio", Convincere: "persuadere, mentire, negoziare", Contatti: "chiedere a chi conosci, trovare chi sa", Intimidire: "minacciare, fare paura, imporsi"
+};
+
+const CHAPTERS = [
+  ["Il tiro", "Tiri tanti d6 quanti sono i punti nell'azione e tieni il più alto. Nessun punto? Tiri 2d6 e tieni il più basso.", [["6", "successo pieno"], ["4–5", "successo con un prezzo"], ["1–3", "le cose vanno storte"], ["6+6", "critico: effetto aumentato"]]],
+  ["Posizione ed effetto", "Prima di ogni tiro si dichiara quanto è pericoloso (posizione) e quanto otterrai se va bene (effetto). La posizione decide il peso delle conseguenze.", [["Controllata", "puoi ritirarti"], ["Rischiosa", "il default di ogni notte"], ["Disperata", "segna esperienza, comunque vada"]]],
+  ["Le dodici azioni", "Tre attributi, quattro azioni ciascuno. Alla creazione distribuisci 11 punti: 3 vengono dall'archetipo, 8 sono a tua scelta. Massimo 3 per azione.", [["Azione", "Colpire, Muoversi, Celarsi, Distruggere"], ["Ingegno", "Indagare, Studiare, Inventare, Hackerare"], ["Cuore", "Ispirare, Convincere, Contatti, Intimidire"]]],
+  ["Poteri e Power Grid", "La Power Grid ufficiale (1–7 su sei voci) stabilisce il tuo Livello. I poteri non sono dadi: cambiano cosa puoi tentare e con quale posizione. Al massimo, costano stress.", [["Al massimo", "+1 effetto o +1d, 1 stress"], ["Contraccolpo", "con 1–3 il potere ti sfugge"], ["Limite", "se entra in gioco, segni esperienza"]]],
+  ["Stress e traumi", "Nove caselle di stress per spingersi, aiutare, resistere. Alla decima scatta un trauma. Al quarto trauma il personaggio appende la maschera.", [["Spingersi", "+1d o +1 effetto, 2 stress"], ["Resistere", "6 meno il dado più alto"], ["Traumi", "Ossessionato, Paranoico, Spezzato, Freddo, Spericolato, Instabile, Solitario, Vendicativo"]]],
+  ["Danni", "Tre livelli di danno, più il quarto che chiude la storia. Il costume conta come armatura: una casella per scena, due se è rinforzato.", [["1", "lieve: meno efficace"], ["2", "moderato: −1d"], ["3", "grave: serve aiuto"], ["4", "fatale"]]],
+  ["Esposizione e identità", "Ogni caso lascia tracce: video, testimoni, macerie. L'Esposizione sale da 0 a 9; a 9 si azzera e avanza l'orologio Identità (8 segmenti). Quando si riempie, qualcuno sa.", [["+1", "testimoni o telecamere"], ["+2", "danni seri o feriti"], ["+3", "diretta nazionale"], ["Sparire", "attività di vita privata per scendere"]]],
+  ["Fama e Ordinanza 77", "La Fama va da −3 (minaccia pubblica) a +3 (eroe di New York) e cambia con i casi, i testimoni e il Bugle. Registrarsi all'Ordinanza abbassa l'Esposizione, ma apre l'orologio Sorveglianza.", [["−3", "l'Unità 77 vi dà la caccia"], ["0", "sconosciuti"], ["+3", "i civili vi aiutano"]]],
+  ["Vita privata", "Tra un caso e l'altro ogni personaggio sceglie due attività. Chi trascura la propria vita civile per due casi di fila vede avanzare un orologio di crisi.", [["Recuperare", "curare i danni"], ["Sfogo", "scaricare lo stress"], ["Coltivare un legame", "riparare la vita civile"], ["Progetto", "un orologio a lungo termine"], ["Sparire", "ridurre l'Esposizione"], ["Allenarsi", "esperienza in un attributo"]]],
+  ["Squadre e fazioni", "Un gruppo di personaggi può fondare una squadra: una base, una rete di contatti, risorse comuni e un rapporto da −3 a +3 con ogni fazione della città.", [["Vigilanti", "Difensori di quartiere"], ["Ufficiali", "registrati e sorvegliati"], ["Rifugio", "mutanti, alieni, mistici"]]],
+  ["Orologi di città", "Le minacce avanzano da sole: ogni lunedì lo staff muove gli orologi, i vostri fallimenti li spingono avanti, le vostre vittorie li fermano o li rompono.", [["Lunedì", "turno di città"], ["Fallimento", "+1 o +2 segmenti"], ["Vittoria", "−1, −2 o l'orologio si spezza"]]],
+  ["Gioco su forum", "Ogni tiro si fa con il dado del forum e resta nel post. Lo staff o un narratore fissa posizione ed effetto; nelle scene libere i giocatori le concordano nel primo post.", [["Narratore", "allerte e casi ufficiali"], ["Auto-gestite", "vita privata e scene libere"], ["Turni", "72 ore per rispondere"]]]
+];
+
+const SCALE = [
+  [1, "Strada", "Un isolato, un quartiere, una notte. Pistole, coltelli, pugni.", "Daredevil contro Bullseye"],
+  [2, "Città", "Un distretto intero, un'organizzazione, la prima pagina.", "L'Uomo Ragno contro Rhino"],
+  [3, "Nazione", "Governi, eserciti, minacce che i telegiornali chiamano emergenza.", "S.H.I.E.L.D. contro Hydra"],
+  [4, "Mondo", "Il pianeta in bilico, gli Avengers chiamati in blocco.", "Avengers contro Ultron"],
+  [5, "Cosmo", "Divinità, stelle, l'esistenza stessa come posta in gioco.", "Tutti contro Galactus"]
+];
+
+const ARCH = [
+  ["Vigilante", "Combatte per strada, di notte, con quello che ha.", "Daredevil, Il Punitore, Moon Knight", "Colpire, Muoversi, Intimidire", ["Il diavolo del quartiere", "Testa dura", "Notte di caccia"]],
+  ["Genio", "Risolve i problemi costruendo la soluzione, spesso alle tre di notte.", "Iron Man, L'Uomo Ragno, Ironheart", "Inventare ×2, Studiare", ["Prototipo", "Ci avevo già pensato", "Laboratorio portatile"]],
+  ["Colosso", "Il corpo è il potere: forza, resistenza, pelle che non si buca.", "Luke Cage, Jessica Jones, She-Hulk", "Distruggere ×2, Intimidire", ["Pelle d'acciaio", "Lancio", "Muro"]],
+  ["Mutante", "Nato diverso, in una città che conta i diversi.", "Wolverine, Tempesta, Jubilee", "Muoversi, Celarsi, Contatti", ["Gene X", "Fratellanza", "Guarigione"]],
+  ["Mistico", "Vede porte dove gli altri vedono muri.", "Doctor Strange, Pugno d'Acciaio, Wong", "Studiare ×2, Ispirare", ["Rituale", "Chi", "Mani mistiche"]],
+  ["Agente", "Addestrato, armato, con un'organizzazione alle spalle. O alle calcagna.", "Vedova Nera, Occhio di Falco, Maria Hill", "Colpire, Hackerare, Convincere", ["Sempre un'uscita", "Mai senza", "Copertura"]],
+  ["Ombra", "Entra, prende, sparisce. Gli eroi la chiamano complice.", "Gatta Nera, Elektra, Prowler", "Celarsi ×2, Convincere", ["Sfortuna altrui", "Non c'ero", "Bersaglio facile"]],
+  ["Cosmico", "Viene da più lontano della mappa. Per ora abita qui.", "Capitan Marvel, Nova, Quasar", "Distruggere, Studiare, Ispirare", ["Volo", "Energia pura", "Fuori scala"]]
+];
+
+/* Scheda dimostrativa */
+const DOS = {
+  file: "PU-0417", code: "Daredevil", real: "Matthew Michael Murdock", img: "1706091673677-00874d643d6e",
+  info: [["Archetipo", "Vigilante"], ["Livello", "Strada"], ["Zona", "Hell's Kitchen"], ["Giocatore", "@esempio"], ["Prima segnalazione", "19 ottobre 2026"]],
+  grid: [["Intelligenza", 3], ["Forza", 3], ["Velocità", 2], ["Resistenza", 2], ["Proiezione d'energia", 1], ["Combattimento", 4]],
+  acts: { Colpire: 3, Muoversi: 2, Celarsi: 1, Distruggere: 0, Indagare: 1, Studiare: 1, Inventare: 0, Hackerare: 0, Ispirare: 0, Convincere: 2, Contatti: 0, Intimidire: 1 },
+  xp: { Azione: 3, Ingegno: 1, Cuore: 4 }, xpArch: 5,
+  stress: 3, trauma: ["Ossessionato"], esp: 4, idc: 2, fama: 0,
+  harm: [[3, "", "serve aiuto"], [2, "", "−1d"], [1, "Costole incrinate", "meno efficace"]],
+  powers: [
+    ["Senso radar", "Potere", "Percepisce l'ambiente a 360 gradi attraverso suono, vibrazioni e odori. Sente i battiti del cuore e capisce quando qualcuno mente.", "+1 effetto a Indagare, Studiare o Colpire al buio. Costa 1 stress.", "Rumori assordanti, sirene e odori forti lo accecano: posizione peggiore finché non si allontana."],
+    ["Riflessi sovrumani", "Potere", "Anni di addestramento con Stick, sopra sensi già fuori scala. Schiva quello che non può vedere.", "Ignora la penalità di posizione contro più avversari in mischia. Costa 1 stress.", "Le armi da fuoco a lunga distanza restano un problema serio."],
+    ["Il diavolo del quartiere", "Abilità · Vigilante", "La reputazione arriva prima di lui. A Hell's Kitchen i criminali di Livello Strada esitano.", "+1 effetto su Intimidire contro criminali di Livello Strada nella sua zona.", ""],
+    ["Testa dura", "Abilità · Vigilante", "Ha incassato più colpi di quanto un corpo umano dovrebbe.", "Una casella di armatura speciale contro danni da mischia, una volta per scena.", ""]
+  ],
+  credo: "Di giorno difendo la legge. Di notte difendo le persone che la legge si lascia alle spalle.",
+  vice: "Fede: la confessione del giovedì con padre Lantom.",
+  bonds: [["Foggy Nelson", "Socio e migliore amico", 2], ["Karen Page", "Amica, giornalista", 1], ["Padre Lantom", "Confessore", 2], ["Wilson Fisk", "Nemico giurato", -3]],
+  life: [["Nelson & Murdock", "Lo studio non paga l'affitto da due mesi", 3, 6], ["Karen sa?", "I sospetti di Karen sulla sua doppia vita", 2, 4]],
+  gear: [["Bastone da combattimento (si divide in due)", 1, 1], ["Costume rinforzato · armatura 1", 1, 1], ["Rampino integrato nel bastone", 1, 0], ["Telefono con lettore Braille", 0, 1], ["Kit di primo soccorso", 1, 0], ["Maschera di ricambio", 1, 0]],
+  load: 1,
+  diary: [["oggi", "Josie's, ore 2:00", "In corso", 1], ["ieri", "Un incendio sulla 48esima", "Conclusa · +2 Esp.", 0], ["12 dic", "Udienza preliminare: il caso Delgado", "Conclusa", 0], ["3 dic", "Il primo sì all'Ordinanza", "Conclusa · Fama −1", 0]]
+};
+
+/* ============ THE PULSE · motore del prototipo ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const U = (id, w = 900) => `https://images.unsplash.com/photo-${id}?w=${w}&q=72&auto=format&fit=crop`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NYF = new Intl.DateTimeFormat("it-IT", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+const NYD = new Intl.DateTimeFormat("it-IT", { timeZone: "America/New_York", day: "2-digit", month: "short", year: "numeric" });
+const nyTime = () => NYF.format(new Date());
+const fmt = n => n.toLocaleString("it-IT");
+
+function cctv(id, cam, cls = "", w = 700) {
+  return `<figure class="cctv ${cls}"><img src="${U(id, w)}" alt="" loading="lazy" onerror="this.style.opacity=0"><b class="bk"></b>
+  <div class="hd"><span class="rec"><i class="dot"></i>REC</span><span class="ts" data-ts>${nyTime()}</span><span class="cam">${cam}</span></div></figure>`;
+}
+/* orologio a segmenti in stile Forged in the Dark */
+function clockSVG(n, f, nx = true) {
+  const R = 50, r = 17, cx = 60, cy = 60, gap = 0.06;
+  let p = "";
+  for (let i = 0; i < n; i++) {
+    const a0 = -Math.PI / 2 + (i / n) * 2 * Math.PI + gap / 2, a1 = -Math.PI / 2 + ((i + 1) / n) * 2 * Math.PI - gap / 2;
+    const P = (a, rr) => `${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy + rr * Math.sin(a)).toFixed(2)}`;
+    const big = a1 - a0 > Math.PI ? 1 : 0;
+    const cls = i < f ? "f" : (nx && i === f ? "nx" : "");
+    p += `<path class="${cls}" d="M${P(a0, r)}L${P(a0, R)}A${R} ${R} 0 ${big} 1 ${P(a1, R)}L${P(a1, r)}A${r} ${r} 0 ${big} 0 ${P(a0, r)}Z"/>`;
+  }
+  return `<svg class="clock" viewBox="0 0 120 120">${p}<circle cx="60" cy="60" r="12"/></svg>`;
+}
+const meter = (v, n = 5) => `<div class="meter">${Array.from({ length: n }, (_, i) => `<i class="${i < v ? "f" : ""}"></i>`).join("")}</div>`;
+function fama(v) {
+  const col = v > 0 ? "#eeece6" : v < 0 ? "var(--red)" : "var(--tape)";
+  let c = "";
+  for (let i = -3; i <= 3; i++) {
+    const on = v === 0 ? i === 0 : (v > 0 ? i > 0 && i <= v : i < 0 && i >= v);
+    c += `<i class="${on ? "on" : ""} ${i === 0 ? "c" : ""}"></i>`;
+  }
+  return `<div class="fama" style="--fc:${col}">${c}</div><div class="fama-l"><span>Minaccia</span><span>Fama ${v > 0 ? "+" + v : v}</span><span>Eroe</span></div>`;
+}
+
+/* ---------- mappa di New York ---------- */
+function mapSVG() {
+  const L = MAP.land;
+  let s = `<svg viewBox="40 20 960 960" preserveAspectRatio="xMidYMid slice"><defs>`;
+  for (const k in L) s += `<clipPath id="cl-${k}"><path d="${L[k]}"/></clipPath>`;
+  s += `<pattern id="wv" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 9.5h10" stroke="#0d0d10" stroke-width="1"/></pattern></defs>`;
+  s += `<rect x="0" y="0" width="1000" height="1000" class="wat"/><rect x="0" y="0" width="1000" height="1000" fill="url(#wv)"/>`;
+  for (let i = 0; i <= 1000; i += 100) s += `<path class="grid-ln" d="M${i} 0V1000M0 ${i}H1000"/>`;
+  for (const k in L) s += `<path class="land ${k === "nj" || k === "li" ? "ext" : ""}" d="${L[k]}"/>`;
+  for (const k in MAP.isl) s += `<path class="land" d="${MAP.isl[k]}"/>`;
+  for (const k in MAP.streets) s += `<g clip-path="url(#cl-${k})"><path class="st" d="${MAP.streets[k]}"/></g>`;
+  s += `<path class="park" d="${MAP.cp}"/><g clip-path="url(#cl-manhattan)"><path class="av" d="${MAP.avenues}"/></g><path class="brg" d="${MAP.bridges}"/>`;
+  s += `<text class="wl" x="330" y="420" transform="rotate(-62 330 420)">Hudson River</text><text class="wl" x="640" y="620" transform="rotate(-62 640 620)">East River</text><text class="wl" x="360" y="770">Upper Bay</text><text class="wl" x="560" y="300" transform="rotate(-62 560 300)">Harlem River</text>`;
+  s += `<text class="bl" x="120" y="360">New Jersey</text><text class="bl" x="840" y="430">Queens</text><text class="bl" x="640" y="905">Brooklyn</text><text class="bl" x="760" y="70">The Bronx</text><text class="bl" x="150" y="975">Staten Island</text><text class="bl" x="525" y="430" transform="rotate(-62 525 430)">Manhattan</text>`;
+  for (const [k, name] of POI) {
+    const [x, y] = MAP.pts[k];
+    s += `<g class="poi" transform="translate(${x} ${y})"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)"/><text x="10" y="4">${esc(name)}</text></g>`;
+  }
+  for (const z of ZONES) for (const p of z.pins) {
+    const [x, y] = MAP.pts[p];
+    const left = p === "hellskitchen" || p === "village" || p === "downtown" || p === "isole" || p === "staten";
+    const tx = left ? -16 : 16, anc = left ? "end" : "start";
+    s += `<g class="pin lv${z.lv}" data-z="${z.id}" transform="translate(${x} ${y})"><circle class="hit" r="22"/><circle class="ring" r="9"/><circle class="ring b" r="9"/><circle class="core" r="7"/>
+    <text x="${tx}" y="-2" text-anchor="${anc}">${esc(p === "staten" ? "Staten Island" : p === "downtown" ? "Downtown" : z.short)}</text><text class="c" x="${tx}" y="12" text-anchor="${anc}">${LV[z.lv]} · ${z.scenes.length} scene</text></g>`;
+  }
+  return s + `</svg>`;
+}
+function zonePanel(z) {
+  const ctl = z.ctl.map(c => `<i style="width:${c[1]}%;background:${c[2]}"></i>`).join("");
+  const ctlL = z.ctl.map(c => `<span style="--c:${c[2]}">${esc(c[0])} ${c[1]}%</span>`).join("");
+  return `${cctv(z.img, `CAM ${String(ZONES.indexOf(z) + 3).padStart(2, "0")} · ${esc(z.name)}`, "", 900)}
+  <div class="zp-b lv${z.lv}">
+    <div><div class="area">${esc(z.area)} · Livello ${LV[z.lv]}</div><h3>${esc(z.name)}</h3></div>
+    <p class="d">${esc(z.d)}</p>
+    <div class="kv"><div><span>Minaccia</span>${meter(z.lv)}</div><div><span>Scene aperte</span><b>${z.scenes.length} · ${z.scenes.reduce((a, s) => a + s[5], 0)} risposte</b></div></div>
+    <div><div class="mini-h"><span>Chi tiene la zona</span></div><div class="ctl">${ctl}</div><div class="ctl-l">${ctlL}</div></div>
+    <div><div class="mini-h"><span>Scene in corso</span><span>Ultimo post</span></div>
+    ${z.scenes.map(s => `<a class="sc" href="#zona/${z.id}"><div><b>${esc(s[0])}</b><small>Livello ${s[1]} · ${s[3].length} partecipanti</small></div><em>${s[4]}</em></a>`).join("")}</div>
+    <a class="btn red" href="#zona/${z.id}">Entra in zona <span class="arr">→</span></a>
+  </div>`;
+}
+
+/* ---------- vista: LIVE ---------- */
+function vLive() {
+  return `
+  <section class="hero">
+    <div class="hero-bg"><img src="${U("1694665815989-235c2049ef73", 2200)}" alt="" onerror="this.style.opacity=0"></div>
+    <div class="frame"></div>
+    <div class="hud tl">40.7128° N · 74.0060° W<br>CAM 01 · Manhattan</div>
+    <div class="hud tr"><span class="rec"><i class="dot"></i>In diretta</span><br><span data-ts>${nyTime()}</span> EST</div>
+    <div class="w hero-in">
+      <div>
+        <div class="kick">New York · dopo il Blackout</div>
+        <h1><span class="l">Tre notti</span><span class="l">al buio.</span><span class="l"><em>Ora la città</em> <span class="r">vi guarda.</span></span></h1>
+        <p class="lede">The Pulse è l'app del Daily Bugle che segnala in tempo reale ogni avvistamento potenziato nei cinque distretti. Dal <b>1° gennaio</b> l'Ordinanza 77 vi chiede un nome, un volto, una firma. <b>Voi cosa scegliete?</b></p>
+        <div class="ctas"><a class="btn red" href="#mappa">Apri la mappa <span class="arr">→</span></a><a class="btn gh" href="#avvistati">Scegli il tuo personaggio</a></div>
+      </div>
+      <div class="feed">
+        <div class="feed-h"><span><i class="dot"></i>Segnalazioni in diretta</span><span>14 attive</span></div>
+        ${FEED.map(f => `<a class="inc lv${f.lv}" href="#zona/${f.z}">${cctv(f.img, "", "sm", 300)}<div><div class="tg">Livello ${LV[f.lv]}<span>${f.ago}</span></div><h4>${esc(f.t)}</h4><p><b>${esc(f.where)}</b> · <span data-eyes="${f.eyes}">${fmt(f.eyes)}</span> persone guardano</p></div></a>`).join("")}
+        <a class="more" href="#mappa">Tutte le segnalazioni sulla mappa →</a>
+      </div>
+    </div>
+  </section>
+  <div class="hstat">
+    <div><b>14</b><span>Scene in corso nei cinque distretti</span></div>
+    <div><b>31<small> / 88</small></b><span>Potenziati registrati all'Ordinanza 77</span>${meter(2, 6)}</div>
+    <div><b>9<small> / 12</small></b><span>Evasi del Raft ancora in libertà</span></div>
+    <div><b>46%</b><span>Approvazione pubblica dei vigilanti</span></div>
+  </div>
+  <div class="tape"><div class="t1"><span>${"Non oltrepassare · Area sotto sorveglianza · The Pulse · Allerta in corso · ".repeat(10)}</span></div></div>
+
+  <section class="sec w" id="mappa">
+    <div class="sh"><span class="n">01</span><h2>Ogni pin<br><em>è una zona</em> di gioco</h2><p>Otto zone, otto sezioni del forum. Il colore è il livello di minaccia, il numero sono le scene aperte. Toccate un punto per vedere chi comanda, cosa succede e dove entrare.</p></div>
+    <div class="mapwrap">
+      <div class="map">
+        ${mapSVG()}
+        <div class="radar"></div><div class="vig"></div>
+        <div class="map-ui"><div class="chips"><button class="chip on" data-f="all">Tutte le zone</button><button class="chip" data-f="hot">Minaccia alta</button><button class="chip" data-f="man">Manhattan</button><button class="chip" data-f="out">Altri distretti</button></div>
+        <div class="mcoord">NYC · 5 distretti<br><span data-ts>${nyTime()}</span></div></div>
+        <div class="legend">${[1, 2, 3, 4, 5].map(i => `<span class="lv${i}"><i></i>${LV[i]}</span>`).join("")}</div>
+      </div>
+      <div class="zp" id="zp">${zonePanel(ZBY.hellskitchen)}</div>
+    </div>
+  </section>
+
+  <section class="sec w" id="minacce">
+    <div class="sh"><span class="n">02</span><h2>Le minacce<br><em>avanzano</em></h2><p>Orologi di città. Avanzano ogni lunedì, con i vostri fallimenti e con il silenzio. Si fermano soltanto giocando.</p></div>
+    <div class="clocks">${CLOCKS.map(c => `<article class="ck"><div class="ck-ph"><img src="${U(c.img, 700)}" alt="" loading="lazy" onerror="this.style.opacity=0"></div>${clockSVG(c.n, c.f)}
+      <div class="cnt">${c.f}<span style="color:var(--dim)">/${c.n}</span><small>segmenti</small></div>
+      <div class="ck-b"><div class="fac">${esc(c.fac)}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><ul>${c.stop.map(s => `<li>${esc(s)}</li>`).join("")}</ul><div class="ft"><span>Ultimo avanzamento: ${c.last}</span><span>Lunedì: +1</span></div></div></article>`).join("")}</div>
+  </section>
+
+  <section class="sec w" id="avvistati">
+    <div class="sh"><span class="n">03</span><h2>Avvistati<br><em>nelle ultime 24 ore</em></h2><p>Solo personaggi canon. Le foto sono quelle che i cittadini caricano su The Pulse: sgranate, di notte, mai abbastanza nitide per un nome. Il prestavolto lo scegliete voi.</p></div>
+    <div class="sight">${SIGHT.map((p, i) => `<article class="sg">${cctv(p.img, `Segnalazione #${4410 + i * 37} · ${esc(p.z)}`, "", 500)}
+      <div class="sg-b"><div class="top"><span class="tag">${esc(p.arch)}</span><span class="pill ${p.st}">${p.st === "play" ? "In gioco" : p.st === "want" ? "Ricercato" : "Disponibile"}</span></div>
+      <h4>${esc(p.c)}</h4><div class="id">Identità: <span class="rd">${esc(p.id)}</span></div>
+      <div>${fama(p.fama)}</div><div class="seen"><b>Visto:</b> ${esc(p.seen)}</div></div></article>`).join("")}</div>
+  </section>
+
+  <section class="sec w" id="bugle">
+    <div class="sh"><span class="n">04</span><h2>Il Bugle<br><em>ha un'opinione</em></h2><p>Ogni settimana l'editoriale di Jameson sposta la Fama dei personaggi. I sondaggi di The Pulse la misurano. Lo staff la aggiorna sulle schede.</p></div>
+    <div class="bugle">
+      <article class="ed">
+        <div class="ed-mast"><span>Edizione della notte</span><b>Daily Bugle</b><span>New York · 1,50 $</span></div>
+        <div class="ed-sub"><span>L'editoriale</span><span data-date></span><span>Pagina 1</span></div>
+        <h3>Firmate<br>o sparite.</h3>
+        <p class="deck">Tre notti al buio non fanno di nessuno un eroe. Fanno di tutti noi dei testimoni.</p>
+        <div class="ed-cols">
+          <div><p>Per settantadue ore questa città è rimasta senza luce, senza metropolitana, senza Avengers. E chi c'era a tenerla in piedi? Dicono: i vigilanti. Io dico: persone in maschera di cui non conosciamo il nome, l'indirizzo, la fedina penale. Persone che nessuno ha eletto e nessuno può licenziare.</p>
+          <p>Il 1° gennaio entra in vigore l'Ordinanza 77. Una firma, un nome vero, un numero a cui l'Unità 77 possa telefonare quando crolla un palazzo. È troppo? Il mio idraulico ha una licenza. Il venditore di hot dog all'angolo ha una licenza.</p></div>
+          <div><div class="ph"><img src="${U("1503694978374-8a2fa686963a", 700)}" alt="" loading="lazy" onerror="this.style.opacity=0"></div><div class="cap">Le rotative del Bugle, ottobre. Hanno funzionato anche al buio.</div>
+          <p style="margin-top:12px">Il ragazzino che salta tra i grattacieli del Queens ha una licenza? No. Ha una ragnatela. A chi si registrerà, questo giornale stringerà la mano. A chi non lo farà dedicheremo la prima pagina. Ogni giorno, finché non lo troveremo.</p>
+          <p class="sig">— J. Jonah Jameson, editore</p></div>
+        </div>
+      </article>
+      <div class="side">
+        <div class="box"><div class="box-h"><b>Ordinanza 77 · in vigore tra</b><span class="dot" style="color:var(--red)"></span></div>
+          <div class="cd" id="cd"><div><b>--</b><span>giorni</span></div><div><b>--</b><span>ore</span></div><div><b>--</b><span>minuti</span></div><div><b>--</b><span>secondi</span></div></div>
+          <div class="reg"><i style="width:35%"></i><i style="width:65%"></i></div><div class="reg-l"><span>31 registrati</span><span>57 non registrati noti</span></div>
+          <p class="note">Registrarsi abbassa l'Esposizione di ogni caso, ma apre l'orologio Sorveglianza. Non registrarsi, dal 1° gennaio, è reato.</p></div>
+        <div class="box poll"><div class="box-h"><b>Sondaggio · Eroe o minaccia?</b><span>48.211 voti</span></div>
+          ${POLL.map(p => `<div class="row"><span>${esc(p[0])}</span><div class="bar2"><i style="width:${p[1]}%"></i><i style="width:${100 - p[1]}%"></i></div><em>${p[1]}%</em></div>`).join("")}
+          <div class="poll-l"><span>Eroe</span><span>Minaccia</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec w" id="raft">
+    <div class="sh"><span class="n">05</span><h2>I Dodici<br><em>del Raft</em></h2><p>Le porte si sono aperte da sole alla mezzanotte del 17 ottobre. Damage Control paga le taglie, l'Unità 77 vuole i meriti. Anche i cattivi si possono giocare.</p></div>
+    <div class="raft">${RAFT.map((r, i) => `<article class="mug ${r[2] ? "run" : "got"}"><div class="hc"></div><span class="no">RAFT-${String(912 + i * 7).padStart(4, "0")}</span>
+      <svg viewBox="0 0 100 110"><path d="M50 8c13 0 22 10 22 25 0 10-4 18-9 23l-1 6c16 4 30 13 33 30v18H5V92c3-17 17-26 33-30l-1-6c-5-5-9-13-9-23C28 18 37 8 50 8z"/></svg>
+      ${r[2] ? `<span class="st">In fuga</span>` : `<span class="stamp">Catturato</span>`}
+      <div class="pl"><b>${esc(r[0])}</b><span>${esc(r[1])}<br>${r[2] ? "Taglia " + r[4] : "Detenuto · ala B"} · Liv. ${LV[r[3]]}</span></div>
+      <div class="tip"><small>${r[2] ? "Ultima segnalazione" : "Rientrato"}</small><b>${esc(r[0])}</b>${esc(r[5])}</div></article>`).join("")}</div>
+  </section>
+  <div class="tape" style="margin-top:110px"><div class="t2"><span>${"Frequenze di polizia · Ascolto non autorizzato · Unità 77 · Damage Control · ".repeat(10)}</span></div></div>
+
+  <section class="sec w" id="canali">
+    <div class="sh"><span class="n">06</span><h2>Scanner<br><em>e canali</em></h2><p>A sinistra le frequenze della notte. A destra il forum: nove canali, trentasette sezioni. Ogni canale ha un posto nella città.</p></div>
+    <div class="ops">
+      <div class="scan"><div class="scan-h"><span>Frequenza <b>NYPD 460.250</b></span><span>Manhattan sud</span><div class="eq">${Array.from({ length: 14 }, (_, i) => `<i style="animation-delay:${(i * 0.13 % 0.9).toFixed(2)}s;animation-duration:${(0.6 + (i * 0.17) % 0.6).toFixed(2)}s"></i>`).join("")}</div></div><div class="scan-b" id="scan"></div></div>
+      <div>${CHANNELS.map((c, i) => `<a class="ch" ${c[2] ? `href="${c[2]}"` : ""}><span class="i">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(c[0])}</b><small>${c[1].map(esc).join(" · ")}</small></div><em>${c[1].length} sezioni</em></a>`).join("")}</div>
+    </div>
+  </section>`;
+}
+
+/* ---------- vista: ZONA ---------- */
+function vZone(id) {
+  const z = ZBY[id] || ZBY.hellskitchen;
+  const ctlTop = z.ctl[0];
+  const others = ZONES.filter(o => o.id !== z.id).slice(0, 4);
+  return `
+  <section class="zh lv${z.lv}"><img src="${U(z.img, 2200)}" alt="" onerror="this.style.opacity=0">
+    <div class="hud tl">${z.coord}<br>CAM ${String(ZONES.indexOf(z) + 3).padStart(2, "0")} · ${esc(z.area)}</div>
+    <div class="hud tr"><span class="rec"><i class="dot"></i>In diretta</span><br><span data-ts>${nyTime()}</span> EST</div>
+    <div class="w zh-in"><a class="back" href="#mappa">← Torna alla mappa</a>
+      <div class="kick" style="color:var(--lv)">${esc(z.area)} · Livello ${LV[z.lv]}</div>
+      <h1>${esc(z.name)}</h1><p class="zd">${esc(z.d)}</p></div>
+  </section>
+  <div class="zstrip lv${z.lv}">
+    <div><span>Minaccia</span><b style="color:var(--lv)">${LV[z.lv]}</b>${meter(z.lv)}</div>
+    <div><span>Chi comanda</span><b>${esc(ctlTop[0])}</b><div class="ctl">${z.ctl.map(c => `<i style="width:${c[1]}%;background:${c[2]}"></i>`).join("")}</div></div>
+    <div><span>Meteo</span><b data-wx>--</b></div>
+    <div><span>Scene aperte</span><b>${z.scenes.length}</b></div>
+    <div><span>Ora locale</span><b data-ts>${nyTime()}</b></div>
+  </div>
+  <div class="w zbody">
+    <div>
+      <h2>Scene in corso <small>${z.scenes.reduce((a, s) => a + s[5], 0)} risposte</small></h2>
+      ${z.scenes.map(s => { const l = LV.indexOf(s[1]); return `<article class="scene lv${l}"><i class="lvb"></i><div><div class="tags"><span class="tag lv">Livello ${s[1]}</span><span class="tag">${s[3].length > 2 ? "Aperta a tutti" : "Su invito"}</span></div>
+        <h3>${esc(s[0])}</h3><p>${esc(s[2])}</p><div class="who">${s[3].map((w, i) => `<i class="${i === 0 ? "me" : ""}">${w}</i>`).join("")}</div></div>
+        <div class="rt"><b>${s[5]}</b>risposte<br>${s[4]} fa</div></article>`; }).join("")}
+      <div class="newsc"><span>Una nuova storia comincia con un post. Scegli posizione, livello e chi può entrare.</span><a class="btn red" href="#sistema">Apri una scena <span class="arr">→</span></a></div>
+      <h2 style="margin-top:70px">Luoghi <small>${z.places.length} punti noti</small></h2>
+      <div class="places">${z.places.map((p, i) => `<div class="place"><span>${String(i + 1).padStart(2, "0")}</span><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join("")}</div>
+    </div>
+    <aside>
+      <h2>Voci di strada <small>dal feed di The Pulse</small></h2>
+      ${z.rumors.map((r, i) => `<div class="vc"><div class="u"><b>@anonimo_${(4417 + i * 1311) % 9999}</b><span>${["2 h", "5 h", "ieri"][i]}</span></div><p>${esc(r[0])}</p><div class="acts"><span><b>▲</b> ${r[1]}</span><span>Rispondi</span><span>Segnala</span></div></div>`).join("")}
+      <h2 style="margin-top:46px">Chi conta qui</h2>
+      ${z.npcs.map(n => `<div class="npc"><i>${n[0].split(" ").map(w => w[0]).join("").slice(0, 2)}</i><div><b>${esc(n[0])}</b><small>${esc(n[1])}</small></div></div>`).join("")}
+      ${z.clock ? `<h2 style="margin-top:46px">Orologio di zona</h2><div class="zclock">${clockSVG(z.clock[2], z.clock[1])}<div><b>${esc(z.clock[0])} · ${z.clock[1]}/${z.clock[2]}</b><p>${esc(z.clock[3])}</p></div></div>` : ""}
+    </aside>
+  </div>
+  <div class="w"><div class="znav">${others.map(o => `<a class="lv${o.lv}" href="#zona/${o.id}"><img src="${U(o.img, 600)}" alt="" loading="lazy" onerror="this.style.opacity=0"><span>${LV[o.lv]}</span><b>${esc(o.name)}</b></a>`).join("")}</div></div>`;
+}
+
+/* ---------- vista: DOSSIER ---------- */
+function radar(grid) {
+  const cx = 120, cy = 120, R = 92, n = grid.length;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * v / 7 * Math.cos(a), cy + R * v / 7 * Math.sin(a)]; };
+  let s = `<svg viewBox="0 0 240 240">`;
+  for (let k = 1; k <= 7; k++) s += `<polygon class="ax" points="${grid.map((_, i) => pt(i, k).join(",")).join(" ")}" ${k === 7 ? 'style="stroke:#3a3a40"' : ""}/>`;
+  grid.forEach((_, i) => { const [x, y] = pt(i, 7); s += `<line class="ax" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; });
+  s += `<polygon class="val" points="${grid.map((g, i) => pt(i, g[1]).join(",")).join(" ")}"/>`;
+  const SH = ["Intelletto", "Forza", "Velocità", "Resistenza", "Energia", "Combattimento"];
+  grid.forEach((g, i) => { const [x, y] = pt(i, 8.7); s += `<text class="lb" x="${x}" y="${y + 3}" text-anchor="middle">${SH[i] || g[0]}</text>`; });
+  return s + `</svg>`;
+}
+const trk = (n, f, cls = "f") => `<div class="trk">${Array.from({ length: n }, (_, i) => `<i class="${i < f ? cls : ""}"></i>`).join("")}</div>`;
+function vDossier() {
+  const D = DOS, tot = D.grid.reduce((a, g) => a + g[1], 0);
+  const attr = Object.entries(ACTIONS).map(([a, list]) => {
+    const rating = list.filter(x => D.acts[x] > 0).length;
+    return `<div class="attr"><h4>${a}<em>Resistenza ${rating}d</em></h4><div class="xp">${Array.from({ length: 6 }, (_, i) => `<i class="${i < D.xp[a] ? "f" : ""}"></i>`).join("")}</div>
+    ${list.map(x => `<div class="ac ${D.acts[x] ? "" : "z"}" title="${esc(ACT_D[x])}"><span>${x}</span><div class="dots">${[0, 1, 2, 3].map(i => `<i class="${i < D.acts[x] ? "f" : ""}"></i>`).join("")}</div></div>`).join("")}</div>`;
+  }).join("");
+  const TR = ["Ossessionato", "Paranoico", "Spezzato", "Freddo", "Spericolato", "Instabile", "Solitario", "Vendicativo"];
+  return `<div class="w">
+  <div class="dos-top"><span>Fascicolo <b>${D.file}</b> · Ordinanza 77 · Accesso: staff e giocatore</span><span>Aggiornato <b data-date></b> · <b data-ts>${nyTime()}</b></span></div>
+  <div class="dos">
+    <div class="dos-l">
+      <div style="position:relative">${cctv(D.img, "Segnalazione #4410 · W 47th St", "", 800)}<div class="stamp2">Non registrato<small>Ordinanza 77 · art. 3</small></div></div>
+      <div><div class="kick">Fascicolo ${D.file}</div><h1 style="margin-top:14px">${D.code}</h1></div>
+      <div class="ident" id="ident">Identità: <span class="rd">${D.real}</span><button type="button" id="reveal">Mostra al proprietario</button></div>
+      <div class="tbl">${D.info.map(r => `<div><span>${r[0]}</span>${esc(r[1])}</div>`).join("")}</div>
+      <div><div class="mini-h"><span>Fama pubblica</span></div>${fama(D.fama)}</div>
+      <div><div class="mini-h"><span>Esposizione</span><span>${D.esp}/9</span></div>${trk(9, D.esp, "t")}</div>
+      <div class="lclk">${clockSVG(8, D.idc)}<div><b>Identità segreta · ${D.idc}/8</b><small>Avanza ogni volta che l'Esposizione arriva a 9. A otto, qualcuno sa.</small></div></div>
+    </div>
+    <div class="dos-r">
+      <div class="blk"><h3>Power Grid<small>Totale ${tot} · Livello ${D.info[1][1]}</small></h3>
+        <div class="pg">${radar(D.grid)}<div>${D.grid.map(g => `<div class="pgr"><span>${g[0]}</span><div class="cells">${Array.from({ length: 7 }, (_, i) => `<i class="${i < g[1] ? "f" : ""}"></i>`).join("")}</div><em>${g[1]}</em></div>`).join("")}
+        <div class="pgt"><span>6–17 Strada · 18–23 Città · 24–29 Nazione · 30–35 Mondo · 36+ Cosmo</span><b>${tot}</b></div></div></div></div>
+      <div class="blk"><h3>Azioni<small>11 punti · XP archetipo ${D.xpArch}/8</small></h3><div class="acts3">${attr}</div></div>
+      <div class="g2">
+        <div class="blk"><h3>Stress<small>${D.stress}/9</small></h3>${trk(9, D.stress)}
+          <div class="mini-h" style="margin-top:20px"><span>Traumi</span><span>${D.trauma.length}/4</span></div>
+          <div class="chipz">${TR.map(t => `<span class="${D.trauma.includes(t) ? "on" : ""}">${t}</span>`).join("")}</div></div>
+        <div class="blk"><h3>Danni<small>Armatura: costume</small></h3><div class="harm">${D.harm.map(h => `<div><b>${h[0]}</b><span>${esc(h[1])}</span><em>${h[2]}</em></div>`).join("")}</div>
+          <div class="mini-h" style="margin-top:18px"><span>Armatura</span><span>Speciale</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${trk(1, 0)}${trk(1, 1)}</div></div>
+      </div>
+      <div class="blk"><h3>Poteri e abilità<small>Al massimo costano stress</small></h3><div class="pw">${D.powers.map(p => `<div class="pwc ${p[1] === "Potere" ? "" : "ab"}"><i></i><div><b>${esc(p[0])}<small>${esc(p[1])}</small></b><p>${esc(p[2])}</p><dl><dt>${p[1] === "Potere" ? "Al massimo" : "Effetto"}</dt><dd>${esc(p[3])}</dd>${p[4] ? `<dt>Limite</dt><dd>${esc(p[4])}</dd>` : ""}</dl></div></div>`).join("")}</div></div>
+      <div class="credo">${esc(D.credo)}<small>Credo · segna esperienza quando lo metti alla prova</small></div>
+      <div class="g2">
+        <div class="blk"><h3>Vita privata<small>Sfogo</small></h3><p style="font:italic 400 15px/1.45 var(--ser);color:#bdbab2;margin-bottom:12px">${esc(D.vice)}</p>
+          ${D.life.map(l => `<div class="lclk">${clockSVG(l[3], l[2])}<div><b>${esc(l[0])} · ${l[2]}/${l[3]}</b><small>${esc(l[1])}</small></div></div>`).join("")}
+          <div class="mini-h" style="margin-top:16px"><span>Legami</span><span>−3 / +3</span></div>
+          ${D.bonds.map(b => `<div class="bond"><div><b>${esc(b[0])}</b><small>${esc(b[1])}</small></div><div class="bpips">${[-3, -2, -1, 1, 2, 3].map(v => `<i class="${b[2] < 0 && v < 0 && v >= b[2] ? "n" : b[2] > 0 && v > 0 && v <= b[2] ? "p" : ""}"></i>`).join("")}</div></div>`).join("")}</div>
+        <div class="blk"><h3>Equipaggiamento<small>Carico</small></h3><div class="load">${["Leggero 3", "Normale 5", "Pesante 6"].map((l, i) => `<span class="${i === D.load ? "on" : ""}">${l}</span>`).join("")}</div>
+          ${D.gear.map(g => `<div class="gear"><span>${esc(g[0])}</span><div class="ld">${Array.from({ length: Math.max(g[1], 1) }, () => `<i class="${g[2] ? "f" : ""}"></i>`).join("")}</div></div>`).join("")}
+          <div class="mini-h" style="margin-top:22px"><span>Diario delle scene</span></div>
+          <div class="diary">${D.diary.map(d => `<a href="#zona/hellskitchen"><time>${d[0]}</time><span>${esc(d[1])}</span><em class="${d[3] ? "on" : ""}">${esc(d[2])}</em></a>`).join("")}</div></div>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+/* ---------- vista: SISTEMA ---------- */
+function vSystem() {
+  const opts = Object.entries(ACTIONS).map(([a, l]) => `<optgroup label="${a}">${l.map(x => `<option value="${x}">${x} · ${ACT_D[x]}</option>`).join("")}</optgroup>`).join("");
+  return `
+  <section class="sys-h"><img src="${U("1508619209906-bfca41e2286e", 2200)}" alt="" onerror="this.style.opacity=0">
+    <div class="w" style="width:100%;padding-bottom:56px;padding-top:120px"><div class="kick">Il sistema di gioco · hack di Forged in the Dark</div>
+    <h1>Doppia<br><em>vita</em></h1><p class="lede">Un sistema per eroi che di giorno hanno un affitto da pagare. Pochi dadi, conseguenze vere, e una domanda che torna a ogni scena: quanto ti costa salvare la città, stanotte?</p></div>
+  </section>
+  <section class="sec w" style="padding-top:90px">
+    <div class="sh"><span class="n">01</span><h2>Il tiro<br><em>in dieci secondi</em></h2><p>Provatelo qui. Sul forum lo stesso tiro lascia un codice verificabile dentro il post, così nessuno deve fidarsi sulla parola.</p></div>
+    <div class="roller">
+      <div class="rl-c">
+        <div><label>Azione</label><select id="r-act">${opts}</select></div>
+        <div style="display:flex;gap:28px;flex-wrap:wrap"><div><label>Punti nell'azione</label><div class="stp"><button data-d="-1">−</button><b id="r-n">2</b><button data-d="1">+</button></div></div>
+          <div style="flex:1;min-width:200px"><label>Effetto</label><div class="seg" id="r-eff"><button data-v="1">Limitato</button><button data-v="2" class="on">Standard</button><button data-v="3">Notevole</button></div></div></div>
+        <div><label>Posizione</label><div class="seg pos" id="r-pos"><button data-v="1">Controllata</button><button data-v="2" class="on">Rischiosa</button><button data-v="3">Disperata</button></div></div>
+        <div><label>Dadi extra</label><div class="tog" id="r-tog"><button data-k="push">Spingersi <em>+1d · 2 stress</em></button><button data-k="help">Aiuto di un compagno <em>+1d · 1 stress a lui</em></button><button data-k="deal">Patto col diavolo <em>+1d · una complicazione</em></button><button data-k="power">Potere al massimo <em>+1 effetto · 1 stress</em></button></div></div>
+        <button class="btn red" id="r-go" style="width:100%">Tira i dadi <span class="arr">→</span></button>
+      </div>
+      <div class="rl-o" id="r-out"><div class="hist" id="r-hist"></div><p class="empty">Scegli un'azione, quanti punti hai, quanto rischi. Poi tira.</p></div>
+    </div>
+  </section>
+  <section class="sec w">
+    <div class="sh"><span class="n">02</span><h2>Le regole<br><em>in dodici schede</em></h2><p>Il manuale completo vive nella sezione Il Manuale. Qui c'è tutto quello che serve per scrivere il primo post.</p></div>
+    <div class="chap">${CHAPTERS.map((c, i) => `<div class="cp"><span>${String(i + 1).padStart(2, "0")}</span><b>${esc(c[0])}</b><p>${esc(c[1])}</p><ul>${c[2].map(l => `<li><em>${esc(l[0])}</em><span>${esc(l[1])}</span></li>`).join("")}</ul></div>`).join("")}</div>
+  </section>
+  <section class="sec w">
+    <div class="sh"><span class="n">03</span><h2>Livelli<br><em>di minaccia</em></h2><p>La scala conta. Contro una minaccia di un livello più alto l'effetto scende di un grado, a meno che un potere, un compagno o un piano non lo compensino.</p></div>
+    <div class="scale">${SCALE.map(s => `<div class="lv${s[0]}"><span>Livello ${s[0]}</span><b>${s[1]}</b><p>${esc(s[2])}</p><small>${esc(s[3])}</small></div>`).join("")}</div>
+  </section>
+  <section class="sec w">
+    <div class="sh"><span class="n">04</span><h2>Otto<br><em>archetipi</em></h2><p>Non sono classi: sono il modo in cui il tuo personaggio risolve i problemi. Ogni archetipo dà tre punti azione e una lista di abilità speciali.</p></div>
+    <div class="arch">${ARCH.map((a, i) => `<div class="ar"><span class="n">${i + 1}</span><b>${esc(a[0])}</b><p>${esc(a[1])}</p><small>Esempi: <b>${esc(a[2])}</b></small><small>Punti: <b>${esc(a[3])}</b></small><div class="ab">${a[4].map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div>
+  </section>`;
+}
+
+/* ---------- interazioni ---------- */
+function bindLive() {
+  const zp = $("#zp");
+  const pick = id => {
+    $$(".pin").forEach(p => p.classList.toggle("on", p.dataset.z === id));
+    zp.innerHTML = zonePanel(ZBY[id]);
+  };
+  $$(".pin").forEach(p => {
+    p.addEventListener("click", () => pick(p.dataset.z));
+  });
+  pick("hellskitchen");
+  $$(".chip").forEach(c => c.addEventListener("click", () => {
+    $$(".chip").forEach(x => x.classList.toggle("on", x === c));
+    const f = c.dataset.f;
+    $$(".pin").forEach(p => {
+      const z = ZBY[p.dataset.z];
+      const ok = f === "all" || (f === "hot" && z.lv >= 3) || (f === "man" && z.area === "Manhattan") || (f === "out" && z.area !== "Manhattan");
+      p.style.opacity = ok ? 1 : .12; p.style.pointerEvents = ok ? "" : "none";
+    });
+  }));
+  // scanner
+  const box = $("#scan"); let k = 0;
+  const add = () => {
+    if (!document.body.contains(box)) return clearInterval(T.scan);
+    const L = SCANNER[k++ % SCANNER.length];
+    const el = document.createElement("div");
+    el.className = "ln " + L[2];
+    el.innerHTML = `<time>${nyTime().slice(0, 5)}</time><b>${L[0]}</b><span>${esc(L[1])}</span>`;
+    box.prepend(el);
+    while (box.children.length > 12) box.lastChild.remove();
+  };
+  for (let i = 0; i < 9; i++) add();
+  T.scan = setInterval(add, 4200);
+  // spettatori
+  T.eyes = setInterval(() => $$("[data-eyes]").forEach(e => { let v = +e.dataset.eyes + Math.round((Math.random() - .35) * 30); e.dataset.eyes = v; e.textContent = fmt(v); }), 2500);
+  // conto alla rovescia
+  const target = Date.UTC(2027, 0, 1, 5, 0, 0);
+  const cd = () => {
+    const el = $("#cd"); if (!el) return clearInterval(T.cd);
+    let d = Math.max(0, target - Date.now()) / 1000;
+    const v = [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)];
+    $$("b", el).forEach((b, i) => b.textContent = String(v[i]).padStart(2, "0"));
+  };
+  cd(); T.cd = setInterval(cd, 1000);
+}
+function bindDossier() {
+  $("#reveal").addEventListener("click", e => { const i = $("#ident"); i.classList.toggle("open"); e.target.textContent = i.classList.contains("open") ? "Nascondi" : "Mostra al proprietario"; });
+}
+function bindSystem() {
+  const S = { n: 2, eff: 2, pos: 2, push: 0, help: 0, deal: 0, power: 0 };
+  const hist = [];
+  $$(".stp button").forEach(b => b.addEventListener("click", () => { S.n = Math.max(0, Math.min(4, S.n + +b.dataset.d)); $("#r-n").textContent = S.n; }));
+  const seg = (id, key) => $$(`#${id} button`).forEach(b => b.addEventListener("click", () => { $$(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); S[key] = +b.dataset.v; }));
+  seg("r-eff", "eff"); seg("r-pos", "pos");
+  $$("#r-tog button").forEach(b => b.addEventListener("click", () => { S[b.dataset.k] ^= 1; b.classList.toggle("on", !!S[b.dataset.k]); }));
+  $("#r-act").addEventListener("change", e => { const v = DOS.acts[e.target.value]; S.n = v; $("#r-n").textContent = v; });
+  $("#r-act").value = "Colpire"; S.n = DOS.acts.Colpire; $("#r-n").textContent = S.n;
+  $("#r-go").addEventListener("click", () => {
+    const pool = S.n + S.push + S.help + S.deal;
+    const zero = pool === 0;
+    const dice = Array.from({ length: zero ? 2 : pool }, () => 1 + Math.floor(Math.random() * 6));
+    const keep = zero ? Math.min(...dice) : Math.max(...dice);
+    const sixes = dice.filter(d => d === 6).length;
+    const crit = !zero && sixes >= 2;
+    const tier = crit ? "cr" : keep === 6 ? "s6" : keep >= 4 ? "s4" : "s1";
+    const P = ["", "Controllata", "Rischiosa", "Disperata"][S.pos];
+    const TX = {
+      1: { s1: "Ti fermi in tempo. Puoi ritirarti e tentare in un altro modo, oppure accettare una conseguenza lieve e passare a una posizione rischiosa.", s4: "Ce la fai, con una sbavatura: posizione peggiore per la prossima azione, effetto ridotto o un danno lieve.", s6: "Ce la fai, pulito. Nessuno se ne accorge.", cr: "Ce la fai con un effetto superiore. La città, per una volta, gira dalla tua parte." },
+      2: { s1: "Le cose vanno storte: un danno, una complicazione, la posizione diventa disperata o un orologio avanza.", s4: "Ce la fai, ma paghi: un danno, una complicazione, un effetto ridotto o Esposizione in più.", s6: "Ce la fai. Nessun prezzo, stavolta.", cr: "Ce la fai con un effetto superiore. Qualcuno con un telefono in mano ti ha appena reso famoso." },
+      3: { s1: "È il disastro: un danno grave, un'occasione persa, un orologio che fa due passi avanti. Segna esperienza.", s4: "Ce la fai, a caro prezzo: un danno serio o una complicazione grave. Segna esperienza.", s6: "Ce la fai contro ogni probabilità. Segna esperienza.", cr: "Un miracolo in diretta: effetto superiore, e domani se ne parlerà. Segna esperienza." }
+    }[S.pos][tier];
+    const effN = Math.min(4, S.eff + S.power + (crit ? 1 : 0));
+    const EN = ["", "Limitato", "Standard", "Notevole", "Eccezionale"][effN];
+    const big = { cr: "Critico", s6: "Successo", s4: "Con un prezzo", s1: "Fallimento" }[tier];
+    const stress = S.push * 2 + S.power;
+    hist.unshift(`<span class="c${tier === "s1" ? 1 : tier === "s4" ? 4 : 6}">${keep}</span>`); if (hist.length > 10) hist.pop();
+    const code = `PULSE-${Date.now().toString(36).toUpperCase()}-${dice.join("")}`;
+    let usedOne = false;
+    $("#r-out").innerHTML = `<div class="hist">${hist.join("")}</div>
+      <div class="pool">${dice.map((d, i) => { const used = d === keep && !usedOne; if (used) usedOne = true; const c = used ? (d === 6 ? "hi" : d >= 4 ? "" : "lo") : "dim"; return `<div class="die ${c}" data-v="${d}" style="animation-delay:${i * 70}ms">${"<i></i>".repeat(9)}</div>`; }).join("")}</div>
+      <div class="res"><div class="big ${tier}">${big}</div><p>${TX}</p>
+      <div class="fx"><span class="tag">${$("#r-act").value} · ${zero ? "0 punti: 2d6, tieni il più basso" : pool + "d6"}</span><span class="tag">Posizione ${P}</span><span class="tag">Effetto ${EN}${tier === "s1" ? " (nessuno)" : ""}</span>${stress ? `<span class="tag" style="color:var(--red)">+${stress} stress</span>` : ""}${S.deal ? `<span class="tag" style="color:var(--tape)">Patto: complicazione</span>` : ""}</div></div>
+      <div class="code">Codice per il post: <b>[tiro=${code}]</b><br>Sul forum il codice viene generato dal server del dado e controllato dallo script della skin.</div>`;
+  });
+}
+
+/* ---------- router ---------- */
+const T = {};
+const VIEWS = { live: [vLive, bindLive], zona: [vZone, null], dossier: [vDossier, bindDossier], sistema: [vSystem, bindSystem] };
+const ANCH = { mappa: 1, minacce: 1, avvistati: 1, bugle: 1, raft: 1, canali: 1 };
+let current = "";
+function route() {
+  const h = location.hash.slice(1);
+  let [v, arg] = h.split("/");
+  let anchor = null;
+  if (ANCH[v]) { anchor = v; v = "live"; }
+  if (!VIEWS[v]) v = "live";
+  const key = v + "/" + (arg || "");
+  if (key !== current) {
+    Object.values(T).forEach(clearInterval);
+    current = key;
+    const [fn, bind] = VIEWS[v];
+    $("#view").innerHTML = fn(arg);
+    bind && bind();
+    tick(); weather();
+    if (!anchor) window.scrollTo(0, 0);
+  }
+  if (anchor) { const el = document.getElementById(anchor); el && setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 30); }
+  $$(".nav a").forEach(a => a.classList.toggle("on", a.dataset.v === (anchor || v)));
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- orologio e meteo reali di New York ---------- */
+function tick() {
+  const t = nyTime();
+  $$("[data-ts]").forEach(e => e.textContent = t);
+  $$("[data-date]").forEach(e => e.textContent = NYD.format(new Date()));
+}
+setInterval(tick, 1000);
+const WMO = { 0: "sereno", 1: "poco nuvoloso", 2: "nuvoloso", 3: "coperto", 45: "nebbia", 48: "nebbia", 51: "pioviggine", 53: "pioviggine", 55: "pioviggine", 61: "pioggia", 63: "pioggia", 65: "pioggia forte", 66: "pioggia gelata", 67: "pioggia gelata", 71: "neve", 73: "neve", 75: "neve forte", 77: "nevischio", 80: "rovesci", 81: "rovesci", 82: "nubifragio", 85: "neve", 86: "neve", 95: "temporale", 96: "temporale", 99: "temporale" };
+let WX = "3° · pioggia";
+function weather() { $$("[data-wx]").forEach(e => e.textContent = WX); }
+fetch("https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&current=temperature_2m,weather_code&timezone=America%2FNew_York")
+  .then(r => r.json()).then(j => { const c = j.current; WX = `${Math.round(c.temperature_2m)}° · ${WMO[c.weather_code] || "variabile"}`; weather(); })
+  .catch(() => weather());
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("#tick-in").innerHTML = (TICKER.map(t => `<span>${esc(t)}</span>`).join("")).repeat(2);
+  route();
+});
+
+</script>
+</body>
+</html>
