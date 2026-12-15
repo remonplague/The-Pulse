@@ -1,19 +1,17 @@
-/* THE PULSE · Marvel GDR - base provvisoria. La skin vera arriverà da GitHub (remonplague/The-Pulse) dopo l'approvazione del prototipo. Niente classi con l'iniziale maiuscola: ForumFree le rinomina. */
+/* THE PULSE - Marvel GDR - base di emergenza. La grafica vera arriva da GitHub (pls.css) e mette la classe pls-skin sulla pagina: da quel momento queste regole non valgono piu'. Restano per le pagine di errore e per quando i file non arrivano. Niente classi con l'iniziale maiuscola: ForumFree le rinomina. */
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,wght@0,400;1,400&display=swap');
-body{margin:0;padding-top:40px!important;background:#060607!important;color:#cfccc4;font:400 15px/1.6 'Inter Tight',system-ui,sans-serif}
-a{color:#eeece6;text-decoration:none}
-a:hover{color:#ff2b2b}
-::selection{background:#ff2b2b;color:#fff}
-.menuwrap{background:#0b0b0d!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}
-.menuwrap a, .menuwrap span{color:#cfccc4!important;font:600 11px 'JetBrains Mono',monospace!important;letter-spacing:.12em;text-transform:uppercase}
-.menuwrap li ul{background:#111114!important;border:1px solid rgba(255,255,255,.12)!important}
-.container{max-width:1240px;margin:26px auto 40px;padding:0 40px 40px;background:#0b0b0d!important;border:0!important;border-top:3px solid #ff2b2b!important;box-shadow:0 28px 70px rgba(0,0,0,.6);text-align:left}
-.container > .header{margin:0 0 24px;padding:34px 0 18px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font:400 64px/.9 'Anton',Impact,sans-serif;text-transform:uppercase;color:#eeece6}
-.container > .header a{color:#eeece6}
-h1, h2, h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#eeece6}
-.skin_tbl, table.mback, .board, li.post{background:#111114!important;border:1px solid rgba(255,255,255,.1)!important;color:#cfccc4}
-.skin_tbl th, .mback .mback_center, tr.title2 td{background:#18181c!important;color:#eeece6!important;font:700 11px 'JetBrains Mono',monospace!important;letter-spacing:.14em;text-transform:uppercase}
-input, textarea, select{background:#0e0e11;border:1px solid rgba(255,255,255,.18);color:#eeece6;font:14px 'Inter Tight',sans-serif;padding:6px 8px}
-input[type=submit], button{background:#ff2b2b;border:0;color:#fff;font:700 12px 'Inter Tight',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;cursor:pointer}
-input[type=submit]:hover, button:hover{background:#eeece6;color:#000}
-.footer{color:#8d8b85;text-align:center;font:11px 'JetBrains Mono',monospace}
+html:not(.pls-skin) body{margin:0;padding-top:40px!important;background:#060607!important;color:#cfccc4;font:400 15px/1.6 'Inter Tight',system-ui,sans-serif}
+html:not(.pls-skin) a{color:#eeece6;text-decoration:none}
+html:not(.pls-skin) a:hover{color:#ff2b2b}
+html:not(.pls-skin) ::selection{background:#ff2b2b;color:#fff}
+html:not(.pls-skin) .menuwrap{background:#0b0b0d!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}
+html:not(.pls-skin) .menuwrap a, html:not(.pls-skin) .menuwrap span{color:#cfccc4!important;font:600 11px 'JetBrains Mono',monospace!important;letter-spacing:.12em;text-transform:uppercase}
+html:not(.pls-skin) .container{max-width:1240px;margin:26px auto 40px;padding:0 40px 40px;background:#0b0b0d!important;border:0!important;border-top:3px solid #ff2b2b!important;box-shadow:0 28px 70px rgba(0,0,0,.6);text-align:left}
+html:not(.pls-skin) .container > .header{margin:0 0 24px;padding:34px 0 18px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font:400 64px/.9 'Anton',Impact,sans-serif;text-transform:uppercase;color:#eeece6}
+html:not(.pls-skin) .container > .header a{color:#eeece6}
+html:not(.pls-skin) h1, html:not(.pls-skin) h2, html:not(.pls-skin) h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#eeece6}
+html:not(.pls-skin) .skin_tbl, html:not(.pls-skin) table.mback, html:not(.pls-skin) .board, html:not(.pls-skin) li.post{background:#111114!important;border:1px solid rgba(255,255,255,.1)!important;color:#cfccc4}
+html:not(.pls-skin) .skin_tbl th, html:not(.pls-skin) .mback .mback_center, html:not(.pls-skin) tr.title2 td{background:#18181c!important;color:#eeece6!important;font:700 11px 'JetBrains Mono',monospace!important;letter-spacing:.14em;text-transform:uppercase}
+html:not(.pls-skin) input, html:not(.pls-skin) textarea, html:not(.pls-skin) select{background:#0e0e11;border:1px solid rgba(255,255,255,.18);color:#eeece6;font:14px 'Inter Tight',sans-serif;padding:6px 8px}
+html:not(.pls-skin) input[type=submit], html:not(.pls-skin) button{background:#ff2b2b;border:0;color:#fff;font:700 12px 'Inter Tight',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;cursor:pointer}
+html:not(.pls-skin) .footer{color:#8d8b85;text-align:center;font:11px 'JetBrains Mono',monospace}
