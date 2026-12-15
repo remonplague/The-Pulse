@@ -479,7 +479,8 @@
     Object.keys(c.secs).forEach(function (k) { c.secs[k] = c.secs[k].join("\n").replace(/^\s+|\s+$/g, ""); });
     if (c.ritratto) { var rim = c.ritratto.match(/^\s*img:([\w-]+)/), uid = c.ritratto.match(/^\s*(\d{9,}-[\w]+)\s*$/); c.ritratto = rim ? I.IMGB + rim[1] + ".jpg" : uid ? uid[1] : (c.ritratto.match(/https?:\/\/\S+/) || [""])[0]; }
     c.mood = String(c.moodboard || "").match(/https?:\/\/[^\s,]+/g) || [];
-    if (!c.nome && c.alias) c.nome = c.alias;
+    /* in The Pulse il nome che si vede e' quello in codice: il vero nome resta coperto */
+    if (c.alias) { if (c.nome && fold(c.nome) !== fold(c.alias)) c.vero = c.nome; c.nome = c.alias; }
     return c;
   }
   /* le dodici azioni, in tre attributi: Corpo, Ingegno, Cuore */
@@ -516,7 +517,7 @@
   }
 
   /* ---------- registro dei personaggi (dalle schede) ---------- */
-  var VER = "v5", TTL = 20 * 60 * 1000, IX = null;
+  var VER = "p2", TTL = 20 * 60 * 1000, IX = null;
   function threads(f) {
     return api("/api.php?f=" + f).then(function (j) {
       var list = (j.threads || []).slice(), pages = (j.info && j.info.pages) || 1, more = [];
@@ -1174,7 +1175,7 @@
       var live = l.filter(function (c) { return c.status === "approvata"; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
       var cards = live.slice(0, 10).map(function (c) {
         var V = HOUSES[houseKey(c.vocazione)];
-        return { c: c.alias || c.nome, id: c.alias ? c.nome : "", z: c.zona || "", arch: V ? V.n : "Canon", img: c.ritratto, fama: num(c.fama) || 0, seen: c.zona ? "Ultima zona: " + c.zona : "Fascicolo approvato", st: "play", href: "/?t=" + c.t };
+        return { c: c.nome, id: c.vero || "", z: c.zona || "", arch: V ? V.n : "Canon", img: c.ritratto, fama: num(c.fama) || 0, seen: c.zona ? "Ultima zona: " + c.zona : "Fascicolo approvato", st: "play", href: "/?t=" + c.t };
       });
       var taken = cards.map(function (x) { return fold(x.c); });
       want.forEach(function (w) { if (cards.length < 10 && taken.indexOf(fold(w.c)) < 0) { w.st = w.st || "free"; w.href = "/?f=" + S.prestavolti; cards.push(w); } });
@@ -1371,11 +1372,11 @@
 
   /* ---------- il Registro e le gallerie dei fascicoli ---------- */
   function regCard(c) {
-    var hk = houseKey(c.vocazione), H2 = hk ? HOUSES[hk] : null, l = lvOf(c), cn = c.alias || c.nome;
+    var hk = houseKey(c.vocazione), H2 = hk ? HOUSES[hk] : null, l = lvOf(c), cn = c.nome;
     return '<a class="pls-rc' + (hk ? " h-" + hk : "") + " st-" + c.status + '" href="/?t=' + c.t + '" style="--c:' + (H2 ? H2.c : "#8d8b85") + ";--lv:" + (LVC[l] || "#8d8b85") + '" data-n="' + esc(fold([c.nome, c.alias, c.player, c.poteri, c.zona, c.squadra, c.volto].join(" "))) + '" data-h="' + hk + '" data-r="' + l + '" data-s="' + c.status + '" data-m="' + (c.mid && c.mid === myId() ? 1 : 0) + '">' +
       '<span class="pls-rc-ov">' + (c.ritratto ? I.cctv(c.ritratto, "Fascicolo " + String(c.t).slice(-5), "is-port", 500) : '<span class="pls-mono">' + esc((cn || "?").charAt(0)) + "</span>") + "</span>" +
       '<span class="pls-rc-t"><span class="pls-rc-top">' + (H2 ? '<i class="pls-tag">' + esc(H2.n) + "</i>" : "") + (l ? '<i class="pls-tag is-lv">' + LV[l] + "</i>" : "") + "</span><b>" + esc(cn) + "</b>" +
-      (c.alias && c.nome && c.nome !== c.alias ? '<small>Identità: <span class="pls-rd">' + esc(c.nome) + "</span></small>" : "") +
+      (c.vero ? '<small>Identità: <span class="pls-rd">' + esc(c.vero) + "</span></small>" : "") +
       "<em>" + esc([c.zona, c.squadra].filter(Boolean).join(" · ") || (c.player ? "Giocato da " + c.player : "")) + "</em>" + (c.status !== "approvata" ? '<i class="pls-chip">' + I.d.statusLabel(c.status) + "</i>" : "") + "</span></a>";
   }
   function registry(host, opts) {
@@ -1390,7 +1391,7 @@
     host.appendChild(r);
     I.d.chars().then(function (l) {
       if (opts.sec) l = l.filter(function (c) { return c.sec === opts.sec; });
-      l = l.slice().sort(function (a, b) { return (a.alias || a.nome).localeCompare(b.alias || b.nome); });
+      l = l.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome); });
       var g = q(".pls-reg-g", r);
       g.innerHTML = l.length ? l.map(regCard).join("") : '<p class="pls-empty">' + esc(opts.empty || "Il registro è ancora vuoto.") + "</p>";
       var st = { h: "", r: "", s: "", n: "" };
@@ -1431,7 +1432,7 @@
         "<h4>Per archetipo</h4>" + bars(aj) +
         "<h4>Per livello</h4>" + bars([1, 2, 3, 4, 5].map(function (x) { return [LV[x], live.filter(function (c) { return lvOf(c) === x; }).length, LVC[x]]; })) +
         "<h4>Per zona</h4>" + bars(Object.keys(zones).map(function (b) { return [b, zones[b], ""]; })) +
-        (newest.length ? '<h4>Ultimi fascicoli</h4><ul class="pls-ov-new">' + newest.map(function (c) { return '<li><a href="/?t=' + c.t + '">' + (c.ritratto ? photo(c.ritratto, "pls-ph-portrait", c.nome) : "") + "<span><b>" + esc(c.alias || c.nome) + "</b><small>" + esc(subOf(c)) + "</small></span></a></li>"; }).join("") + "</ul>" : "") +
+        (newest.length ? '<h4>Ultimi fascicoli</h4><ul class="pls-ov-new">' + newest.map(function (c) { return '<li><a href="/?t=' + c.t + '">' + (c.ritratto ? photo(c.ritratto, "pls-ph-portrait", c.nome) : "") + "<span><b>" + esc(c.nome) + "</b><small>" + esc(subOf(c)) + "</small></span></a></li>"; }).join("") + "</ul>" : "") +
         '<div class="pls-ov-links"><a href="/?f=' + S.prestavolti + '">' + ico("mask", 15) + "Personaggi occupati</a>" + (I.MODELLO ? '<a href="/?t=' + I.MODELLO + '">' + ico("scroll", 15) + "Modello di scheda</a>" : "") + '<a href="/?act=Post&CODE=00&f=' + S.revisione + '">' + ico("plus", 15) + "Consegna un fascicolo</a></div>";
     });
     return o;
@@ -1623,7 +1624,7 @@
   }
   /* il ritratto del personaggio al posto dell'avatar: un fotogramma con il nome in codice */
   function pgSide(c) {
-    var hk = houseKey(c.vocazione), A = HOUSES[hk], st = I.d.num(c.stress), l = lvOf(c), cn = c.alias || c.nome;
+    var hk = houseKey(c.vocazione), A = HOUSES[hk], st = I.d.num(c.stress), l = lvOf(c), cn = c.nome;
     return '<div class="pls-pgside' + (hk ? " h-" + hk : "") + '"' + ' style="--c:' + (A ? A.c : "#ff2b2b") + ";--lv:" + (LVC[l] || "#8d8b85") + '">' + '<a class="pls-pgside-ph" href="/?t=' + c.t + '">' + (c.ritratto ? I.cctv(c.ritratto, "", "is-port is-sm", 500) : '<span class="pls-mono">' + esc(cn.charAt(0)) + "</span>") + "</a>" +
       '<a class="pls-pgside-n" href="/?t=' + c.t + '">' + esc(cn) + "</a><small>" + esc(subOf(c)) + "</small>" +
       '<span class="pls-pgside-lv">' + (st != null ? "Stress " + st + "/9" : "") + (c.esposizione ? (st != null ? " · " : "") + "Esp. " + esc(String(I.d.num(c.esposizione) || 0)) + "/9" : "") + "</span></div>";
@@ -1751,7 +1752,7 @@
   function attrBars(c) { return ""; }
   function sheetHtml(c, t) {
     var hk = houseKey(c.vocazione), A = HOUSES[hk], l = lvOf(c), sec = c.secs || {}, no = "PU-" + String(t).slice(-5);
-    var cn = c.alias || c.nome, real = c.alias && c.nome && c.nome !== c.alias ? c.nome : "";
+    var cn = c.nome, real = c.vero || "";
     var reg = /^\s*(si|sì|registrat)/i.test(c.ordinanza || ""), pub = /pubblic/i.test(c.identita || "");
     var esp = Math.max(0, Math.min(9, num(c.esposizione) || 0)), idc = String(c.idclock || "").match(/(\d+)\s*\/\s*(\d+)/), fama = Math.max(-3, Math.min(3, num(c.fama) || 0));
     var facts = [["Archetipo", A ? A.n : c.vocazione], ["Livello", l ? LV[l] : c.grado], ["Zona", c.zona], ["Base", c.base], ["Squadra", c.squadra], ["Affiliazione", c.fazione], ["Vita civile", c.occupazione], ["Età", c.eta], ["Origine", c.nazione], ["Identità", c.identita], ["Prestavolto", c.volto], ["Giocatore", c.player]]
