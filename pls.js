@@ -3541,7 +3541,9 @@
     var src = q(".pls-man-src");
     if (!src || q(".pls-book")) return;
     var CH = qa(".pls-man-ch", src).map(function (pre) {
-      var raw = unHtml(pre.innerHTML.replace(/<(\/?)(?:b|strong)>/gi, "[$1b]").replace(/<(\/?)(?:i|em)>/gi, "[$1i]")).replace(/[ \t]+\n/g, "\n");
+      qa(".code", pre).forEach(function (c) { if (!/code_top/.test(c.className)) c.parentNode.replaceChild(d.createTextNode("\n[code]\n" + unHtml(c.innerHTML) + "\n[/code]\n"), c); });
+      qa(".code_top", pre).forEach(function (x) { x.parentNode.removeChild(x); });
+      var raw = unHtml(pre.innerHTML.replace(/<(\/?)(?:b|strong)>/gi, "[$1b]").replace(/<(\/?)(?:i|em)>/gi, "[$1i]")).replace(/[ \t]+\n/g, "\n").replace(/\{\{\s*code\s*\}\}/gi, "[code]").replace(/\{\{\s*\/code\s*\}\}/gi, "[/code]");
       return { n: +pre.getAttribute("data-n"), t: pre.getAttribute("data-t") || "", s: pre.getAttribute("data-s") || "", secs: I.chapParse(raw) };
     }).sort(function (a, b) { return a.n - b.n; });
     if (!CH.length) return;
