@@ -423,7 +423,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
     <a class="ib" href="#" aria-label="Messaggi, 2 non letti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 6.5h17v11h-17z"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><i class="bd"></i></a>
     <a class="ib hide-s" href="#" aria-label="Notifiche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></a>
     <a class="ib hide-s" href="#" aria-label="Il tuo account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5" stroke-linecap="round"/></svg></a>
-    <a class="role" href="#cast" title="Cambia personaggio"><span class="gr ph" style="--ly:30%"><img src="https://images.unsplash.com/photo-1706091673677-00874d643d6e?w=120&q=70&auto=format&fit=crop" alt=""></span><span><small>Nel ruolo di</small><b>Daredevil</b></span></a>
+    <a class="role" href="#cast" title="Cambia personaggio"><span class="gr ph" style="--ly:30%"><img src="https://images.unsplash.com/photo-1619390613210-3199cdfeed28?w=120&q=70&auto=format&fit=crop" alt=""></span><span><small>Nel ruolo di</small><b>Daredevil</b></span></a>
   </div>
 </header>
 
@@ -793,11 +793,11 @@ const NOTES = [
 
 /* ---------- 4 · cast ---------- */
 const STARS = [
-  ["1706091673677-00874d643d6e", "Matt Murdock", "Daredevil", "Vigilante, Hell's Kitchen", "Sui tetti della 47esima", "12 min fa", "--ly:28%"],
+  ["1619390613210-3199cdfeed28", "Matt Murdock", "Daredevil", "Vigilante, Hell's Kitchen", "Sui tetti della 47esima", "12 min fa", "--ly:40%;--lx:40%"],
   ["1607459731846-449736ccc4f5", "Felicia Hardy", "Gatta Nera", "Ombra, Midtown", "Il diamante della Torre", "4 min fa", "--ly:35%"]
 ];
 (function () {
-  const free = SIGHT.filter(s => s.c !== "Daredevil" && s.c !== "Gatta Nera");
+  const free = SIGHT.filter(s => s.c !== "Daredevil" && s.c !== "Gatta Nera").map(s => s.c === "Il Punitore" ? Object.assign({}, s, { img: "1706091673677-00874d643d6e" }) : s);
   $("castg").innerHTML = STARS.map(s => `<a class="star" href="#">${gr(s[0], 900, s[6])}<div class="cr"><p class="who">${esc(s[1])}</p><h3>${esc(s[2])}</h3><p class="ln">${esc(s[3])}<br><span>Ultima scena:</span> ${esc(s[4])}, ${esc(s[5])}</p></div></a>`).join("") +
   `<div class="casting"><h3>Casting aperto</h3><p>Questi ruoli cercano un interprete. Prenotate il volto e scrivete il fascicolo: lo staff risponde entro 72 ore.</p>
     <div class="roles">${free.slice(0, 8).map(s => `<a class="rl" href="#">${gr(s.img, 400)}<b>${esc(s.c)}</b><span>${esc(s.arch)}</span></a>`).join("")}</div>
