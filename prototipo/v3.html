@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pulse · prototipo v3 · Stagione uno</title>
+<meta name="description" content="The Pulse: GDR play-by-forum Marvel ambientato a New York, oggi. Prototipo v3 della home, concept cinematografico.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THE PULSE · prototipo v3 · "Stagione uno"
+   La home come un episodio: inquadrature, titoli di testa,
+   foglio di produzione, titoli di coda. Grading notturno
+   petrolio + luce al sodio dei lampioni di New York.
+   ============================================================ */
+:root{
+  --ink:#061619; --deep:#0a2328; --night:#0f2c32;
+  --sodium:#f2a043; --tung:#ffd9a6; --cyan:#7fc8cb; --paper:#e9e0cc; --tally:#ff4b3e;
+  --tx:#ece5d8; --mut:#93a9ab; --dim:#5f7779; --line:rgba(236,229,216,.13);
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --type:"Courier Prime","Courier New",Courier,monospace;
+  --top:56px; --bot:46px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-snap-type:y proximity;scroll-behavior:smooth;scrollbar-gutter:stable;scroll-padding-top:0}
+body{font:16px/1.6 var(--sans);color:var(--tx);background:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+::selection{background:var(--sodium);color:#170d02}
+:focus-visible{outline:2px solid var(--sodium);outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:#1d3a40;border:2px solid #000}::-webkit-scrollbar-thumb:hover{background:var(--sodium)}
+
+/* grana della pellicola e vignettatura, sempre sopra a tutto tranne le barre */
+body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* ---------- inquadratura: il grading ---------- */
+.gr{position:relative;overflow:hidden;background:var(--deep);isolation:isolate}
+.gr>img{width:100%;height:100%;object-fit:cover;filter:saturate(.5) contrast(1.12) brightness(.74);transition:opacity .4s}
+.gr::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#0d4c57;mix-blend-mode:soft-light}
+.gr::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:overlay;
+  background:radial-gradient(ellipse at var(--lx,62%) var(--ly,72%),rgba(255,150,55,.55),transparent 62%)}
+
+/* ---------- barra in alto ---------- */
+.bar{position:fixed;inset:0 0 auto;height:var(--top);z-index:60;display:flex;align-items:center;gap:30px;padding:0 26px;background:#000}
+.logo{display:flex;align-items:center;gap:10px;font-stretch:125%;font-weight:300;font-size:14px;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
+.logo svg{width:22px;height:22px;color:var(--sodium)}
+.nav{display:flex;gap:22px;font-size:13.5px;color:var(--mut)}
+.nav a{padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--tx)}
+.nav a.on{color:var(--tx);border-color:var(--sodium)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--mut);position:relative}
+.ib:hover{color:var(--tx);background:rgba(255,255,255,.07)}
+.ib svg{width:18px;height:18px}
+.ib .bd{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--sodium);box-shadow:0 0 0 2px #000}
+.role{display:flex;align-items:center;gap:10px;margin-left:12px;padding:3px 16px 3px 3px;border:1px solid var(--line);border-radius:40px}
+.role:hover{border-color:rgba(255,217,166,.45)}
+.role .ph{display:block;width:32px;height:32px;border-radius:50%;flex:none}
+.role small{display:block;font-size:10.5px;color:var(--mut);line-height:1.15}
+.role b{display:block;font-size:13.5px;font-weight:600;line-height:1.2}
+
+/* ---------- la timeline in basso: lo scroll è la testina ---------- */
+.player{position:fixed;inset:auto 0 0;height:var(--bot);z-index:60;display:flex;align-items:center;gap:18px;padding:0 26px;background:#000}
+.tc{font:13px var(--type);color:var(--sodium);min-width:104px;letter-spacing:.03em}
+.dur{font:13px var(--type);color:var(--dim)}
+.track{flex:1;display:flex;gap:3px;height:30px;min-width:0}
+.track li{display:flex;min-width:0}
+.track a{flex:1;min-width:0;position:relative;display:flex;align-items:flex-end;padding-bottom:9px;font-size:11.5px;color:var(--dim)}
+.track a span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:6px}
+.track a::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.13)}
+.track a i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--sodium)}
+.track a:hover{color:var(--tx)}
+.track a:hover::before{background:rgba(255,255,255,.28)}
+.track a.on{color:var(--tx)}
+.track a.on i::after{content:"";position:absolute;right:-4px;bottom:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--tung);box-shadow:0 0 0 3px rgba(242,160,67,.3)}
+
+/* ---------- scene ---------- */
+.scene{position:relative;min-height:100vh;padding:calc(var(--top) + 22px) 0 calc(var(--bot) + 22px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+.wrap{width:min(1320px,100% - 64px);margin:0 auto}
+.wide{width:min(1640px,100% - 64px);margin:0 auto}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-bottom:clamp(18px,3.2vh,34px)}
+.sh h2{font-stretch:125%;font-weight:250;font-size:clamp(30px,3vw,48px);line-height:1.04}
+.sh .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.sh p{max-width:48ch;color:var(--mut);font-size:15px;line-height:1.55}
+.lnk{color:var(--tung);border-bottom:1px solid rgba(255,217,166,.35);padding-bottom:1px;font-size:14px;white-space:nowrap}
+.lnk:hover{border-color:var(--tung)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border:1px solid rgba(255,217,166,.45);font-size:14px;font-weight:500;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--tung);color:var(--tung)}
+.btn.p{background:var(--sodium);border-color:var(--sodium);color:#1a0f02}
+.btn.p:hover{background:var(--tung);border-color:var(--tung);color:#1a0f02}
+.type{font-family:var(--type)}
+.tally{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tally);box-shadow:0 0 0 3px rgba(255,75,62,.22);flex:none}
+
+/* ---------- 1 · apertura (inquadratura 2.39:1) ---------- */
+.open{padding:0;background:#000}
+.frame{position:relative;width:100%;height:min(calc(100vh - 120px),41.84vw)}
+.frame>.gr{position:absolute;inset:0;--lx:50%;--ly:58%}
+.frame>.gr>img{filter:saturate(.62) contrast(1.12) brightness(.62)}
+.frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 30%,rgba(0,0,0,.55) 100%)}
+.slug{position:absolute;left:36px;top:24px;z-index:3;font:13px var(--type);letter-spacing:.03em;color:rgba(255,236,210,.85)}
+.rec{position:absolute;right:36px;top:24px;z-index:3;display:flex;align-items:center;gap:9px;font:13px var(--type);color:rgba(255,236,210,.85)}
+.card{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 56px}
+.pres{font:13.5px var(--type);color:var(--tung);letter-spacing:.04em}
+.ttl{font-stretch:125%;font-weight:200;font-size:clamp(56px,8.6vw,168px);line-height:.95;letter-spacing:.22em;margin:.2em -.22em 0 0;text-transform:uppercase;color:#f8f1e4;text-shadow:0 0 60px rgba(242,160,67,.25)}
+.ep{margin-top:16px;font-size:clamp(20px,1.8vw,30px);font-weight:300;font-style:italic;color:#f3ebdd}
+.lede{max-width:58ch;margin-top:14px;color:rgba(236,229,216,.84);font-size:16px;line-height:1.6}
+.cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+.subt{position:absolute;left:0;right:0;bottom:26px;z-index:3;text-align:center;padding:0 200px;font-size:clamp(17px,1.4vw,23px);font-weight:500;color:#fff;line-height:1.35;text-shadow:0 0 2px #000,0 1px 3px #000,0 0 16px rgba(0,0,0,.85);transition:opacity .45s}
+.subt.off{opacity:0}
+.corner{position:absolute;z-index:3;bottom:28px;font:12.5px/1.5 var(--type);color:rgba(236,229,216,.72);max-width:250px}
+.corner.l{left:36px}
+.corner.r{right:36px;text-align:right}
+.corner b{color:var(--tung);font-weight:400}
+
+/* ---------- 2 · nelle puntate precedenti ---------- */
+.prev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pv .gr{aspect-ratio:2.39/1}
+.pv .gr .sb{position:absolute;left:10px;right:10px;bottom:9px;z-index:2;text-align:center;font-size:13px;font-weight:500;line-height:1.3;color:#fff;text-shadow:0 0 2px #000,0 1px 3px #000,0 0 10px rgba(0,0,0,.8)}
+.pv .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+.pv h3{font-size:19px;font-weight:600;font-stretch:110%;line-height:1.2}
+.pv time{font:12.5px var(--type);color:var(--mut);white-space:nowrap}
+.pv p{margin-top:6px;font-size:14px;line-height:1.55;color:var(--mut)}
+.onair{margin-top:clamp(22px,4.5vh,48px);padding-top:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:190px repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.onair h3{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.onair h3+p{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.45}
+.oa{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}
+.oa .gr{aspect-ratio:16/10}
+.oa small{font:12px var(--type);color:var(--sodium)}
+.oa b{display:block;font-size:15px;font-weight:600;line-height:1.3;margin:1px 0 3px}
+.oa:hover b{color:var(--tung)}
+.oa span{font-size:12.5px;color:var(--mut)}
+
+/* ---------- 3 · dietro le quinte: il foglio di produzione ---------- */
+.quinte{background:radial-gradient(ellipse 60% 50% at 50% 0,rgba(242,160,67,.09),transparent 70%)}
+.sheet{position:relative;background:var(--paper);color:#24211b;padding:30px 38px 26px;font-family:var(--type);box-shadow:0 2px 0 #cfc5ae,0 34px 80px rgba(0,0,0,.6)}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .18 0'/></filter><rect width='240' height='240' filter='url(%23p)'/></svg>")}
+.st-top{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:start;padding-bottom:16px;border-bottom:2px solid #24211b}
+.st-top dl{font-size:13px;line-height:1.7}
+.st-top dl div{display:flex;gap:8px}
+.st-top .r dl div{justify-content:flex-end}
+.st-top dt{color:#6e675a}
+.st-top dd b{font-weight:700}
+.st-top .c{text-align:center}
+.st-top h2{font-family:var(--sans);font-stretch:125%;font-weight:300;font-size:clamp(28px,2.5vw,40px);line-height:1;color:#1a1813}
+.st-top .c p{font-size:13px;margin-top:8px;color:#4a453b}
+.st-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:14px}
+.st-body table{width:100%;border-collapse:collapse;font-size:13.5px}
+.st-body th{text-align:left;font-weight:700;font-size:12px;padding:5px 8px;border-bottom:1px solid #24211b;white-space:nowrap}
+.st-body th.n,.st-body td.n{text-align:right}
+.st-body td{padding:7px 8px;border-bottom:1px dashed rgba(36,33,27,.32);vertical-align:top;line-height:1.4}
+.st-body td:first-child{white-space:nowrap}
+.st-body a.dep{font-weight:700;font-size:14.5px;background:linear-gradient(transparent 58%,rgba(242,160,67,0) 58%);transition:background .2s}
+.st-body tr:hover a.dep{background:linear-gradient(transparent 52%,rgba(242,160,67,.55) 52% 92%,transparent 92%)}
+.st-body .sub{display:block;font-size:11.5px;color:#6e675a;margin-top:2px}
+.st-body .sub a:hover{text-decoration:underline}
+.st-body td.last{font-size:12.5px;color:#4a453b;white-space:nowrap}
+.notes h3{font-size:12px;font-weight:700;padding:5px 0;border-bottom:1px solid #24211b}
+.note{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed rgba(36,33,27,.32);font-size:13px;line-height:1.45}
+.note time{font-weight:700}
+.note b{display:block}
+.note:hover b{text-decoration:underline}
+.first{margin-top:16px;padding:12px 14px;border:1.5px solid #24211b;font-size:13px;line-height:1.5}
+.first b{display:block;margin-bottom:4px}
+.first a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 4 · il cast ---------- */
+.cast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:24px;height:min(calc(100vh - 250px),620px);min-height:440px}
+.star{position:relative;display:block}
+.star>.gr{position:absolute;inset:0;--ly:30%}
+.star .cr{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:60px 24px 22px;background:linear-gradient(transparent,rgba(3,12,14,.94) 58%)}
+.star .who{font-size:13.5px;color:var(--mut)}
+.star h3{font-stretch:125%;font-weight:300;font-size:clamp(24px,2.3vw,38px);letter-spacing:.14em;text-transform:uppercase;line-height:1.05;margin:4px 0 12px}
+.star .ln{font:12.5px/1.55 var(--type);color:var(--tung)}
+.star .ln span{color:var(--mut)}
+.star:hover h3{color:var(--tung)}
+.casting{border:1px solid var(--line);padding:22px 22px 20px;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,rgba(15,44,50,.55),rgba(6,22,25,.2))}
+.casting h3{font-size:22px;font-weight:600;font-stretch:110%}
+.casting>p{font-size:14px;color:var(--mut);margin:4px 0 16px;max-width:52ch}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px 12px;flex:1;min-height:0}
+.rl{display:flex;flex-direction:column;min-height:0}
+.rl .gr{flex:1;min-height:0}
+.rl b{display:block;font-size:13.5px;font-weight:600;margin-top:7px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl span{font-size:12px;color:var(--mut)}
+.rl:hover b{color:var(--tung)}
+.casting .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+.casting .foot small{font-size:12.5px;color:var(--mut)}
+
+/* ---------- 5 · le location ---------- */
+.loc{display:flex;gap:6px;height:clamp(440px,calc(100vh - var(--top) - var(--bot) - 190px),640px)}
+.lz{position:relative;flex:0 0 74px;overflow:hidden;cursor:pointer;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1),flex-basis .55s cubic-bezier(.2,.7,.2,1);outline-offset:-2px}
+.lz.on{flex:1 1 0;cursor:default}
+.lz>.gr{position:absolute;inset:0}
+.lz .vt{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:22px 0;background:linear-gradient(rgba(3,12,14,.15),rgba(3,12,14,.85));transition:opacity .3s}
+.lz .vt span{writing-mode:vertical-rl;transform:rotate(180deg);font-stretch:112%;font-size:15px;font-weight:500;white-space:nowrap}
+.lz:hover .vt span{color:var(--tung)}
+.lz.on .vt{opacity:0;pointer-events:none}
+.pips{display:flex;gap:3px}
+.vt .pips{flex-direction:column-reverse}
+.pips i{width:6px;height:6px;border-radius:50%;background:rgba(236,229,216,.22)}
+.pips i.f{background:var(--sodium)}
+.lz .in{position:absolute;inset:0;z-index:2;width:max(100%,880px);display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start;padding:28px 34px;opacity:0;visibility:hidden;
+  background:linear-gradient(90deg,rgba(3,12,14,.93) 0,rgba(3,12,14,.78) 50%,rgba(3,12,14,.25));transition:opacity .35s .2s,visibility 0s .55s}
+.lz.on .in{opacity:1;visibility:visible;transition:opacity .4s .25s,visibility 0s}
+.in .slg{font:13px var(--type);color:var(--tung)}
+.in h3{font-stretch:125%;font-weight:300;font-size:clamp(30px,2.7vw,44px);line-height:1.05;margin:6px 0 6px}
+.in .lv{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.in .d{margin-top:12px;font-size:15px;line-height:1.6;max-width:60ch;color:rgba(236,229,216,.9)}
+.ctl{margin-top:16px;max-width:560px}
+.ctl .bars{display:flex;height:5px;gap:2px}
+.ctl .bars i{display:block;height:100%}
+.ctl ul{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12.5px;color:var(--mut)}
+.ctl li{display:flex;align-items:center;gap:6px}
+.ctl li i{width:8px;height:8px}
+.ctl li b{color:var(--tx);font-weight:500}
+.scn{max-width:600px}
+.scn h4{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.scn a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+.scn a b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.scn a span{font-size:12.5px;color:var(--mut)}
+.scn a em{font:12.5px var(--type);font-style:normal;color:var(--mut);align-self:center}
+.scn a:hover b{color:var(--tung)}
+.radio{display:flex;gap:10px;align-items:baseline;font:12.5px/1.5 var(--type);color:rgba(236,229,216,.78);max-width:600px}
+.radio .tally{position:relative;top:-1px}
+.radio b{color:var(--tung);font-weight:400}
+.in .go{display:flex;gap:18px;align-items:center;margin-top:22px}
+.in aside{display:flex;flex-direction:column;gap:16px}
+.mapr{display:flex;gap:16px;align-items:flex-start}
+.mm{width:150px;height:150px;flex:none;background:rgba(3,12,14,.5)}
+.mm path{fill:rgba(236,229,216,.07);stroke:rgba(236,229,216,.28);stroke-width:2}
+.mm .mh{fill:rgba(236,229,216,.16)}
+.mm .st{fill:none;stroke:rgba(236,229,216,.07);stroke-width:1}
+.mm circle.pin{fill:var(--sodium)}
+.mm circle.halo{fill:none;stroke:var(--sodium);stroke-width:2;opacity:.6}
+.mapr h4{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.mapr ul{font-size:13.5px;line-height:1.75}
+.mapr small{display:block;margin-top:8px;font:12px/1.5 var(--type);color:var(--mut)}
+
+/* ---------- 6 · gli archi ---------- */
+.arcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.arc{display:flex;flex-direction:column}
+.arc .gr{aspect-ratio:2.39/1}
+.arc .fac{font:12.5px var(--type);color:var(--sodium);margin-top:14px}
+.arc .fac span{color:var(--mut)}
+.arc h3{font-size:21px;font-weight:600;font-stretch:110%;line-height:1.2;margin:3px 0 6px}
+.arc>p{font-size:14px;color:var(--mut);line-height:1.5}
+.strip{position:relative;margin:14px 0 6px;padding:9px 6px;background:#030303;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.strip::before,.strip::after{content:"";position:absolute;left:5px;right:5px;height:4px;background:repeating-linear-gradient(90deg,rgba(236,229,216,.5) 0 5px,transparent 5px 11px)}
+.strip::before{top:2.5px}.strip::after{bottom:2.5px}
+.fr{aspect-ratio:4/3;background:#10262a;position:relative;overflow:hidden}
+.fr.x{background-repeat:no-repeat;filter:sepia(.35) saturate(.8) brightness(.95)}
+.fr.x::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(242,160,67,.22),rgba(13,76,87,.25))}
+.fr:not(.x)::after{content:"";position:absolute;inset:3px;border:1px solid rgba(236,229,216,.06)}
+.cnt{display:flex;justify-content:space-between;font:12.5px var(--type);color:var(--mut)}
+.cnt b{color:var(--tung);font-weight:400}
+.arc ul{margin-top:10px;font-size:13.5px;line-height:1.45}
+.arc ul h4{font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.arc li{padding:4px 0;border-top:1px solid var(--line)}
+.arc .when{margin-top:auto;padding-top:12px;font:12px var(--type);color:var(--dim)}
+
+/* ---------- 7 · bugle in diretta ---------- */
+.bugle{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:32px;align-items:stretch}
+.tv{position:relative;aspect-ratio:16/9;max-height:calc(100vh - 250px);background:#000;overflow:hidden;align-self:start;width:100%}
+.tv>.gr{position:absolute;inset:0;--lx:40%;--ly:40%}
+.tv>.gr>img{filter:saturate(.85) contrast(1.06) brightness(.6)}
+.bug{position:absolute;top:18px;left:20px;z-index:3;display:flex;align-items:center;gap:8px}
+.bug b{background:#f3efe6;color:#0d0d0d;font-stretch:90%;font-weight:800;font-size:15px;padding:4px 10px;line-height:1.3}
+.bug>span{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.6);padding:4px 10px;line-height:1.3}
+.tv .clk{position:absolute;top:20px;right:22px;z-index:3;font:13px var(--type);color:#fff;text-shadow:0 1px 3px #000}
+.l3{position:absolute;left:20px;right:20px;bottom:50px;z-index:3;max-width:760px}
+.l3 .nm{display:inline-block;background:var(--sodium);color:#160d02;font-size:13px;font-weight:700;padding:4px 12px}
+.l3 .hl{background:#f3efe6;color:#111;font-size:clamp(18px,1.6vw,26px);font-weight:700;font-stretch:96%;padding:9px 14px;line-height:1.2}
+.tick{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:3;background:rgba(5,5,5,.92);display:flex;align-items:center;overflow:hidden;font-size:13.5px;color:#ddd}
+.tick .lab{flex:none;height:100%;display:flex;align-items:center;padding:0 14px;background:var(--tally);color:#fff;font-weight:700;font-size:12.5px;position:relative;z-index:1}
+.tick .run{display:flex;white-space:nowrap;animation:run 110s linear infinite}
+.tick .run span{padding:0 28px;border-right:1px solid #333}
+@keyframes run{to{transform:translateX(-50%)}}
+.trs{display:flex;flex-direction:column;min-height:0}
+.trs h3{font-size:16px;font-weight:600}
+.trs .q{margin-top:10px;padding:14px 16px;border-left:2px solid var(--sodium);background:rgba(15,44,50,.45);font-size:14.5px;line-height:1.6}
+.trs .q p+p{margin-top:8px}
+.trs .q .sp{font:12.5px var(--type);color:var(--tung);display:block;margin-bottom:4px}
+.poll{margin-top:20px}
+.poll .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.poll .hd span{font:12.5px var(--type);color:var(--mut)}
+.pr{display:grid;grid-template-columns:120px minmax(0,1fr) 38px;gap:10px;align-items:center;padding:4px 0;font-size:13.5px}
+.pr .b{display:flex;height:6px;gap:2px}
+.pr .b i:first-child{background:var(--sodium)}
+.pr .b i:last-child{background:rgba(236,229,216,.16)}
+.pr em{font:12.5px var(--type);font-style:normal;text-align:right;color:var(--tung)}
+.poll .lg{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:4px 48px 0 130px}
+.reg{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.reg .b{display:flex;height:6px;gap:2px;margin:8px 0 6px}
+.reg .b i:first-child{background:var(--cyan)}
+.reg .b i:last-child{background:rgba(236,229,216,.16)}
+.reg b{color:var(--tx);font-weight:500}
+
+/* ---------- 8 · il confronto all'americana ---------- */
+.wall{position:relative;padding:34px 84px 30px;background:linear-gradient(180deg,#1a2e32,#0f1f22);overflow:hidden}
+.wall::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(236,229,216,.3) 0 1px,transparent 1px 96px),repeating-linear-gradient(180deg,rgba(236,229,216,.13) 0 1px,transparent 1px 24px);background-position:0 18px}
+.wall::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 70% at 50% -10%,rgba(255,217,166,.16),transparent 70%)}
+.hgt{position:absolute;top:0;bottom:0;width:60px;font:12px var(--type);color:rgba(236,229,216,.5)}
+.hgt.l{left:14px}.hgt.r{right:14px;text-align:right}
+.hgt span{position:absolute;left:0;right:0;transform:translateY(-55%)}
+.boards{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 22px}
+.lb{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:0;justify-items:center;text-align:center;position:relative}
+.lb:nth-child(-n+6){margin-bottom:22px}
+.plq{width:100%;padding:12px 10px 11px;border:3px solid #6e6c66;border-radius:2px;background:#121212;color:#f2f1ec;text-transform:uppercase;font-stretch:90%;
+  background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,transparent 1px 6px);box-shadow:0 18px 30px rgba(0,0,0,.55),inset 0 0 0 1px #000}
+.plq small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:#bdbab2}
+.plq b{display:block;font-size:clamp(15px,1.25vw,19px);font-weight:700;letter-spacing:.06em;line-height:1.15;margin:3px 0 2px}
+.plq span{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;color:#d8d6cf}
+.plq em{display:block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--tung)}
+.lb p{margin-top:9px;font:12px/1.45 var(--type);color:rgba(236,229,216,.72);max-width:26ch}
+.lb.got .plq>:not(.stamp){opacity:.4}
+.lb.got .plq{border-color:#4a4945}
+.plq .stamp{display:inline-block;margin-top:6px;transform:rotate(-5deg);padding:1px 10px;border:2px solid var(--tally);color:var(--tally);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(6,22,25,.6);white-space:nowrap}
+
+/* ---------- 9 · selezione scene ---------- */
+.discs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.dsc>a.cv{display:block}
+.dsc .gr{aspect-ratio:16/9}
+.dsc h3{font-size:16px;font-weight:600;margin:10px 0 2px}
+.dsc>p{font-size:12.5px;color:var(--mut);line-height:1.4;min-height:3.6em;margin-bottom:6px}
+.dsc a.cv:hover h3{color:var(--tung)}
+.ch{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.3}
+.ch .gr{width:46px;flex:none;aspect-ratio:3/2}
+.ch:hover{color:var(--tung)}
+
+/* ---------- 10 · titoli di coda e scena dopo i titoli ---------- */
+.end{justify-content:flex-start;padding-top:calc(var(--top) + 9vh)}
+.end .ttl{font-size:clamp(34px,3.4vw,56px);text-shadow:none;margin-right:-.22em}
+.end .tag{font:13.5px var(--type);color:var(--tung);text-align:center}
+.roll{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:14px;max-width:820px;margin:44px auto 0}
+.roll dt{text-align:right;color:var(--mut);font-size:13.5px;padding-top:2px}
+.roll dd{text-align:left;font-size:15.5px;line-height:1.5}
+.roll dd small{display:block;font-size:13px;color:var(--mut)}
+.roll .sp,.roll .sp+dd{margin-top:18px}
+.fine{max-width:64ch;margin:40px auto 0;text-align:center;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.stay{margin-top:9vh;text-align:center;font:13px var(--type);color:var(--mut)}
+.pc{background:#000;padding:0}
+.pc .frame>.gr{--lx:30%;--ly:30%}
+.pc .frame>.gr>img{filter:saturate(.35) contrast(1.15) brightness(.42)}
+.pc .slug{color:rgba(255,236,210,.7)}
+.pc .lines{position:absolute;left:0;right:0;bottom:40px;z-index:3;text-align:center;font-size:clamp(17px,1.4vw,23px);font-weight:500;color:#fff;text-shadow:0 0 2px #000,0 1px 3px #000,0 0 16px rgba(0,0,0,.85)}
+.pc .lines p{opacity:0;transition:opacity .8s}
+.pc .lines p.v{opacity:1}
+.pc .back{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000;opacity:0;pointer-events:none;transition:opacity 1.4s}
+.pc .back.v{opacity:1;pointer-events:auto}
+.pc .back p{font-stretch:125%;font-weight:250;font-size:clamp(22px,2.2vw,36px);letter-spacing:.08em;text-align:center}
+.pc .back small{font:13px var(--type);color:var(--mut)}
+
+/* ---------- schermi stretti ---------- */
+@media (max-width:1180px){
+  .nav{display:none}
+  .prev,.arcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .onair{grid-template-columns:1fr}
+  .st-body{grid-template-columns:1fr}
+  .cast{grid-template-columns:1fr 1fr;height:auto}
+  .star{min-height:480px}
+  .casting{grid-column:1/-1}
+  .roles{grid-template-rows:none}
+  .rl .gr{flex:none;aspect-ratio:3/4}
+  .bugle{grid-template-columns:1fr}
+  .boards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .discs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .loc{flex-direction:column;height:auto}
+  .lz{flex:0 0 64px}
+  .lz.on{flex:0 0 auto;min-height:620px}
+  .lz .vt{flex-direction:row;justify-content:space-between;padding:0 20px}
+  .lz .vt span{writing-mode:horizontal-tb;transform:none}
+  .lz .in{width:100%;grid-template-columns:1fr}
+  .in aside{display:none}
+  .scene{min-height:auto;padding-top:calc(var(--top) + 40px);padding-bottom:60px}
+  .open,.pc{padding:var(--top) 0 var(--bot)}
+}
+@media (max-width:720px){
+  .bar{gap:10px;padding:0 12px}.logo{letter-spacing:.2em;font-size:12px}.role small,.ib.hide-s{display:none}.role{padding-right:10px}
+  .player{padding:0 12px;gap:10px}.dur{display:none}.track a span{display:none}
+  .frame{height:auto;min-height:calc(100vh - var(--top) - var(--bot))}
+  .subt{padding:0 16px;bottom:92px}.corner{display:none}
+  .sh{flex-direction:column;align-items:flex-start;gap:10px}.sh .side{align-items:flex-start;text-align:left}
+  .prev,.arcs,.cast,.discs{grid-template-columns:1fr}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-top{grid-template-columns:1fr}.st-top .r dl div{justify-content:flex-start}
+  .sheet{padding:22px 16px}.st-body td.last,.st-body th.last{display:none}
+  .boards{grid-template-columns:repeat(2,minmax(0,1fr))}.wall{padding:24px 16px}.hgt{display:none}
+  .roll{grid-template-columns:1fr}.roll dt,.roll dd{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  body::after,.tick .run{animation:none}
+  .lz,.lz .in,.subt,.pc .lines p,.pc .back{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#apertura" aria-label="The Pulse, torna all'apertura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 13 3-9 1.6 2H22"/></svg>The Pulse</a>
+  <nav class="nav" aria-label="Navigazione principale">
+    <a href="#location">Mappa</a><a href="#archi">Minacce</a><a href="#cast">Cast</a><a href="#confronto">Ricercati</a><a href="#quinte">Manuale</a><a href="#scene">Sezioni</a>
+  </nav>
+  <div class="tools">
+    <a class="ib hide-s" href="#" aria-label="Cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
+    <a class="ib" href="#" aria-label="Messaggi, 2 non letti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 6.5h17v11h-17z"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><i class="bd"></i></a>
+    <a class="ib hide-s" href="#" aria-label="Notifiche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></a>
+    <a class="ib hide-s" href="#" aria-label="Il tuo account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5" stroke-linecap="round"/></svg></a>
+    <a class="role" href="#cast" title="Cambia personaggio"><span class="gr ph" style="--ly:30%"><img src="https://images.unsplash.com/photo-1706091673677-00874d643d6e?w=120&q=70&auto=format&fit=crop" alt=""></span><span><small>Nel ruolo di</small><b>Daredevil</b></span></a>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · apertura -->
+  <section class="scene open" id="apertura" data-ch="Apertura">
+    <div class="frame">
+      <div class="gr"><img src="https://images.unsplash.com/photo-1710161975417-ca90369729a0?w=2200&q=74&auto=format&fit=crop" alt="Un incrocio di Manhattan di notte, bagnato dalla pioggia"></div>
+      <p class="slug">EST. HELL'S KITCHEN, TETTI DELLA 47ESIMA – NOTTE</p>
+      <p class="rec"><span class="tally"></span><span data-ny>00:00</span></p>
+      <div class="card">
+        <p class="pres">Il Daily Bugle presenta</p>
+        <h1 class="ttl">The Pulse</h1>
+        <p class="ep">Tre notti al buio</p>
+        <p class="lede">New York, oggi. Durante il Blackout gli eroi hanno tenuto in piedi la città; dal 1° gennaio l'Ordinanza 77 vuole i loro nomi. Scegliete un personaggio canon e scrivete la sua parte.</p>
+        <div class="cta"><a class="btn p" href="#location">Apri la mappa</a><a class="btn" href="#cast">Scegli un personaggio</a></div>
+      </div>
+      <p class="corner l">Ordinanza 77 in vigore tra <b data-cd>15 giorni e 11 ore</b></p>
+      <p class="subt" id="subt" aria-live="off"></p>
+      <p class="corner r">Manhattan, <b data-wx>3°, coperto</b></p>
+    </div>
+  </section>
+
+  <!-- 2 · nelle puntate precedenti -->
+  <section class="scene" id="finora" data-ch="Finora">
+    <div class="wrap">
+      <div class="sh"><h2>Nelle puntate precedenti</h2><div class="side"><p>Quello che è successo a New York prima che arrivaste voi. La trama completa, con date e nomi, è nella Redazione.</p><a class="lnk" href="https://marvelprovacciagdr.forumfree.it/?t=81317410">Leggi la trama</a></div></div>
+      <div class="prev" id="prev"></div>
+      <div class="onair" id="onair"></div>
+    </div>
+  </section>
+
+  <!-- 3 · dietro le quinte -->
+  <section class="scene quinte" id="quinte" data-ch="Dietro le quinte">
+    <div class="wrap">
+      <article class="sheet" id="sheet"></article>
+    </div>
+  </section>
+
+  <!-- 4 · il cast -->
+  <section class="scene" id="cast" data-ch="Cast">
+    <div class="wrap">
+      <div class="sh"><h2>Il cast di questa settimana</h2><div class="side"><p>Solo personaggi canon, un interprete per ruolo. Il volto lo scegliete voi: qui sotto ci sono le foto segnaposto.</p></div></div>
+      <div class="cast" id="castg"></div>
+    </div>
+  </section>
+
+  <!-- 5 · le location -->
+  <section class="scene" id="location" data-ch="Location">
+    <div class="wide">
+      <div class="sh"><h2>Le location</h2><div class="side"><p>Otto zone di New York, ognuna è una sezione di gioco. Toccate una striscia per aprirla.</p></div></div>
+      <div class="loc" id="loc"></div>
+    </div>
+  </section>
+
+  <!-- 6 · gli archi -->
+  <section class="scene" id="archi" data-ch="Archi">
+    <div class="wrap">
+      <div class="sh"><h2>Gli archi della stagione</h2><div class="side"><p>Ogni lunedì ogni arco aggiunge un fotogramma, con i vostri fallimenti e con il silenzio. Si fermano soltanto giocando.</p><a class="lnk" href="https://marvelprovacciagdr.forumfree.it/?t=81317410">Leggi la trama</a></div></div>
+      <div class="arcs" id="arcs"></div>
+    </div>
+  </section>
+
+  <!-- 7 · bugle -->
+  <section class="scene" id="bugle" data-ch="Bugle">
+    <div class="wrap">
+      <div class="sh"><h2>Il Bugle in diretta</h2><div class="side"><p>Ogni settimana l'editoriale di Jameson sposta la Fama dei personaggi. I sondaggi di The Pulse la misurano.</p></div></div>
+      <div class="bugle" id="bugleg"></div>
+    </div>
+  </section>
+
+  <!-- 8 · il confronto -->
+  <section class="scene" id="confronto" data-ch="Confronto">
+    <div class="wrap">
+      <div class="sh"><h2>Il confronto</h2><div class="side"><p>Dodici detenuti sono usciti dal Raft durante il Blackout. Tre sono stati ripresi, nove sono ancora in città.</p><a class="lnk" href="#">Il dossier dei Dodici</a></div></div>
+      <div class="wall" id="wall"></div>
+    </div>
+  </section>
+
+  <!-- 9 · selezione scene -->
+  <section class="scene" id="scene" data-ch="Sezioni">
+    <div class="wrap">
+      <div class="sh"><h2>Selezione scene</h2><div class="side"><p>Tutte le sezioni di gioco, divise come i capitoli di un disco.</p></div></div>
+      <div class="discs" id="discs"></div>
+    </div>
+  </section>
+
+  <!-- 10 · titoli di coda -->
+  <section class="scene end" id="titoli" data-ch="Titoli di coda">
+    <div class="wrap">
+      <p class="tag">Fine dell'episodio</p>
+      <h2 class="ttl" style="text-align:center">The Pulse</h2>
+      <dl class="roll">
+        <dt>Da un'idea di</dt><dd>Lo staff di The Pulse</dd>
+        <dt>Regolamento e sistema</dt><dd>Doppia Vita<small>da Forged in the Dark di John Harper, licenza CC BY 3.0</small></dd>
+        <dt>Personaggi</dt><dd>Marvel<small>Tutti i personaggi appartengono ai rispettivi proprietari</small></dd>
+        <dt>Fotografia</dt><dd>Gli autori di Unsplash</dd>
+        <dt>Skin</dt><dd>The Pulse, prototipo v3</dd>
+        <dt class="sp">Si ringraziano</dt><dd>Le community in Alleanze<small>e chi gioca, scrive e resta sveglio fino a tardi</small></dd>
+      </dl>
+      <p class="fine">The Pulse è un gioco di ruolo amatoriale e senza scopo di lucro. Ogni riferimento a persone reali è casuale; ogni riferimento a vigilanti mascherati è voluto.</p>
+      <p class="stay">Restate seduti.</p>
+    </div>
+  </section>
+
+  <section class="scene pc" id="dopo" data-ch="Dopo i titoli">
+    <div class="frame">
+      <div class="gr"><img src="https://images.unsplash.com/photo-1692037352618-91fff0515a7e?w=2000&q=72&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <p class="slug">INT. IL RAFT, BLOCCO C, CELLA 9 – NOTTE</p>
+      <div class="lines"><p>– Ne mancano nove.</p><p>– No. Ne manca uno solo. Gli altri sono usciti per cercarlo.</p></div>
+      <div class="back"><p>The Pulse tornerà il 1° gennaio.</p><small>Insieme all'Ordinanza 77.</small></div>
+    </div>
+  </section>
+</main>
+
+<nav class="player" aria-label="Capitoli della pagina">
+  <span class="tc" id="tc">00:00:00:00</span>
+  <ol class="track" id="track"></ol>
+  <span class="dur">00:52:00:00</span>
+</nav>
+
+<script>
+/* dati condivisi con il prototipo v1 */
+const MAP = {"land":{"nj":"M0.0 0.0 725.0 211.1 710.0 240.5 685.0 264.8 662.5 290.4 642.5 317.2 624.0 344.7 607.7 373.4 591.6 402.3 575.7 431.2 560.3 460.3 544.9 489.5 529.5 518.7 514.0 547.8 498.0 576.6 485.8 607.5 466.9 634.8 457.3 666.9 449.6 700.0 445.4 734.9 432.0 772.0 402.0 800.0 350.0 806.0 300.0 800.0 240.0 810.0 150.0 840.0 60.0 880.0 0.0 900.0Z","bronx":"M709.9 379.4 715.8 362.0 721.5 344.5 726.9 326.8 731.7 308.9 735.4 290.3 735.1 269.7 741.9 252.8 750.2 236.5 700.0 20.0 880.0 20.0 900.0 120.0 880.0 230.0 840.0 270.0 800.0 285.0 760.0 290.0 720.0 300.0Z","queens":"M603.8 620.8 614.4 597.9 625.5 575.3 636.6 552.6 647.7 530.0 658.8 507.4 669.9 484.8 680.8 462.0 691.4 439.1 702.0 416.2 712.4 393.3 700.0 315.0 760.0 330.0 820.0 322.0 890.0 300.0 1000.0 290.0 1000.0 720.0 930.0 760.0 840.0 780.0 790.0 750.0 720.0 700.0 640.0 650.0Z","brooklyn":"M605.6 621.7 601.1 645.3 594.1 667.7 587.5 690.3 576.0 710.3 557.2 726.7 539.9 743.8 521.9 760.5 489.6 770.0 496.0 800.0 504.0 842.0 520.0 882.0 545.0 920.0 580.0 948.0 640.0 952.0 710.0 930.0 780.0 890.0 835.0 835.0 840.0 780.0 790.0 750.0 720.0 700.0 640.0 650.0Z","staten":"M270.0 836.0 320.0 822.0 372.0 830.0 404.0 858.0 402.0 900.0 372.0 940.0 320.0 980.0 262.0 996.0 200.0 996.0 168.0 960.0 186.0 910.0 222.0 868.0Z","li":"M1000.0 290.0 1000.0 1000.0 900.0 1000.0 930.0 930.0 960.0 850.0 990.0 760.0Z","manhattan":"M470.0 760.0 465.6 750.2 463.9 734.9 469.4 709.4 476.1 681.4 481.3 652.6 493.7 633.8 513.5 606.2 535.4 554.5 566.8 495.1 598.2 435.7 625.4 386.7 647.5 347.7 667.3 320.0 687.9 292.8 707.7 271.5 724.2 261.0 724.2 261.0 725.5 280.5 719.9 309.1 710.0 341.8 699.2 374.0 680.7 414.8 657.0 465.6 627.4 526.0 597.8 586.3 579.4 639.8 570.4 672.9 563.3 694.4 540.3 714.1 519.3 734.8 499.6 753.1 483.4 759.3 470.0 760.0Z"},"isl":{"roosevelt":"M631.4 528.0 638.5 531.6 662.1 487.5 655.0 483.9Z","governors":"M470.0 792.0 490.0 786.0 502.0 800.0 488.0 814.0 472.0 808.0Z","liberty":"M420.0 808.0 430.0 802.0 436.0 812.0 426.0 818.0Z","rikers":"M752.0 304.0 778.0 298.0 788.0 310.0 768.0 320.0 750.0 316.0Z"},"cp":"M594.5 471.5 630.3 489.7 669.6 409.2 636.5 392.3Z","streets":{"manhattan":"M652 70L283 734M675 82L306 747M697 95L329 760M720 108L352 772M743 120L374 785M765 133L397 798M788 145L420 810M811 158L443 823M834 171L465 835M856 183L488 848M879 196L511 861M652 70L897 206M647 79L892 214M642 87L887 223M637 96L882 232M632 105L877 241M628 114L872 249M623 122L868 258M618 131L863 267M613 140L858 275M608 148L853 284M603 157L848 293M598 166L843 302M594 175L838 310M589 183L834 319M584 192L829 328M579 201L824 337M574 210L819 345M569 218L814 354M565 227L809 363M560 236L805 372M555 245L800 380M550 253L795 389M545 262L790 398M540 271L785 407M535 280L780 415M531 288L775 424M526 297L771 433M521 306L766 442M516 315L761 450M511 323L756 459M506 332L751 468M501 341L746 477M497 350L742 485M492 358L737 494M487 367L732 503M482 376L727 512M477 385L722 520M472 393L717 529M468 402L712 538M463 411L708 547M458 420L703 555M453 428L698 564M448 437L693 573M443 446L688 582M438 455L683 590M434 463L679 599M429 472L674 608M424 481L669 617M419 490L664 625M414 498L659 634M409 507L654 643M405 516L649 652M400 525L645 660M395 533L640 669M390 542L635 678M385 551L630 687M380 560L625 695M375 568L620 704M371 577L615 713M366 586L611 722M361 595L606 730M356 603L601 739M351 612L596 748M346 621L591 757M342 630L586 765M337 638L582 774M332 647L577 783M327 656L572 792M322 665L567 800M317 673L562 809M312 682L557 818M308 691L552 826M303 699L548 835M298 708L543 844M293 717L538 853M288 726L533 861M283 734L528 870","bronx":"M644 -32L599 285M660 -30L615 287M676 -28L631 289M691 -25L647 291M707 -23L663 294M723 -21L679 296M739 -19L694 298M755 -17L710 300M771 -14L726 303M787 -12L742 305M802 -10L758 307M818 -8L774 309M834 -5L790 312M850 -3L805 314M866 -1L821 316M882 1L837 318M897 4L853 320M913 6L869 323M929 8L885 325M945 10L900 327M961 12L916 329M977 15L932 332M644 -32L981 15M642 -20L979 27M641 -8L977 39M639 4L976 51M637 15L974 63M636 27L972 75M634 39L971 87M632 51L969 98M631 63L967 110M629 75L966 122M627 87L964 134M626 99L962 146M624 110L961 158M622 122L959 170M621 134L957 182M619 146L956 193M617 158L954 205M616 170L952 217M614 182L951 229M612 194L949 241M611 206L947 253M609 217L946 265M607 229L944 277M606 241L942 289M604 253L941 300M602 265L939 312M601 277L937 324","queens":"M556 316L629 831M574 313L646 828M592 311L664 826M610 308L682 823M627 306L700 821M645 303L718 818M663 301L735 816M681 298L753 813M699 296L771 811M717 293L789 808M734 291L807 806M752 288L825 803M770 286L842 801M788 283L860 798M806 281L878 796M824 278L896 793M841 276L914 791M859 273L932 788M877 271L949 786M895 268L967 783M913 266L985 781M930 263L1003 778M948 261L1021 776M966 258L1038 773M984 256L1056 771M1002 253L1074 768M1020 251L1092 766M556 316L1031 249M558 330L1033 263M560 344L1035 277M562 358L1037 291M564 371L1039 305M566 385L1041 318M568 399L1043 332M570 413L1045 346M572 427L1047 360M574 441L1049 374M576 455L1051 388M578 468L1053 402M580 482L1055 415M581 496L1057 429M583 510L1059 443M585 524L1061 457M587 538L1063 471M589 552L1065 485M591 565L1067 499M593 579L1068 513M595 593L1070 526M597 607L1072 540M599 621L1074 554M601 635L1076 568M603 649L1078 582M605 663L1080 596M607 676L1082 610M609 690L1084 623M611 704L1086 637M613 718L1088 651M615 732L1090 665M617 746L1092 679M619 760L1094 693M620 773L1096 707M622 787L1098 720M624 801L1100 734M626 815L1102 748M628 829L1104 762","brooklyn":"M514 588L418 976M531 592L434 980M547 596L451 984M564 600L467 988M580 604L484 992M597 608L500 996M613 612L517 1000M630 616L533 1004M646 620L550 1009M663 625L566 1013M679 629L583 1017M696 633L599 1021M712 637L615 1025M729 641L632 1029M745 645L648 1033M762 649L665 1037M778 653L681 1041M795 657L698 1046M811 662L714 1050M828 666L731 1054M844 670L747 1058M861 674L764 1062M877 678L780 1066M894 682L797 1070M514 588L902 684M511 600L899 697M508 613L896 710M505 625L893 722M502 638L890 735M499 651L887 747M495 663L884 760M492 676L880 773M489 688L877 785M486 701L874 798M483 714L871 810M480 726L868 823M477 739L865 836M473 752L862 848M470 764L858 861M467 777L855 874M464 789L852 886M461 802L849 899M458 815L846 911M455 827L843 924M451 840L840 937M448 852L836 949M445 865L833 962M442 878L830 974M439 890L827 987M436 903L824 1000M433 916L821 1012M429 928L818 1025M426 941L814 1038M423 953L811 1050M420 966L808 1063","staten":"M196 711L101 974M217 718L121 981M238 726L142 989M258 733L163 996M279 741L183 1004M300 748L204 1011M320 756L225 1019M341 763L245 1026M362 771L266 1034M382 778L287 1041M403 786L307 1049M424 793L328 1056M444 801L349 1064M196 711L459 806M189 729L453 825M183 748L446 844M176 767L439 863M169 786L432 882M162 805L425 900M155 823L418 919M148 842L412 938M142 861L405 957M135 880L398 975M128 898L391 994M121 917L384 1013M114 936L377 1032M107 955L371 1051M101 974L364 1069"},"avenues":"M483 735L719 271M532 603L692 307M550 644L694 340","bridges":"M506 747L516 764M528 727L543 741M559 698L578 708M627 526L645 535M688 293L668 283M706 353L717 358","pts":{"midtown":[594,528],"hellskitchen":[564,519],"harlem":[673,361],"village":[518,659],"downtown":[485,730],"brooklyn":[650,830],"queens":[820,520],"bronx":[790,150],"staten":[290,900],"isole":[486,800],"tower":[597,511],"baxter":[618,502],"sanctum":[504,652],"forest":[860,610],"raft":[770,309],"cp":[633,441]}};
+/* ============ THE PULSE · dati del prototipo ============ */
+const LV = ["", "Strada", "Città", "Nazione", "Mondo", "Cosmo"];
+
+const TICKER = [
+  "Ordinanza 77: dal 1° gennaio registrazione obbligatoria per ogni individuo potenziato che opera nei cinque distretti",
+  "Il Raft conferma: nove evasi del Blackout ancora in libertà",
+  "Fisk Renewal acquista altri tre isolati a Hell's Kitchen. Il Comune ringrazia",
+  "Linea 7 sospesa tra Queensboro Plaza e 74th Street per «perdita di liquido non identificato»",
+  "Avvistamento confermato: l'Uomo Ragno sopra il Queensboro Bridge alle 23:12",
+  "Damage Control: rimosse 41 tonnellate di detriti dal Blackout di ottobre",
+  "Jameson: «Trenta nomi, trenta maschere. Il conto alla rovescia è cominciato»",
+  "Meteo: pioggia mista a neve su Manhattan dopo mezzanotte, vento da nord-ovest"
+];
+
+const FEED = [
+  { lv: 2, z: "hellskitchen", t: "Scontro sui tetti della 47esima", where: "Hell's Kitchen", ago: "4 min fa", eyes: 1284, img: "1606022831434-91293aebf25a" },
+  { lv: 3, z: "queens", t: "Sostanza nera sui binari della linea 7", where: "Queens · 74th St", ago: "11 min fa", eyes: 3411, img: "1643650610254-d6c2cf74e813" },
+  { lv: 3, z: "village", t: "Campane fuori orario a Mott Street", where: "Chinatown", ago: "26 min fa", eyes: 642, img: "1523970887933-5b08c586ad76" }
+];
+
+/* Le otto zone di gioco: ognuna è una sezione del forum */
+const ZONES = [
+  { id: "midtown", name: "Midtown e Times Square", short: "Midtown", area: "Manhattan", lv: 2, img: "1508849789987-4e5333c12b78", coord: "40.7580° N · 73.9855° W", pins: ["midtown"],
+    d: "Insegne accese anche durante il Blackout, grazie ai generatori della Torre. Qui la città si mette in mostra: turisti, telecamere ovunque, la redazione del Daily Bugle e l'ombra lunga della Avengers Tower.",
+    ctl: [["Avengers", 34, "#eeece6"], ["Damage Control", 30, "#ffd21f"], ["Daily Bugle", 20, "#ff2b2b"], ["Nessuno", 16, "#3a3a40"]],
+    places: [["Avengers Tower", "Le luci dell'ultimo piano non si spengono mai. Nessuno risponde al citofono da settimane."], ["Baxter Building", "I Fantastici Quattro sono ancora in città. Più o meno: dipende da quale dimensione intendete."], ["Redazione del Daily Bugle", "Trentanovesimo piano. Caffè pessimo, scrivanie in fila, una porta di vetro con un nome sopra."], ["Grand Central", "Il ventre della città. Chi vuole sparire passa di qui, e quasi sempre ci riesce."]],
+    rumors: [["Qualcuno ha visto un'armatura rossa e oro sopra la 42esima alle quattro del mattino. Gli Avengers non commentano.", 312], ["Damage Control assume. Pagano bene e non fanno domande. O meglio: le fanno a voi, dopo.", 188], ["Al Bugle dicono che Jameson tenga in cassaforte un dossier con trenta nomi veri. Pronto per il 1° gennaio.", 540]],
+    npcs: [["J. Jonah Jameson", "Editore, Daily Bugle"], ["Anne-Marie Hoag", "Direttrice, Damage Control"], ["Robbie Robertson", "Caporedattore, Daily Bugle"]],
+    scenes: [["Il cartellone che parla", "Città", "Un maxischermo di Times Square trasmette nomi e indirizzi. Uno alla volta. Il prossimo potrebbe essere il tuo.", ["SM", "JJ", "+2"], "12 min", 14], ["Colloquio di lavoro al Bugle", "Strada", "Robertson cerca un fotografo. Jameson cerca un capro espiatorio. Tu cerchi l'affitto.", ["PP", "RR"], "1 h", 6], ["Ascensore bloccato alla Baxter", "Città", "Trentadue piani, sei persone, una cabina che continua a salire oltre il tetto.", ["SS", "KB", "+1"], "ieri", 22]],
+    clock: ["La lista di Jameson", 3, 6, "Ogni segmento è un nome pubblicato. A sei, la lista esce in prima pagina."] },
+  { id: "hellskitchen", name: "Hell's Kitchen", short: "Hell's Kitchen", area: "Manhattan", lv: 2, img: "1571366657764-16ca342d3284", coord: "40.7638° N · 73.9918° W", pins: ["hellskitchen"],
+    d: "Il quartiere che ha resistito al buio con le proprie mani. Ora i cantieri della Fisk Renewal sono ovunque, e chi rifiuta di vendere ha smesso di uscire la sera.",
+    ctl: [["Fisk Renewal", 46, "#ff2b2b"], ["Vigilanti", 24, "#eeece6"], ["NYPD · Unità 77", 18, "#ffd21f"], ["Gang locali", 12, "#3a3a40"]],
+    places: [["Nelson & Murdock", "Studio legale al terzo piano, senza ascensore. Clienti che pagano in torte, quando pagano."], ["Josie's", "Il bar dove nessuno ricorda niente. Il vetro della finestra è stato sostituito undici volte."], ["Fogwell's Gym", "Palestra di boxe chiusa da anni. Eppure, di notte, la luce del ring è accesa."], ["Molo 50", "Container che arrivano senza bolla di carico. Gru che si muovono a luci spente."]],
+    rumors: [["La Fisk Renewal offre il doppio del valore per gli appartamenti sulla 48esima. Chi ha detto no ha avuto un incendio.", 421], ["Il diavolo è tornato sui tetti. Mio cugino giura che non si è nemmeno girato a guardarlo.", 276], ["Turk vende di nuovo armi dal retro della lavanderia. Armi strane, che ronzano quando le tocchi.", 97]],
+    npcs: [["Wilson Fisk", "Filantropo, Fisk Renewal"], ["Turk Barrett", "Intermediario, a pagamento"], ["Padre Paul Lantom", "Parroco, Clinton Church"]],
+    scenes: [["Un incendio sulla 48esima", "Città", "Tre famiglie, un palazzo, una tanica di benzina dimenticata vicino al contatore. Qualcuno l'ha lasciata lì apposta.", ["DD", "JJ"], "ieri", 31], ["Josie's, ore 2:00", "Strada", "Un uomo con un cappotto troppo costoso per questo bar chiede di Matt Murdock.", ["DD", "FN", "+1"], "8 min", 9], ["Udienza preliminare: il caso Delgado", "Strada", "Il cliente è innocente. Le prove dicono il contrario. Le prove le ha portate l'Unità 77.", ["DD", "KP"], "3 g", 18]],
+    clock: ["Il Rinascimento di Fisk", 5, 8, "A otto segmenti Hell's Kitchen è sua: la polizia smette di rispondere e gli affitti raddoppiano."] },
+  { id: "harlem", name: "Harlem e Upper Manhattan", short: "Harlem", area: "Manhattan", lv: 1, img: "1542389134-ee23a1aa8e71", coord: "40.8116° N · 73.9465° W", pins: ["harlem"],
+    d: "Harlem ha un eroe che non ha mai chiesto di esserlo e una consigliera comunale che vorrebbe registrarlo. A Sugar Hill si parla di lui come di un vicino di casa: con rispetto, e con un po' di paura.",
+    ctl: [["Luke Cage e amici", 40, "#eeece6"], ["Mariah Dillard", 32, "#ff2b2b"], ["NYPD", 16, "#ffd21f"], ["Nessuno", 12, "#3a3a40"]],
+    places: [["Harlem's Paradise", "Il locale dove si decidono le elezioni, tra un set di jazz e l'altro."], ["Il barbiere di Pop", "Zona neutrale per tradizione. Chi tira fuori una pistola qui dentro non trova più un barbiere in tutta la città."], ["Sugar Hill", "Brownstone, scale di pietra, segreti di famiglia che valgono più delle case."], ["Washington Heights", "Dove finisce la mappa della polizia e comincia quella dei vicini."]],
+    rumors: [["Mariah Dillard ha votato sì all'Ordinanza 77. Dicono per proteggere il quartiere. Dicono.", 388], ["Proiettili che non lo scalfiscono. Ma qualcuno, in un capannone a nord, ne sta producendo di nuovi.", 241], ["Misty Knight ha chiesto il trasferimento all'Unità 77. Nessuno capisce da che parte stia.", 156]],
+    npcs: [["Mariah Dillard", "Consigliera comunale"], ["Misty Knight", "Detective, NYPD"], ["Claire Temple", "Infermiera, Metro-General"]],
+    scenes: [["Il barbiere chiude alle otto", "Strada", "Un ragazzo entra di corsa e si nasconde sotto la poltrona. Fuori, due auto senza targa.", ["LC", "CT"], "40 min", 11], ["Proiettili Judas", "Città", "Un carico intercettato al porto contiene munizioni con un marchio che non dovrebbe più esistere.", ["LC", "MK", "+1"], "2 g", 17], ["Comizio a Marcus Garvey Park", "Strada", "Dillard parla di sicurezza. La folla vuole sentire un altro nome.", ["LC"], "4 g", 5]] },
+  { id: "village", name: "Greenwich Village e Downtown", short: "Village e Downtown", area: "Manhattan", lv: 3, img: "1547602044-adc6f6fa3c25", coord: "40.7336° N · 74.0027° W", pins: ["village", "downtown"],
+    d: "Le strade storte del Village nascondono un portone al 177A di Bleecker Street che non tutti riescono a vedere. Più a sud, a Chinatown, le campane di un tempio suonano a ore sbagliate.",
+    ctl: [["Arti mistiche", 30, "#b07cff"], ["La Mano", 30, "#ff2b2b"], ["Rand Enterprises", 22, "#ffd21f"], ["Nessuno", 18, "#3a3a40"]],
+    places: [["Sanctum Sanctorum", "177A Bleecker Street. Le finestre cambiano forma quando non le guardi."], ["Mott Street", "Ristoranti che chiudono e riaprono con lo stesso nome e proprietari diversi."], ["Empire State University", "Laboratori aperti tutta la notte, borse di studio pagate da sponsor senza nome."], ["Financial District", "La torre della Rand Enterprises, dove un consiglio d'amministrazione decide il destino di un monastero sulle montagne."]],
+    rumors: [["Durante il Blackout il Sanctum era l'unico edificio con le finestre accese. E non era luce elettrica.", 602], ["La Mano compra ristoranti a Chinatown. Paga in contanti e in oro che nessuno sa datare.", 344], ["All'Empire State University un professore di genetica è sparito con i suoi tre studenti migliori.", 129]],
+    npcs: [["Wong", "Bibliotecario, Sanctum Sanctorum"], ["Madame Gao", "La Mano"], ["Colleen Wing", "Insegnante di arti marziali"]],
+    scenes: [["Le campane di Mott Street", "Nazione", "Ogni rintocco fuori orario coincide con una scomparsa. Siamo a sei.", ["IF", "CW", "+2"], "26 min", 24], ["Una porta su Bleecker", "Mondo", "La porta del Sanctum si apre da sola. Dall'altra parte non c'è un corridoio.", ["DS", "WG"], "5 h", 12], ["Consiglio straordinario", "Strada", "Votazione a porte chiuse alla Rand Enterprises. Danny Rand non è invitato.", ["IF"], "2 g", 7]],
+    clock: ["Le campane di Mott Street", 3, 6, "A sei segmenti La Mano completa il rituale sotto Chinatown. Nessuno sa a cosa serva."] },
+  { id: "brooklyn", name: "Brooklyn", short: "Brooklyn", area: "Gli altri distretti", lv: 1, img: "1780587449746-57b764be6b37", coord: "40.6782° N · 73.9442° W", pins: ["brooklyn"],
+    d: "Da Red Hook a Bed-Stuy, Brooklyn ha attraversato il Blackout con i generatori dei vicini e le grigliate in strada. Ma ai moli di Red Hook le gru si sono mosse per tre notti di fila, a luci spente.",
+    ctl: [["Maggia", 34, "#ff2b2b"], ["Comunità di quartiere", 30, "#eeece6"], ["NYPD", 20, "#ffd21f"], ["Nessuno", 16, "#3a3a40"]],
+    places: [["Moli di Red Hook", "Gru, magazzini, un bar di pescatori dove si parla solo italiano e russo."], ["Brooklyn Navy Yard", "Un hangar che risulta vuoto da quarant'anni consuma più corrente di un ospedale."], ["Bed-Stuy", "Palazzine in mattoni, tetti piatti, perfetti per correre e per guardare."], ["Coney Island", "Il luna park d'inverno: giostre ferme, insegne spente, porte sul retro aperte."]],
+    rumors: [["Al Navy Yard c'è un hangar vuoto da quarant'anni. Consuma più elettricità del Brooklyn Hospital.", 214], ["Un ragazzo con la maschera e una felpa nera salta tra i tetti di Bed-Stuy. Non è quello del Queens.", 467], ["La Maggia ha riaperto le bische sul lungomare di Coney Island.", 88]],
+    npcs: [["Hammerhead", "Capo, Maggia"], ["Jefferson Davis", "Agente, NYPD"], ["Kate Bishop", "Avvistata spesso, mai fermata"]],
+    scenes: [["Gru a luci spente", "Città", "Tre notti, tre container. Il quarto arriva stanotte.", ["KB", "+1"], "1 h", 8], ["Bed-Stuy, tetto della 9", "Strada", "Due maschere, un tetto solo, nessuna voglia di presentarsi.", ["MM", "SM"], "6 h", 15], ["La bisca di Coney Island", "Strada", "Un tavolo di poker dove si punta con favori, non con fiches.", ["BC", "HH"], "3 g", 10]] },
+  { id: "queens", name: "Queens", short: "Queens", area: "Gli altri distretti", lv: 3, img: "1636417372074-1cb593fb9c38", coord: "40.7282° N · 73.7949° W", pins: ["queens"],
+    d: "Il distretto più vario della città è anche quello che si lamenta di meno. Forest Hills, Astoria, Flushing: villette, metropolitana sopraelevata e, da ottobre, una sostanza nera che cola dai condotti della linea 7.",
+    ctl: [["Sconosciuto", 38, "#b07cff"], ["Oscorp", 24, "#ff2b2b"], ["Comunità di quartiere", 22, "#eeece6"], ["NYPD", 16, "#ffd21f"]],
+    places: [["Forest Hills", "Villette con il prato, zie che preparano il plumcake, nipoti che rientrano dalla finestra."], ["Flushing Meadows", "L'Unisphere, i resti di una fiera del futuro e un sottosuolo che nessuno ha mai mappato."], ["Astoria", "Un capannone Oscorp senza insegna. Solo guardie e camion frigorifero."], ["Linea 7 sopraelevata", "Il treno che taglia il distretto. Da ottobre lascia una scia nera sui binari."]],
+    rumors: [["Alla fermata di 74th Street un senzatetto giura che l'ombra di un treno gli abbia parlato.", 531], ["L'Uomo Ragno non si vede da quattro giorni. Il Bugle dice che si nasconde. Mia nonna dice che studia.", 702], ["Oscorp ha comprato un capannone ad Astoria. Nessun cartello, solo guardie.", 143]],
+    npcs: [["May Parker", "Volontaria, F.E.A.S.T."], ["Ned Leeds", "Reporter, Daily Bugle"], ["Norman Osborn", "Amministratore, Oscorp"]],
+    scenes: [["Linea 7, ultima corsa", "Nazione", "Il treno delle 2:14 non è mai arrivato a Flushing. Il conducente sì, ma non ricorda niente.", ["SM", "+2"], "11 min", 20], ["Raccolta fondi F.E.A.S.T.", "Strada", "Una cena di beneficenza, un ospite d'onore troppo generoso, un buffet troppo silenzioso.", ["PP", "MP"], "1 g", 9], ["Capannone Oscorp", "Città", "Entrare è facile. Il problema è quello che c'è nelle celle frigorifere.", ["SM", "BC"], "3 g", 16]],
+    clock: ["Nero nella linea 7", 2, 8, "Ogni segmento è una stazione contaminata. A otto, la cosa nei tunnel trova un ospite."] },
+  { id: "bronx", name: "Bronx e Staten Island", short: "Bronx e Staten Island", area: "Gli altri distretti", lv: 1, img: "1673349591415-867e93f1df50", coord: "40.8448° N · 73.8648° W", pins: ["bronx", "staten"],
+    d: "Hunts Point si sveglia alle tre del mattino con i camion del mercato. Staten Island guarda tutto dall'altra parte della baia e, dopo il Blackout, ha fermato il traghetto per due giorni.",
+    ctl: [["Tombstone", 36, "#ff2b2b"], ["Il Punitore", 18, "#eeece6"], ["NYPD · Unità 77", 26, "#ffd21f"], ["Nessuno", 20, "#3a3a40"]],
+    places: [["Hunts Point", "Il mercato all'ingrosso più grande della città. Si compra di tutto, se sai a chi chiedere."], ["Yankee Stadium", "Il parcheggio est è diventato un deposito di mezzi blindati dell'Unità 77."], ["Traghetto di Staten Island", "Gratuito, sempre in orario, perfetto per sparire in mezzo ai pendolari."], ["Fresh Kills", "La vecchia discarica diventata parco. D'inverno gli alberi non perdono le foglie."]],
+    rumors: [["Al mercato di Hunts Point un tizio compra pezzi di armature Stark. Paga molto bene.", 230], ["Un furgone nero con un teschio sul cofano. Tre spacciatori in meno a Mott Haven.", 612], ["A Fresh Kills crescono alberi che d'inverno non perdono le foglie.", 74]],
+    npcs: [["Tombstone", "Boss, South Bronx"], ["Yuri Watanabe", "Capitano, Unità 77"], ["Microchip", "Fornitore, senza indirizzo"]],
+    scenes: [["Il mercato delle tre", "Strada", "Un furgone frigorifero, una consegna sbagliata, un pacco che si muove.", ["FC"], "2 h", 6], ["Un furgone nero a Mott Haven", "Città", "L'Unità 77 ha un nome e un indirizzo. Il Punitore li ha da due giorni.", ["FC", "YW"], "1 g", 13], ["Fresh Kills, sentiero chiuso", "Città", "Il parco è recintato da Damage Control. Gli alberi, dicono, si spostano.", ["DS"], "5 g", 4]] },
+  { id: "isole", name: "Isole e acque", short: "Isole e acque", area: "Gli altri distretti", lv: 3, img: "1565475513174-ee28acb883ef", coord: "40.6892° N · 74.0445° W", pins: ["isole"],
+    d: "Liberty, Ellis, Governors, Roosevelt e, dove le mappe turistiche non arrivano, il Raft: il carcere di massima sicurezza per detenuti potenziati. Durante il Blackout le porte si sono aperte da sole. Dodici non sono rientrati.",
+    ctl: [["S.H.I.E.L.D.", 34, "#eeece6"], ["Damage Control", 26, "#ffd21f"], ["Evasi del Raft", 24, "#ff2b2b"], ["Ignoto", 16, "#b07cff"]],
+    places: [["Il Raft", "Massima sicurezza, minima trasparenza. Tre guardie hanno chiesto il trasferimento dopo il Blackout."], ["Governors Island", "Deposito 9 di Damage Control: i rottami del Blackout. Qualcuno, dentro, si muove ancora."], ["Roosevelt Island", "La funivia, l'ospedale abbandonato, un molo senza luci che si anima ogni giovedì."], ["Liberty Island", "La statua guarda a sud-est. Da ottobre, la torcia resta accesa anche quando la spengono."]],
+    rumors: [["Il Raft è di nuovo operativo. Ma le guardie del turno di notte dicono che le celle vuote parlano.", 489], ["Governors Island: Damage Control ci porta i rottami del Blackout. E qualcosa che si muove ancora.", 351], ["Sotto la funivia di Roosevelt Island un'imbarcazione senza luci attracca ogni giovedì.", 122]],
+    npcs: [["Maria Hill", "Vicedirettrice, S.H.I.E.L.D."], ["Namor", "Avvistato nella baia"], ["Elettro", "Evaso, ricercato"]],
+    scenes: [["Il Raft, ala B", "Mondo", "La ricostruzione delle 72 ore del Blackout, cella per cella. Le registrazioni sono state cancellate. Quasi tutte.", ["MH", "+3"], "3 h", 27], ["Un'ombra nella baia", "Nazione", "Un sottomarino senza bandiera chiede asilo. Solo a voce, solo a voi.", ["NM"], "2 g", 8], ["Deposito 9", "Città", "Inventario dei rottami. Uno dei pezzi ha cambiato posto da solo.", ["AH", "KB"], "4 g", 11]] }
+];
+const ZBY = Object.fromEntries(ZONES.map(z => [z.id, z]));
+
+/* Punti di riferimento (solo indicativi, non sezioni) */
+const POI = [
+  ["tower", "Avengers Tower"], ["baxter", "Baxter Building"], ["sanctum", "Sanctum Sanctorum"], ["forest", "Forest Hills"], ["raft", "Il Raft"], ["cp", "Central Park"]
+];
+
+/* Orologi di città (fronti di minaccia) */
+const CLOCKS = [
+  { fac: "Fisk Renewal · Hell's Kitchen", t: "Il Rinascimento di Fisk", n: 8, f: 5, img: "1788820194578-6391ad798609",
+    d: "Wilson Fisk compra il quartiere un isolato alla volta, con la benedizione del Comune e dei fotografi. A otto segmenti Hell's Kitchen è sua.",
+    stop: ["Prove dei roghi sulla 48esima", "Un testimone protetto fino al processo", "Un voto contrario in consiglio comunale"], last: "2 giorni fa" },
+  { fac: "La Mano · Chinatown", t: "Le campane di Mott Street", n: 6, f: 3, img: "1523970887933-5b08c586ad76",
+    d: "Ogni rintocco fuori orario coincide con una scomparsa. Sotto i ristoranti di Mott Street si scava da settimane.",
+    stop: ["Trovare l'ingresso dei tunnel", "Riportare a casa uno degli scomparsi", "Interrompere il rintocco"], last: "ieri" },
+  { fac: "Sconosciuto · Queens", t: "Nero nella linea 7", n: 8, f: 2, img: "1643650610254-d6c2cf74e813",
+    d: "Una sostanza nera cola dai condotti della sopraelevata. Si muove contro gravità e reagisce al suono dei treni.",
+    stop: ["Un campione analizzato da un genio", "Chiudere una stazione con le buone", "Scoprire chi l'ha portata qui"], last: "6 giorni fa" },
+  { fac: "Hydra · Unità 77", t: "Teste nascoste", n: 8, f: 4, img: "1606022831434-91293aebf25a",
+    d: "Due agenti della nuova Unità 77 hanno lo stesso tatuaggio sotto il cinturino dell'orologio. L'Ordinanza è il loro registro.",
+    stop: ["Smascherare un agente in pubblico", "Rubare il database delle registrazioni", "Convincere Misty Knight"], last: "3 giorni fa" }
+];
+
+/* Avvistati: personaggi canon */
+const SIGHT = [
+  { c: "Daredevil", id: "Matt Murdock", z: "Hell's Kitchen", seen: "Tetti della 47esima, 02:14", st: "play", fama: 0, img: "1706091673677-00874d643d6e", arch: "Vigilante" },
+  { c: "L'Uomo Ragno", id: "Peter Parker", z: "Queens", seen: "Sopra la linea 7, 23:12", st: "free", fama: -2, img: "1561833726-f7edc0273b68", arch: "Genio" },
+  { c: "Jessica Jones", id: "Jessica Jones", z: "Hell's Kitchen", seen: "Alias Investigations, finestra rotta", st: "free", fama: -1, img: "1631521835033-612c70a7b794", arch: "Colosso" },
+  { c: "Luke Cage", id: "Carl Lucas", z: "Harlem", seen: "Barbiere di Pop, 19:40", st: "free", fama: 2, img: "1637059880830-59a90102de77", arch: "Colosso" },
+  { c: "Pugno d'Acciaio", id: "Danny Rand", z: "Chinatown", seen: "Mott Street, 01:05", st: "free", fama: 1, img: "1559654189-342d45b54b1e", arch: "Mistico" },
+  { c: "Il Punitore", id: "Frank Castle", z: "Bronx", seen: "Mott Haven, furgone nero", st: "want", fama: -3, img: "1619390613210-3199cdfeed28", arch: "Vigilante" },
+  { c: "Gatta Nera", id: "Felicia Hardy", z: "Midtown", seen: "Terrazza di un attico, 03:30", st: "free", fama: -1, img: "1607459731846-449736ccc4f5", arch: "Ombra" },
+  { c: "Moon Knight", id: "Marc Spector", z: "Midtown", seen: "Sotto la luna, Central Park", st: "free", fama: -2, img: "1570216601541-fa11cfaf03e5", arch: "Vigilante" },
+  { c: "Occhio di Falco", id: "Kate Bishop", z: "Brooklyn", seen: "Gru del molo di Red Hook", st: "free", fama: 1, img: "1642271040896-1c0ad5ecf785", arch: "Agente" },
+  { c: "Doctor Strange", id: "Stephen Strange", z: "Village", seen: "177A Bleecker St, finestra", st: "free", fama: 1, img: "1415889455891-23bbf19ee5c7", arch: "Mistico" }
+];
+
+const POLL = [["Luke Cage", 71], ["Occhio di Falco", 64], ["Pugno d'Acciaio", 58], ["Daredevil", 49], ["L'Uomo Ragno", 38], ["Il Punitore", 22]];
+
+/* I Dodici del Raft */
+const RAFT = [
+  ["Elettro", "Max Dillon", 1, 2, "$400.000", "Sottostazione Con Ed, Hunts Point. Spegnete le luci, non accendetele."],
+  ["Rhino", "Aleksei Sytsevich", 0, 2, "", "Fermato sul Brooklyn Bridge il 21 ottobre."],
+  ["Bullseye", "Identità incerta", 1, 1, "$500.000", "Non lancia mai due volte. Avvicinarsi solo in gruppo."],
+  ["Typhoid Mary", "Mary Walker", 1, 1, "$200.000", "Due personalità, nessuna amichevole. Vista a Hell's Kitchen."],
+  ["Scorpione", "Mac Gargan", 0, 2, "", "Catturato in un parcheggio del Queens il 3 novembre."],
+  ["Shocker", "Herman Schultz", 1, 1, "$150.000", "Due rapine in banca a Flushing. Lascia crepe nei caveau."],
+  ["Mister Negative", "Martin Li", 1, 2, "$350.000", "Ha finanziato mense per i poveri. Ora finanzia altro."],
+  ["Crossbones", "Brock Rumlow", 1, 2, "$450.000", "Ex agente S.H.I.E.L.D. Possibili legami con l'Hydra."],
+  ["L'Uomo Porpora", "Zebediah Killgrave", 1, 2, "$600.000", "Non ascoltatelo. Non rispondetegli. Non obbedite."],
+  ["Mysterio", "Quentin Beck", 1, 2, "$300.000", "Avvistato in tre punti della città nello stesso minuto."],
+  ["Avvoltoio", "Adrian Toomes", 0, 2, "", "Abbattuto sopra il Navy Yard il 9 novembre."],
+  ["Whiplash", "Mark Scarlotti", 1, 1, "$180.000", "Lavora su commissione. Le fruste tagliano l'acciaio."]
+];
+
+const SCANNER = [
+  ["10-13", "Agente a terra, W 47th e 10th Ave. Unità 77 in arrivo", "r"],
+  ["10-34", "Rissa in corso all'interno di Josie's. Nessun potenziato segnalato", ""],
+  ["AVV", "Sagoma sui cavi del Queensboro Bridge. Nessun intervento richiesto", "y"],
+  ["10-52", "Ambulanza a Mott St. Ferite da lama, armi antiche", "r"],
+  ["10-31", "Effrazione al Navy Yard, hangar 9. Allarme disattivato da remoto", ""],
+  ["D.C.", "Squadra 4 su Bleecker St. Anomalia gravitazionale in esaurimento", "v"],
+  ["10-85", "Blackout localizzato a Hunts Point, quattro isolati. Richiesti rinforzi", "y"],
+  ["10-13", "Contatto con individuo potenziato, linea 7. Sostanza nera sui binari", "r"],
+  ["U-77", "Fermo di individuo non registrato a Harlem. Rilasciato su cauzione", ""],
+  ["10-10", "Possibile reato al Molo 50. Container aperti, nessuno in vista", ""],
+  ["AVV", "Armatura in volo sopra la 42esima. Transponder spento", "y"],
+  ["10-54", "Incidente stradale su Canal St. Un'auto ripiegata a metà", ""],
+  ["S.H.I.", "Divieto di sorvolo sulla baia fino alle 06:00", "v"],
+  ["10-13", "Spari su Hunts Point Ave. Un testimone parla di un teschio bianco", "r"]
+];
+
+const CHANNELS = [
+  ["The Pulse", ["Redazione", "Ingresso", "Il Manuale", "Alleanze"], "#sistema"],
+  ["Dossier", ["Registro", "Schede approvate", "Schede in revisione", "Personaggi occupati", "Cercasi legami", "Risorse e tecnologia"], "#dossier"],
+  ["Basi", ["Torri e covi", "Vita privata", "Laboratori e infermerie", "Bacheca delle Allerte"], "#minacce"],
+  ["Allerte", ["Livello Strada", "Livello Città", "Livello Nazione", "Livello Mondo", "Livello Cosmo"], "#sistema"],
+  ["Manhattan", ["Midtown e Times Square", "Hell's Kitchen", "Harlem e Upper Manhattan", "Greenwich Village e Downtown"], "#mappa"],
+  ["Gli altri distretti", ["Brooklyn", "Queens", "Bronx e Staten Island", "Isole e acque"], "#mappa"],
+  ["Oltre New York", ["Stati Uniti", "Il resto del mondo", "Fuori dal pianeta"], ""],
+  ["Multiverso", ["Universi alternativi", "What If…", "Flashback e flashforward", "Crossover"], ""],
+  ["Fuori dal gioco", ["Off Topic", "Giochi e contest", "Archivio dei casi chiusi"], ""]
+];
+
+/* ================= prototipo v3 ================= */
+const FORUM = "https://marvelprovacciagdr.forumfree.it";
+const U = (id, w = 900) => `https://images.unsplash.com/photo-${id}?w=${w}&q=72&auto=format&fit=crop`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const gr = (id, w = 900, style = "", alt = "") => `<div class="gr"${style ? ` style="${style}"` : ""}><img src="${U(id, w)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.opacity=0"></div>`;
+const num = n => n.toLocaleString("it-IT");
+const pips = lv => `<span class="pips" aria-label="Livello ${LV[lv]}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= lv ? "f" : ""}"></i>`).join("")}</span>`;
+const $ = id => document.getElementById(id);
+
+/* id delle sezioni sul forum */
+const FID = { midtown: 65123657, hellskitchen: 65123658, harlem: 65123659, village: 65123660, brooklyn: 65123661, queens: 65123662, bronx: 65123663, isole: 65123664 };
+const RADIO = { midtown: 10, hellskitchen: 0, harlem: 8, village: 3, brooklyn: 4, queens: 7, bronx: 6, isole: 12 };
+const PAL = ["var(--sodium)", "var(--paper)", "var(--cyan)", "#3c5458"];
+
+/* ---------- apertura: sottotitoli ---------- */
+const SUBS = [
+  "– Dal primo gennaio vi chiederanno un nome.",
+  "– E se non glielo dai?",
+  "– Allora lo scriverà il Bugle. In prima pagina.",
+  "– Tre notti al buio, e adesso vogliono sapere chi ha tenuto accese le luci."
+];
+(function () {
+  const el = $("subt"); let i = 0;
+  el.textContent = SUBS[0];
+  setInterval(() => { el.classList.add("off"); setTimeout(() => { i = (i + 1) % SUBS.length; el.textContent = SUBS[i]; el.classList.remove("off"); }, 480); }, 4600);
+})();
+
+/* ---------- 2 · puntate precedenti + in onda ---------- */
+const PREV = [
+  ["1415889455891-23bbf19ee5c7", "– Tre notti senza corrente. Nessuno ha ancora spiegato perché.", "Ottobre", "Il Blackout", "New York resta al buio per settantadue ore. Niente metropolitana, niente Avengers: la città la tengono in piedi i vigilanti e i vicini di casa."],
+  ["1673349591415-867e93f1df50", "– Le celle si sono aperte da sole. Dodici non sono rientrati.", "Ottobre", "Le porte del Raft", "Durante il Blackout il carcere per detenuti potenziati perde il controllo delle porte. Tre evasi sono stati ripresi, nove sono ancora in città."],
+  ["1601751664209-be452817a8ce", "– Avete visto qualcuno volare? Scattate, caricate, guardate.", "17 ottobre", "Arriva The Pulse", "Il Daily Bugle lancia l'app che segnala ogni potenziato avvistato nei cinque distretti, in tempo reale. Mezza città la tiene aperta tutta la notte."],
+  ["1606022831434-91293aebf25a", "– Una firma, un nome vero, un numero di telefono.", "Novembre", "L'Ordinanza 77", "Il Consiglio comunale approva la registrazione obbligatoria per chi opera con poteri o in maschera. Entra in vigore il 1° gennaio."]
+];
+$("prev").innerHTML = PREV.map(p => `<article class="pv">${gr(p[0], 800).replace("</div>", `<p class="sb">${esc(p[1])}</p></div>`)}
+  <div class="meta"><h3>${esc(p[3])}</h3><time>${esc(p[2])}</time></div><p>${esc(p[4])}</p></article>`).join("");
+$("onair").innerHTML = `<div><h3><span class="tally"></span>In onda adesso</h3><p>Le scene con più persone a guardare, aggiornate ogni pochi minuti.</p></div>` +
+  FEED.map(f => `<a class="oa" href="${FORUM}/?f=${FID[f.z] || ""}">${gr(f.img, 300)}<div><small>${esc(f.where.replace(" · ", ", "))}, ${esc(f.ago)}</small><b>${esc(f.t)}</b><span>${num(f.eyes)} persone guardano, livello ${LV[f.lv]}</span></div></a>`).join("");
+
+/* ---------- 3 · foglio di produzione ---------- */
+const DEP = [
+  [65110563, "Redazione", "Comunicati dello staff, novità e i turni di città del lunedì.", [[65112873, "Alleanze"]], 14, "ieri, lo staff"],
+  [65110564, "Ingresso", "Appena arrivati a New York? Presentatevi qui.", [], 31, "2 ore fa, Lince"],
+  [65110565, "Il Manuale", "Ambientazione, regolamento e il sistema Doppia Vita.", [], 9, "16 dic, lo staff", "/?pag=manuale"],
+  [65112874, "Registro", "Le schede dei personaggi, dalla revisione all'approvazione.", [[65112875, "Schede approvate"], [65112876, "In revisione"], [65112879, "Risorse e tecnologia"]], 22, "40 min fa, Gatta Nera"],
+  [65112877, "Personaggi occupati", "I canon già presi e i prestavolto in uso.", [], 3, "3 giorni fa, lo staff"],
+  [65112878, "Cercasi legami", "Alleati, nemici, amori e vecchi debiti da trovare.", [], 11, "ieri, Daredevil"],
+  [65123672, "Off Topic", "Fuori dal personaggio, davanti a un caffè.", [[65123673, "Giochi e contest"]], 47, "12 min fa, Corvo"],
+  [65123674, "Archivio dei casi chiusi", "Le scene e i casi conclusi, in ordine di data.", [], 6, "5 dic, lo staff"]
+];
+const NOTES = [
+  ["16 dic", "Turno di città del lunedì", "Tre archi avanzano, uno si spezza. Fisk compra un altro isolato."],
+  ["14 dic", "Lo Schedario è aperto", "Prenotate il volto, poi scrivete il fascicolo. Lo staff lo timbra entro 72 ore."],
+  ["12 dic", "Il Manuale diventa una pagina", "Capitoli, compendio e strumenti di gioco, tutto in un posto solo."]
+];
+(function () {
+  const nyNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const day = Math.max(1, Math.floor((nyNow - new Date(2026, 9, 17)) / 864e5) + 1);
+  const dfmt = new Intl.DateTimeFormat("it-IT", { timeZone: "America/New_York", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+  $("sheet").innerHTML = `
+  <div class="st-top">
+    <dl><div><dt>Produzione</dt><dd><b>The Pulse</b></dd></div><div><dt>Ordine del giorno</dt><dd><b>n. ${day}</b></dd></div><div><dt>Data</dt><dd>${dfmt}</dd></div></dl>
+    <div class="c"><h2>Dietro le quinte</h2><p>Tutto quello che succede fuori dal personaggio.</p></div>
+    <div class="r"><dl><div><dt>Tramonto</dt><dd>16:31</dd></div><div><dt>Meteo</dt><dd data-wx>3°, coperto</dd></div><div><dt>In città adesso</dt><dd><b>14 utenti</b></dd></div></dl></div>
+  </div>
+  <div class="st-body">
+    <table><thead><tr><th>Reparto</th><th>Cosa trovate</th><th class="n">Discussioni</th><th class="last">Ultimo messaggio</th></tr></thead><tbody>
+    ${DEP.map(d => `<tr><td><a class="dep" href="${FORUM}${d[6] || "/?f=" + d[0]}">${esc(d[1])}</a></td><td>${esc(d[2])}${d[3].length ? `<span class="sub">Con ${d[3].map(s => `<a href="${FORUM}/?f=${s[0]}">${esc(s[1])}</a>`).join(", ")}</span>` : ""}</td><td class="n">${d[4]}</td><td class="last">${esc(d[5])}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="notes"><h3>Note di produzione</h3>
+      ${NOTES.map(n => `<a class="note" href="${FORUM}/?f=65110563"><time>${n[0]}</time><span><b>${esc(n[1])}</b>${esc(n[2])}</span></a>`).join("")}
+      <div class="first"><b>Prima di girare</b>Leggete <a href="${FORUM}/?pag=manuale">il Manuale</a>, poi prenotate un ruolo in <a href="${FORUM}/?f=65112877">Personaggi occupati</a>. Per qualsiasi dubbio, scrivete in Ingresso.</div>
+    </div>
+  </div>`;
+})();
+
+/* ---------- 4 · cast ---------- */
+const STARS = [
+  ["1706091673677-00874d643d6e", "Matt Murdock", "Daredevil", "Vigilante, Hell's Kitchen", "Sui tetti della 47esima", "12 min fa", "--ly:28%"],
+  ["1607459731846-449736ccc4f5", "Felicia Hardy", "Gatta Nera", "Ombra, Midtown", "Il diamante della Torre", "4 min fa", "--ly:35%"]
+];
+(function () {
+  const free = SIGHT.filter(s => s.c !== "Daredevil" && s.c !== "Gatta Nera");
+  $("castg").innerHTML = STARS.map(s => `<a class="star" href="#">${gr(s[0], 900, s[6])}<div class="cr"><p class="who">${esc(s[1])}</p><h3>${esc(s[2])}</h3><p class="ln">${esc(s[3])}<br><span>Ultima scena:</span> ${esc(s[4])}, ${esc(s[5])}</p></div></a>`).join("") +
+  `<div class="casting"><h3>Casting aperto</h3><p>Questi ruoli cercano un interprete. Prenotate il volto e scrivete il fascicolo: lo staff risponde entro 72 ore.</p>
+    <div class="roles">${free.slice(0, 8).map(s => `<a class="rl" href="#">${gr(s.img, 400)}<b>${esc(s.c)}</b><span>${esc(s.arch)}</span></a>`).join("")}</div>
+    <div class="foot"><small>Il ruolo che cercate non c'è? Chiedetelo in Ingresso.</small><a class="btn p" href="${FORUM}/?f=65112877">Prenota un ruolo</a></div></div>`;
+})();
+
+/* ---------- 5 · location ---------- */
+(function () {
+  const land = MAP.land, order = ["nj", "li", "bronx", "queens", "brooklyn", "staten"];
+  const mini = z => `<svg class="mm" viewBox="200 60 800 800" aria-hidden="true">
+    ${order.map(k => `<path d="${land[k]}"/>`).join("")}<path class="mh" d="${land.manhattan}"/>
+    ${Object.values(MAP.isl).map(d => `<path d="${d}"/>`).join("")}
+    ${z.pins.map(p => { const c = MAP.pts[p]; return c ? `<circle class="halo" cx="${c[0]}" cy="${c[1]}" r="26"/><circle class="pin" cx="${c[0]}" cy="${c[1]}" r="10"/>` : ""; }).join("")}
+  </svg>`;
+  $("loc").innerHTML = ZONES.map((z, i) => {
+    const r = SCANNER[RADIO[z.id]] || SCANNER[0];
+    const ctl = z.ctl.map((c, k) => [c[0].replace(/ · /g, ", "), c[1], PAL[k] || PAL[3]]);
+    return `<div class="lz${z.id === "hellskitchen" ? " on" : ""}" tabindex="0" role="button" aria-expanded="${z.id === "hellskitchen"}" aria-label="${esc(z.name)}" data-z="${z.id}">
+      ${gr(z.img, 1400)}
+      <div class="vt"><span>${esc(z.short)}</span>${pips(z.lv)}</div>
+      <div class="in"><div>
+        <p class="slg">EST. ${esc(z.name.toUpperCase())} – NOTTE</p>
+        <h3>${esc(z.name)}</h3>
+        <p class="lv">${esc(z.area)}, livello ${LV[z.lv]} ${pips(z.lv)}</p>
+        <p class="d">${esc(z.d)}</p>
+        <div class="ctl"><div class="bars">${ctl.map(c => `<i style="width:${c[1]}%;background:${c[2]}"></i>`).join("")}</div>
+          <ul>${ctl.map(c => `<li><i style="background:${c[2]}"></i><b>${esc(c[0])}</b> ${c[1]}%</li>`).join("")}</ul></div>
+        <div class="go"><a class="btn p" href="${FORUM}/?f=${FID[z.id]}">Entra in ${esc(z.short)}</a><a class="lnk" href="#">Mappa completa</a></div>
+      </div>
+      <aside>
+        <div class="mapr">${mini(z)}<div><h4>Luoghi</h4><ul>${z.places.slice(0, 4).map(p => `<li>${esc(p[0])}</li>`).join("")}</ul><small>${esc(z.coord.replace(" · ", ", "))}</small></div></div>
+        <div class="scn"><h4>Scene in corso</h4>${(z.scenes || []).slice(0, 2).map(s => `<a href="${FORUM}/?f=${FID[z.id]}"><span><b>${esc(s[0])}</b><span>Livello ${esc(s[1])}, ${s[5]} risposte</span></span><em>${esc(s[4])}</em></a>`).join("")}</div>
+        <p class="radio"><span class="tally"></span><span>Radio della polizia, <b>${esc(r[0])}</b>: ${esc(r[1])}</span></p>
+      </aside></div>
+    </div>`;
+  }).join("");
+  const all = [...document.querySelectorAll(".lz")];
+  const open = el => { all.forEach(x => { x.classList.toggle("on", x === el); x.setAttribute("aria-expanded", x === el); }); };
+  all.forEach(el => {
+    el.addEventListener("click", e => { if (!el.classList.contains("on")) { e.preventDefault(); open(el); } });
+    el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); open(el); } });
+  });
+})();
+
+/* ---------- 6 · archi ---------- */
+(function () {
+  const IMG = { "Teste nascoste": "1740872233154-b88852f89eda" };
+  $("arcs").innerHTML = CLOCKS.map(c => {
+    const img = IMG[c.t] || c.img, fac = c.t === "Teste nascoste" ? ["Hydra", "dentro l'Unità 77"] : c.fac.split(" · ").map((x, k) => k ? "a " + x : x);
+    const frames = Array.from({ length: c.n }, (_, k) => k < c.f
+      ? `<i class="fr x" style="background-image:url(${U(img, 600)});background-size:${c.n * 100}% auto;background-position:${(k / (c.n - 1)) * 100}% 50%"></i>`
+      : `<i class="fr"></i>`).join("");
+    return `<article class="arc">${gr(img, 800)}
+      <p class="fac">${esc(fac[0])}${fac[1] ? ` <span>${esc(fac[1])}</span>` : ""}</p>
+      <h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>
+      <div class="strip" role="img" aria-label="${c.f} fotogrammi su ${c.n}">${frames}</div>
+      <p class="cnt"><span><b>${c.f}</b> fotogrammi su ${c.n}</span><span>lunedì, +1</span></p>
+      <ul><h4>Per fermarlo</h4>${c.stop.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      <p class="when">Ultimo avanzamento: ${esc(c.last)}</p></article>`;
+  }).join("");
+})();
+
+/* ---------- 7 · bugle ---------- */
+(function () {
+  const tk = TICKER.map(t => `<span>${esc(t)}</span>`).join("");
+  $("bugleg").innerHTML = `<div class="tv">${gr("1694665815989-235c2049ef73", 1600)}
+      <div class="bug"><b>Daily Bugle</b><span><span class="tally"></span>In diretta</span></div>
+      <p class="clk" data-ny>00:00</p>
+      <div class="l3"><span class="nm">J. Jonah Jameson, editore</span><p class="hl">«Firmate o sparite. Dal 1° gennaio questa città vuole trenta nomi.»</p></div>
+      <div class="tick"><span class="lab">Ultim'ora</span><div class="run">${tk}${tk}</div></div></div>
+    <div class="trs"><h3>Trascrizione</h3>
+      <div class="q"><span class="sp">JAMESON</span><p>Per settantadue ore questa città è rimasta senza luce e senza Avengers. Chi la teneva in piedi? Persone in maschera di cui non sappiamo il nome. Il mio idraulico ha una licenza. Il ragazzino che salta tra i grattacieli del Queens ha una ragnatela.</p></div>
+      <div class="poll"><div class="hd"><h3>Eroe o minaccia?</h3><span>48.211 voti</span></div>
+        ${POLL.map(p => `<div class="pr"><span>${esc(p[0])}</span><span class="b"><i style="width:${p[1]}%"></i><i style="width:${100 - p[1]}%"></i></span><em>${p[1]}%</em></div>`).join("")}
+        <div class="lg"><span>Eroe</span><span>Minaccia</span></div></div>
+      <div class="reg">Registrati all'Ordinanza 77<div class="b"><i style="width:35%"></i><i style="width:65%"></i></div><b>31</b> registrati, <b>57</b> non registrati noti</div>
+    </div>`;
+})();
+
+/* ---------- 8 · il confronto ---------- */
+(function () {
+  const H = [220, 210, 200, 190, 180, 170, 160, 150, 140, 130];
+  const scale = side => `<div class="hgt ${side}">${H.map((h, i) => `<span style="top:${18 + i * 96}px">${h}</span>`).join("")}</div>`;
+  $("wall").innerHTML = scale("l") + scale("r") + `<div class="boards">${RAFT.map((r, i) => {
+    const out = r[2] === 1, n = String(i + 1).padStart(2, "0");
+        return `<div class="lb${out ? "" : " got"}"><div class="plq"><small>Raft ${n}</small><b>${esc(r[0])}</b><span>${esc(r[1])}</span>${out ? `<em>${esc(r[4])}</em>` : `<em class="stamp">Ripreso</em>`}</div><p>${esc(r[5])}</p></div>`;
+  }).join("")}</div>`;
+})();
+
+/* ---------- 9 · selezione scene ---------- */
+const DISCS = [
+  ["Manhattan", "Quattro zone, un'isola sola, nessuno che dorme.", "1786323476291-719128712ace", [65123657, 65123658, 65123659, 65123660]],
+  ["Gli altri distretti", "Brooklyn, Queens, il Bronx, le isole.", "1780587449746-57b764be6b37", [65123661, 65123662, 65123663, 65123664]],
+  ["Allerte", "Casi ufficiali con narratore, per livello di minaccia.", "1740872233154-b88852f89eda", [65123652, 65123653, 65123654, 65123655, 65123656]],
+  ["Basi", "Torri, covi, vita privata e la bacheca degli archi.", "1788820194578-6391ad798609", [65123648, 65123649, 65123650, 65123651]],
+  ["Oltre New York", "Stati Uniti, resto del mondo, fuori dal pianeta.", "1451187580459-43490279c0fa", [65123665, 65123666, 65123667]],
+  ["Multiverso", "Universi alternativi, What If, flashback, crossover.", "1777047023436-35b85bc0412f", [65123668, 65123669, 65123670, 65123671]]
+];
+const SN = { 65123657: ["Midtown e Times Square", "1508849789987-4e5333c12b78"], 65123658: ["Hell's Kitchen", "1571366657764-16ca342d3284"], 65123659: ["Harlem e Upper Manhattan", "1542389134-ee23a1aa8e71"], 65123660: ["Greenwich Village e Downtown", "1547602044-adc6f6fa3c25"],
+  65123661: ["Brooklyn", "1780587449746-57b764be6b37"], 65123662: ["Queens", "1636417372074-1cb593fb9c38"], 65123663: ["Bronx e Staten Island", "1673349591415-867e93f1df50"], 65123664: ["Isole e acque", "1565475513174-ee28acb883ef"],
+  65123652: ["Livello Strada", "1571366657764-16ca342d3284"], 65123653: ["Livello Città", "1692037352618-91fff0515a7e"], 65123654: ["Livello Nazione", "1740872233154-b88852f89eda"], 65123655: ["Livello Mondo", "1786323476332-a3794e79e099"], 65123656: ["Livello Cosmo", "1534996858221-380b92700493"],
+  65123648: ["Torri e covi", "1788820194578-6391ad798609"], 65123649: ["Vita privata", "1739382120673-54ec4d63dc62"], 65123650: ["Laboratori e infermerie", "1761095596584-34731de3e568"], 65123651: ["Bacheca degli archi", "1606022831434-91293aebf25a"],
+  65123665: ["Stati Uniti", "1786323476291-719128712ace"], 65123666: ["Il resto del mondo", "1451187580459-43490279c0fa"], 65123667: ["Fuori dal pianeta", "1446776811953-b23d57bd21aa"],
+  65123668: ["Universi alternativi", "1614730321146-b6fa6a46bcb4"], 65123669: ["What If…", "1770723965117-cffbc9e307a2"], 65123670: ["Flashback e flashforward", "1777047023436-35b85bc0412f"], 65123671: ["Crossover", "1534996858221-380b92700493"] };
+$("discs").innerHTML = DISCS.map(d => `<div class="dsc"><a class="cv" href="#">${gr(d[2], 600)}<h3>${esc(d[0])}</h3></a><p>${esc(d[1])}</p>
+  ${d[3].map(f => `<a class="ch" href="${FORUM}/?f=${f}">${gr(SN[f][1], 160)}<span>${esc(SN[f][0])}</span></a>`).join("")}</div>`).join("");
+
+/* ---------- orologio, meteo, conto alla rovescia ---------- */
+(function () {
+  const NYF = new Intl.DateTimeFormat("it-IT", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
+  const END = Date.parse("2027-01-01T00:00:00-05:00");
+  const tick = () => {
+    const t = NYF.format(new Date());
+    document.querySelectorAll("[data-ny]").forEach(e => e.textContent = t);
+    const ms = Math.max(0, END - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    document.querySelectorAll("[data-cd]").forEach(e => e.textContent = `${d} giorni, ${h} ore e ${m} minuti`);
+  };
+  tick(); setInterval(tick, 15000);
+  const WMO = { 0: "sereno", 1: "poco nuvoloso", 2: "nuvoloso", 3: "coperto", 45: "nebbia", 48: "nebbia", 51: "pioviggine", 53: "pioviggine", 55: "pioviggine", 61: "pioggia", 63: "pioggia", 65: "pioggia forte", 71: "neve", 73: "neve", 75: "neve forte", 80: "rovesci", 81: "rovesci", 82: "nubifragio", 95: "temporale" };
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=40.76&longitude=-73.99&current=temperature_2m,weather_code&timezone=America%2FNew_York")
+    .then(r => r.json()).then(j => { const c = j.current; if (!c) return; const s = `${Math.round(c.temperature_2m)}°, ${WMO[c.weather_code] || "variabile"}`; document.querySelectorAll("[data-wx]").forEach(e => e.textContent = s); }).catch(() => {});
+})();
+
+/* ---------- la timeline: capitoli, testina e timecode ---------- */
+(function () {
+  const scenes = [...document.querySelectorAll("main .scene")].filter(s => s.id !== "dopo");
+  const tr = $("track"), tc = $("tc"), RUN = 52 * 60;
+  tr.innerHTML = scenes.map(s => `<li><a href="#${s.id}"><span>${esc(s.dataset.ch)}</span><i></i></a></li>`).join("");
+  const links = [...tr.querySelectorAll("a")], navs = [...document.querySelectorAll(".nav a")];
+  const pad = n => String(n).padStart(2, "0");
+  const lay = () => scenes.forEach((s, i) => links[i].parentNode.style.flex = `${s.offsetHeight} 1 0`);
+  const upd = () => {
+    const docH = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+    const P = y + innerHeight * (docH > 0 ? y / docH : 0);
+    let cur = 0;
+    scenes.forEach((s, i) => {
+      const a = s.offsetTop, h = s.offsetHeight, f = Math.min(1, Math.max(0, (P - a) / h));
+      links[i].querySelector("i").style.width = (f * 100) + "%";
+      if (y + innerHeight * .45 >= a) cur = i;
+    });
+    links.forEach((l, i) => l.classList.toggle("on", i === cur));
+    navs.forEach(n => n.classList.toggle("on", n.getAttribute("href") === "#" + scenes[cur].id));
+    const sec = docH > 0 ? y / docH * RUN : 0, fr = Math.floor((sec % 1) * 24);
+    tc.textContent = `00:${pad(Math.floor(sec / 60))}:${pad(Math.floor(sec % 60))}:${pad(fr)}`;
+  };
+  lay(); upd();
+  addEventListener("scroll", upd, { passive: true });
+  addEventListener("resize", () => { lay(); upd(); });
+  addEventListener("load", () => { lay(); upd(); });
+})();
+
+/* ---------- la scena dopo i titoli ---------- */
+(function () {
+  const pc = $("dopo"), ls = pc.querySelectorAll(".lines p"), back = pc.querySelector(".back");
+  let done = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || done) return; done = true;
+    setTimeout(() => ls[0].classList.add("v"), 700);
+    setTimeout(() => { ls[0].classList.remove("v"); ls[1].classList.add("v"); }, 3600);
+    setTimeout(() => back.classList.add("v"), 8200);
+  }), { threshold: .6 }).observe(pc);
+})();
+</script>
+</body>
+</html>
