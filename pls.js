@@ -1750,7 +1750,8 @@
         post.classList.add("pls-is-pg"); post.setAttribute("data-pg", m[1]);
         I.d.byT(m[1]).then(function (c) {
           var side = authorCell(post);
-          if (!c || !side) return;
+          if (!side) return;
+          if (!c) { if (I.accCard) I.accCard(post); return; }
           side.insertAdjacentHTML("afterbegin", pgSide(c, post)); pcMood(c, post); post.classList.add("pls-has-pc");
         });
       }
@@ -3456,24 +3457,25 @@
         var cell = bodyCell(p);
         if (cell) cell.insertAdjacentHTML("beforeend", '<p class="pls-pc-loc">' + ico("pin", 13) + "<span>" + esc(NAMES[f] || "") + (desc ? " · " + esc(desc) : "") + "</span></p>");
       }
-      if (p.classList.contains("pls-is-pg") || p.classList.contains("pls-has-pc") || q(".pls-pc", p)) return;
-      var side = authorCell(p), det = q(".details", p);
-      if (!side || !det) return;
-      var av = q(".avatar img", det), nick = txt(q(".nick a", p) || q(".nick", p)), grp = txt(q("dl.u_group dd", det)), msgs = txt(q("dl.u_posts dd", det)), stt = txt(q("dl.u_status dd", det)).replace(/[*]/g, "").trim();
-      var mid = ((p.className.match(/box_m(\d+)/) || [])[1]) || "", staff = /box_(amministratore|moderatore|founder)/.test(p.className);
-      side.insertAdjacentHTML("afterbegin", '<div class="pls-pc is-acc"><a class="pls-pc-ph" href="/?act=Profile&MID=' + esc(mid) + '">' + (av ? I.cctv(av.getAttribute("src"), "Giocatore", "is-port", 600) : '<span class="pls-mono">' + esc(nick.charAt(0)) + "</span>") + "</a>" +
-        '<a class="pls-pc-n" href="/?act=Profile&MID=' + esc(mid) + '">' + esc(nick) + "</a><small class=\"pls-pc-d\">" + esc(grp || "Giocatore") + (/online/i.test(stt) && !/offline/i.test(stt) ? " · online" : "") + "</small>" +
-        '<div class="pls-pc-st is-2"><div><b>' + esc(msgs || "–") + '</b><small>Messaggi</small></div><div><b data-pls-npg="' + esc(mid) + '">–</b><small>Personaggi</small></div></div>' +
-        (staff ? '<span class="pls-pc-pl"><em>Staff</em></span>' : "") + "</div>");
-      p.classList.add("pls-has-pc");
-    });
-    var mids = {};
-    qa("[data-pls-npg]").forEach(function (b) { mids[b.getAttribute("data-pls-npg")] = 1; });
-    if (Object.keys(mids).length) I.d.chars().then(function (l) {
-      qa("[data-pls-npg]").forEach(function (b) { var m = b.getAttribute("data-pls-npg"); b.textContent = l.filter(function (c) { return c.mid === m && c.status === "approvata"; }).length; });
+      if (!p.classList.contains("pls-is-pg")) accCard(p);
     });
     if (game && posts.length && !q(".pls-sum")) playSummary(f, posts);
   }
+  /* la scheda del giocatore, per i post fuori dal gioco (o senza fascicolo) */
+  function accCard(p) {
+    var side = authorCell(p), det = q(".details", p);
+    if (!side || !det || q(".pls-pc", p)) return;
+    var av = q(".avatar img", det), nick = txt(q(".nick a", p) || q(".nick", p)), grp = txt(q("dl.u_group dd", det)), msgs = txt(q("dl.u_posts dd", det)), stt = txt(q("dl.u_status dd", det)).replace(/[*]/g, "").trim();
+    var mid = ((p.className.match(/box_m(\d+)/) || [])[1]) || "", staff = /box_(amministratore|moderatore|founder)/.test(p.className);
+    side.insertAdjacentHTML("afterbegin", '<div class="pls-pc is-acc"><a class="pls-pc-ph" href="/?act=Profile&MID=' + esc(mid) + '">' + (av ? I.cctv(av.getAttribute("src"), "Giocatore", "is-port", 600) : '<span class="pls-mono">' + esc(nick.charAt(0)) + "</span>") + "</a>" +
+      '<a class="pls-pc-n" href="/?act=Profile&MID=' + esc(mid) + '">' + esc(nick) + "</a><small class=\"pls-pc-d\">" + esc(grp || "Giocatore") + (/online/i.test(stt) && !/offline/i.test(stt) ? " · online" : "") + "</small>" +
+      '<div class="pls-pc-st is-2"><div><b>' + esc(msgs || "–") + '</b><small>Messaggi</small></div><div><b data-pls-npg="' + esc(mid) + '">–</b><small>Personaggi</small></div></div>' +
+      (staff ? '<span class="pls-pc-pl"><em>Staff</em></span>' : "") + "</div>");
+    p.classList.add("pls-has-pc");
+    var b = q("[data-pls-npg]", p);
+    if (b) I.d.chars().then(function (l) { var m = b.getAttribute("data-pls-npg"); b.textContent = l.filter(function (c) { return c.mid === m && c.status === "approvata"; }).length; });
+  }
+  I.accCard = accCard;
   function playSummary(f, posts) {
     var views = q(".topic .title.bottom .views"), first = q("tr.title2 .lt", posts[0]) || q("tr.title2 .left", posts[0]);
     var when = first ? txt(first).replace(/^#\d+\s*/, "").replace(/^inviato il\s*/i, "") : "";
@@ -3570,6 +3572,36 @@
       }).join("") : '<div class="pls-pf-char is-none"><span><small>Personaggio</small><b>Nessun fascicolo, per ora</b><em>' + (mine ? '<a href="/?f=' + S.schedario + '">Apri il registro</a>' : "Ancora nessuna scheda approvata") + "</em></span></div>";
     });
   }
+  /* la risposta rapida, come in Excelsior: «Scrivi come …» con il volto di chi scrive */
+  function quickAs() {
+    var f = d.getElementById("newReply"), t = f && q(".mtitle", f);
+    if (!t || f.classList.contains("pls-qr")) return;
+    f.classList.add("pls-qr");
+    var me = myId(), fd = fid(), game = isGame(fd);
+    function put(pic, name, sub) {
+      var keepW = q(".pls-who", t);
+      t.innerHTML = '<span class="pls-qr-pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" referrerpolicy="no-referrer">' : esc((name || "?").charAt(0))) + '</span><span class="pls-qr-t"><small>Risposta rapida' + (sub ? " · " + esc(sub) : "") + "</small><b>Scrivi come <em>" + esc(name) + "</em></b></span>";
+      if (keepW) t.appendChild(keepW);
+    }
+    var nick = (q(".pls-fbar [data-pls-nick]") || {}).getAttribute ? q(".pls-fbar [data-pls-nick]").getAttribute("data-pls-nick") : "";
+    var ai = q(".pls-fbar .pls-mb-orig img") || q("li.post.box_m" + me + " .details .avatar img"), accPic = ai ? ai.getAttribute("src") : "";
+    put(accPic, nick || "te", game ? "nel gioco" : "fuori dal gioco");
+    if (!game || !me) return;
+    function asChar(tid) {
+      I.d.mine().then(function (l) {
+        var c = l.filter(function (x) { return x.t === tid; })[0] || l[0];
+        if (c) put(c.ritratto, c.nome, "nel gioco");
+        var w = q(".pls-who", f);
+        if (w && w.parentNode !== t) t.appendChild(w);
+      });
+    }
+    asChar(I.d.current());
+    f.addEventListener("change", function (e) { if (e.target.closest(".pls-who select")) asChar(e.target.value); });
+    try {
+      var mo = new MutationObserver(function () { var w = q(".pls-who", f); if (w && w.parentNode !== t) { t.appendChild(w); mo.disconnect(); } });
+      mo.observe(f, { childList: true, subtree: true });
+    } catch (e) {}
+  }
   function qqFill(from, to) { while (from.firstChild) to.appendChild(from.firstChild); }
 
   /* ---------- pagine di servizio: una testata come il prototipo ---------- */
@@ -3617,6 +3649,7 @@
     safe(v2Topic, "discussione v2");
     safe(v2Pages, "pagine v2");
     safe(v2Profile, "profilo v2");
+    safe(quickAs, "risposta rapida");
     safe(v2ChapClocks, "orologi");
     safe(diaryFill, "diario");
   }

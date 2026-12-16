@@ -3674,3 +3674,42 @@ html.pls-skin .pls-pf-pane > ul > li * { float: none !important; font: inherit !
 html.pls-skin .pls-pf-pane > ul > li a { color: var(--ink) !important; }
 html.pls-skin .pls-pf-pane > ul img { width: 22px !important; height: 22px !important; border-radius: 0 !important; filter: grayscale(1); }
 @media (max-width: 960px) { html.pls-skin .pls-pf-body { grid-template-columns: 1fr; } html.pls-skin .pls-pf-side { position: static; grid-template-columns: 160px 1fr; } html.pls-skin .pls-pf-hero { flex-direction: column; align-items: flex-start; } }
+
+/* ---------- la galleria dei fascicoli: come le schede degli Avvistati ---------- */
+html.pls-skin .pls-reg-g { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; gap: 14px !important; }
+html.pls-skin a.pls-rc { display: flex !important; flex-direction: column; align-items: stretch !important; text-align: left !important; padding: 0 !important; clip-path: none !important; background: var(--bg2) !important; border: 1px solid var(--hair) !important; border-bottom: 1px solid var(--hair) !important; }
+html.pls-skin a.pls-rc:hover { border-color: var(--c) !important; transform: translateY(-4px); }
+html.pls-skin .pls-rc .pls-rc-ov { display: block !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; background: #050506 !important; }
+html.pls-skin .pls-rc .pls-rc-ov .pls-cctv, html.pls-skin .pls-rc .pls-rc-ov .pls-mono { width: 100% !important; height: auto !important; aspect-ratio: 3 / 4 !important; border: 0 !important; border-radius: 0 !important; }
+html.pls-skin .pls-rc .pls-rc-ov img { object-position: 50% 22%; }
+html.pls-skin .pls-rc .pls-rc-t { display: grid !important; justify-items: start !important; gap: 10px !important; padding: 16px 16px 18px !important; }
+html.pls-skin .pls-rc .pls-rc-t > b { font: 400 31px/.92 var(--f-black) !important; letter-spacing: .005em !important; }
+html.pls-skin .pls-rc .pls-rc-t > small { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 500 12px/1.4 var(--f-type) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink3) !important; }
+html.pls-skin .pls-rc .pls-rc-t > em { padding-top: 10px; width: 100%; border-top: 1px solid var(--hair); font: 500 10.5px/1.45 var(--f-type) !important; color: var(--ink2) !important; }
+html.pls-skin .pls-rc .pls-rc-t .pls-tag:first-child { background: var(--c); color: #000; }
+/* la scheda occupa la pagina come nel prototipo: niente cornice del post intorno */
+html.pls-skin body.pls-dos-page li.post:has(.pls-dos) { background: none !important; border: 0 !important; box-shadow: none !important; margin-bottom: 40px !important; }
+html.pls-skin body.pls-dos-page li.post:has(.pls-dos)::before, html.pls-skin body.pls-dos-page li.post:has(.pls-dos)::after { display: none !important; }
+html.pls-skin body.pls-dos-page li.post:has(.pls-dos) tr.title2, html.pls-skin body.pls-dos-page li.post:has(.pls-dos) tr.center > td.left, html.pls-skin body.pls-dos-page li.post:has(.pls-dos) .pls-pc-loc { display: none !important; }
+html.pls-skin body.pls-dos-page li.post:has(.pls-dos) > table > tbody > tr { grid-template-columns: minmax(0, 1fr) !important; }
+html.pls-skin body.pls-dos-page li.post:has(.pls-dos) tr.center > td.right { padding: 0 !important; }
+html.pls-skin body.pls-dos-page li.post:has(.pls-dos) tr:is(.bottom, .pls-sig-row) { display: none !important; }
+
+/* la risposta rapida, come in Excelsior */
+html.pls-skin form#newReply.pls-qr { padding: 22px 24px 20px !important; background: #0b0b0d !important; border: 1px solid var(--hair) !important; border-top: 2px solid var(--acc) !important; }
+html.pls-skin form#newReply.pls-qr .mtitle { display: flex !important; align-items: center; gap: 14px; margin: 0 0 16px !important; padding: 0 0 16px !important; border: 0 !important; border-bottom: 1px solid var(--hair) !important; background: none !important; font: inherit !important; letter-spacing: 0 !important; text-transform: none !important; }
+html.pls-skin form#newReply.pls-qr .mtitle::before, html.pls-skin form#newReply.pls-qr .mtitle::after { display: none !important; }
+html.pls-skin .pls-qr-pic { display: grid; place-items: center; flex: none; width: 46px; height: 56px; overflow: hidden; background: var(--bg3); box-shadow: 0 0 0 1px var(--hair2); font: 400 24px/1 var(--f-black); color: var(--ink4); }
+html.pls-skin .pls-qr-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(.35); }
+html.pls-skin .pls-qr-t { display: grid; gap: 6px; }
+html.pls-skin .pls-qr-t small { font: 600 9.5px/1 var(--f-type); letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+html.pls-skin .pls-qr-t b { font: 400 28px/.95 var(--f-black); letter-spacing: .005em; text-transform: uppercase; color: var(--ink3); }
+html.pls-skin .pls-qr-t b em { font-style: normal; color: var(--ink); }
+html.pls-skin form#newReply.pls-qr textarea { background: #070708 !important; border: 1px solid var(--hair2) !important; color: var(--ink) !important; font: 400 16px/1.55 var(--f-body) !important; padding: 14px 16px !important; }
+html.pls-skin form#newReply.pls-qr textarea:focus { border-color: var(--acc) !important; outline: 0; }
+html.pls-skin .pls-pc-loc { clear: both; }
+html.pls-skin form#newReply.pls-qr .mtitle .pls-who { margin: 0 0 0 auto !important; padding: 0 !important; border: 0 !important; background: none !important; display: flex; align-items: center; gap: 10px; }
+html.pls-skin form#newReply.pls-qr .mtitle .pls-who > span, html.pls-skin form#newReply.pls-qr .mtitle .pls-who small { display: none !important; }
+html.pls-skin form#newReply.pls-qr .mtitle .pls-who select { height: 36px; padding: 0 34px 0 12px; background: #070708; border: 1px solid var(--hair2); color: var(--ink); font: 600 11px/1 var(--f-type); letter-spacing: .1em; text-transform: uppercase; }
+/* ForumFree centra ogni div con margin: 0 auto: qui dentro no */
+html :where(.pls-pf, .pls-pc, .pls-sum, .pls-qr, .pls-reg, .pls-pc-mood) div { margin: 0; }
