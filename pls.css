@@ -3460,3 +3460,15 @@ html.pls-skin .pls-chap .pls-tool-clocks .pls-ck li { margin: 0 !important; padd
 html.pls-skin .pls-chap .pls-tool-clocks .pls-ck li::before { content: "↳ " !important; position: static !important; display: inline !important; width: auto !important; height: auto !important; background: none !important; color: var(--acc) !important; }
 html.pls-skin .pls-chap .pls-tool-clocks .pls-ck-fac { font: 600 10px/1.3 var(--f-type) !important; color: var(--acc) !important; }
 @media (max-width: 900px) { html.pls-skin .pls-chap .pls-tool-clocks { grid-template-columns: 1fr !important; } }
+/* le notifiche di ForumFree, come le finestre della barra */
+html.pls-skin .forumfree-modal.Blocker { background: rgba(3, 3, 4, .72) !important; backdrop-filter: blur(8px) grayscale(.6); -webkit-backdrop-filter: blur(8px) grayscale(.6); }
+html.pls-skin .forumfree-modal .ff-modal { background: #09090b !important; border: 1px solid var(--hair2) !important; border-top: 2px solid var(--acc) !important; border-radius: 0 !important; box-shadow: 0 40px 120px rgba(0, 0, 0, .8) !important; color: var(--ink) !important; }
+html.pls-skin .forumfree-modal .modal-title { padding: 20px 22px 14px !important; border-bottom: 1px solid var(--hair) !important; font: 400 34px/1 var(--f-black) !important; text-transform: uppercase; color: var(--ink) !important; background: none !important; }
+html.pls-skin .forumfree-modal #notifications-mode { display: flex; gap: 6px; padding: 12px 22px !important; border-bottom: 1px solid var(--hair); }
+html.pls-skin .forumfree-modal #notifications-mode > button { height: 30px; padding: 0 12px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: inset 0 0 0 1px var(--hair2) !important; color: var(--ink2) !important; font: 650 10px/1 var(--f-type) !important; letter-spacing: .12em; text-transform: uppercase; }
+html.pls-skin .forumfree-modal #notifications-mode > button.active { background: var(--acc) !important; color: #fff !important; box-shadow: none !important; }
+html.pls-skin .forumfree-modal .notification-container { padding: 12px 22px !important; border: 0 !important; border-bottom: 1px solid var(--hair) !important; background: none !important; font: 400 14px/1.45 var(--f-body) !important; color: var(--ink2) !important; }
+html.pls-skin .forumfree-modal .notification-container:not(.readed) { border-left: 3px solid var(--acc) !important; background: rgba(255, 43, 43, .04) !important; }
+html.pls-skin .forumfree-modal .notification-container img { border-radius: 0 !important; filter: grayscale(.4); }
+html.pls-skin .forumfree-modal .notification-container b, html.pls-skin .forumfree-modal .notification-container a { color: var(--ink) !important; }
+html.pls-skin .forumfree-modal .plus-button { width: 40px; height: 40px; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: inset 0 0 0 1px var(--hair2) !important; color: var(--ink) !important; }
