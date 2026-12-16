@@ -105,7 +105,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
 .frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 30%,rgba(0,0,0,.55) 100%)}
 .slug{position:absolute;left:36px;top:24px;z-index:3;font:13px var(--type);letter-spacing:.03em;color:rgba(255,236,210,.85)}
 .rec{position:absolute;right:36px;top:24px;z-index:3;display:flex;align-items:center;gap:9px;font:13px var(--type);color:rgba(255,236,210,.85)}
-.card{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 56px}
+.card{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 56px;background:radial-gradient(ellipse 42% 38% at 50% 56%,rgba(2,10,12,.55),transparent 100%)}
 .pres{font:13.5px var(--type);color:var(--tung);letter-spacing:.04em}
 .ttl{font-stretch:125%;font-weight:200;font-size:clamp(56px,8.6vw,168px);line-height:.95;letter-spacing:.22em;margin:.2em -.22em 0 0;text-transform:uppercase;color:#f8f1e4;text-shadow:0 0 60px rgba(242,160,67,.25)}
 .ep{margin-top:16px;font-size:clamp(20px,1.8vw,30px);font-weight:300;font-style:italic;color:#f3ebdd}
@@ -174,6 +174,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
 .cast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:24px;height:min(calc(100vh - 250px),620px);min-height:440px}
 .star{position:relative;display:block}
 .star>.gr{position:absolute;inset:0;--ly:30%}
+.star>.gr>img{filter:saturate(.55) contrast(1.14) brightness(1.08)}
 .star .cr{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:60px 24px 22px;background:linear-gradient(transparent,rgba(3,12,14,.94) 58%)}
 .star .who{font-size:13.5px;color:var(--mut)}
 .star h3{font-stretch:125%;font-weight:300;font-size:clamp(24px,2.3vw,38px);letter-spacing:.14em;text-transform:uppercase;line-height:1.05;margin:4px 0 12px}
@@ -206,7 +207,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
 .pips i{width:6px;height:6px;border-radius:50%;background:rgba(236,229,216,.22)}
 .pips i.f{background:var(--sodium)}
 .lz .in{position:absolute;inset:0;z-index:2;width:max(100%,880px);display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start;padding:28px 34px;opacity:0;visibility:hidden;
-  background:linear-gradient(90deg,rgba(3,12,14,.93) 0,rgba(3,12,14,.78) 50%,rgba(3,12,14,.25));transition:opacity .35s .2s,visibility 0s .55s}
+  background:linear-gradient(90deg,rgba(3,12,14,.93) 0,rgba(3,12,14,.74) 40%,rgba(3,12,14,.6) 52%,rgba(3,12,14,.86) 64%,rgba(3,12,14,.9));transition:opacity .35s .2s,visibility 0s .55s}
 .lz.on .in{opacity:1;visibility:visible;transition:opacity .4s .25s,visibility 0s}
 .in .slg{font:13px var(--type);color:var(--tung)}
 .in h3{font-stretch:125%;font-weight:300;font-size:clamp(30px,2.7vw,44px);line-height:1.05;margin:6px 0 6px}
@@ -376,7 +377,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
   .lz.on{flex:0 0 auto;min-height:620px}
   .lz .vt{flex-direction:row;justify-content:space-between;padding:0 20px}
   .lz .vt span{writing-mode:horizontal-tb;transform:none}
-  .lz .in{width:100%;grid-template-columns:1fr}
+  .lz .in{width:100%;grid-template-columns:minmax(0,1fr)}
+  .in .go{flex-wrap:wrap}
+  .vt .pips{flex-direction:row}
   .in aside{display:none}
   .scene{min-height:auto;padding-top:calc(var(--top) + 40px);padding-bottom:60px}
   .open,.pc{padding:var(--top) 0 var(--bot)}
@@ -390,7 +393,14 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
   .prev,.arcs,.cast,.discs{grid-template-columns:1fr}
   .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .st-top{grid-template-columns:1fr}.st-top .r dl div{justify-content:flex-start}
-  .sheet{padding:22px 16px}.st-body td.last,.st-body th.last{display:none}
+  .sheet{padding:22px 16px}.st-body thead,.st-body td.last{display:none}
+  .st-body tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 0;border-bottom:1px dashed rgba(36,33,27,.32)}
+  .st-body td{border:0;padding:2px 0}
+  .st-body td:nth-child(2){grid-column:1/-1;grid-row:2}
+  .st-body td.n{grid-column:2;grid-row:1}
+  .rec{display:none}
+  .tv{aspect-ratio:4/5;max-height:none}
+  .l3 .hl{font-size:17px}
   .boards{grid-template-columns:repeat(2,minmax(0,1fr))}.wall{padding:24px 16px}.hgt{display:none}
   .roll{grid-template-columns:1fr}.roll dt,.roll dd{text-align:center}
 }
@@ -422,7 +432,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
   <section class="scene open" id="apertura" data-ch="Apertura">
     <div class="frame">
       <div class="gr"><img src="https://images.unsplash.com/photo-1710161975417-ca90369729a0?w=2200&q=74&auto=format&fit=crop" alt="Un incrocio di Manhattan di notte, bagnato dalla pioggia"></div>
-      <p class="slug">EST. HELL'S KITCHEN, TETTI DELLA 47ESIMA – NOTTE</p>
+      <p class="slug">EST. MIDTOWN, EAST 42ND STREET – NOTTE</p>
       <p class="rec"><span class="tally"></span><span data-ny>00:00</span></p>
       <div class="card">
         <p class="pres">Il Daily Bugle presenta</p>
@@ -522,7 +532,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
   <section class="scene pc" id="dopo" data-ch="Dopo i titoli">
     <div class="frame">
       <div class="gr"><img src="https://images.unsplash.com/photo-1692037352618-91fff0515a7e?w=2000&q=72&auto=format&fit=crop" alt="" loading="lazy"></div>
-      <p class="slug">INT. IL RAFT, BLOCCO C, CELLA 9 – NOTTE</p>
+      <p class="slug">EST. HUNTS POINT, FUORI DA UN BAR – NOTTE</p>
       <div class="lines"><p>– Ne mancano nove.</p><p>– No. Ne manca uno solo. Gli altri sono usciti per cercarlo.</p></div>
       <div class="back"><p>The Pulse tornerà il 1° gennaio.</p><small>Insieme all'Ordinanza 77.</small></div>
     </div>
