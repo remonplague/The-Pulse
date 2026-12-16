@@ -1775,7 +1775,8 @@
 
   /* capolettera gotico sul primo post di una giocata */
   function dropCap(cell) {
-    var w = d.createTreeWalker(cell, NodeFilter.SHOW_TEXT), n;
+    sceneMeta(cell);
+    var w = d.createTreeWalker(cell, NodeFilter.SHOW_TEXT, { acceptNode: function (x) { return x.parentNode.closest && x.parentNode.closest(".pls-scene-meta, .pls-pc-mood") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), n;
     while ((n = w.nextNode())) {
       var m = n.nodeValue.match(/^(\s*)([\u00ab"'\u201c(]*)([A-Za-z\u00c0-\u017f])/);
       if (!m) { if (n.nodeValue.trim()) return; continue; }
@@ -3618,6 +3619,25 @@
     }
     window.addEventListener("hashchange", go);
     go();
+  }
+
+  /* la prima riga in grassetto di una scena (livello, posizione, chi entra) diventa una fila di etichette */
+  function sceneMeta(cell) {
+    var first = null, w0 = d.createTreeWalker(cell, NodeFilter.SHOW_TEXT), n0;
+    while ((n0 = w0.nextNode())) { if (n0.nodeValue.trim()) { first = n0.parentNode; break; } }
+    if (!first || !/^(B|STRONG)$/.test(first.tagName)) return;
+    var t = (first.textContent || "").trim();
+    if (!/^(livello|allerta|what if|flashback|crossover|universo alternativo|scena del narratore|caso concluso)\b/i.test(t)) return;
+    var LVN = { strada: 1, "città": 2, citta: 2, nazione: 3, mondo: 4, cosmo: 5 };
+    var tags = t.split(/\s*·\s*/).map(function (x) {
+      var m = x.match(/^livello\s+(\S+)/i), lv = m ? LVN[fold(m[1])] : 0;
+      return '<span class="pls-tag' + (lv ? ' is-lv" style="--lv:' + LVC[lv] : /^allerta/i.test(x) ? " is-al" : "") + '">' + esc(x) + "</span>";
+    }).join("");
+    var box = el("div", "pls-scene-meta", tags);
+    first.parentNode.insertBefore(box, first);
+    var nx = first.nextSibling;
+    first.parentNode.removeChild(first);
+    while (nx && (nx.nodeName === "BR" || (nx.nodeType === 3 && !nx.nodeValue.trim()))) { var k = nx.nextSibling; nx.parentNode.removeChild(nx); nx = k; }
   }
 
   /* ---------- discussioni: testata con i numeri, pulsanti piccoli ---------- */
