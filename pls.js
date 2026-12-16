@@ -36,7 +36,8 @@
     bacheca: "65110563", presentazioni: "65110564", alleanze: "65112873", manuale: "65110565",
     schedario: "65112874", approvate: "65112875", revisione: "65112876", prestavolti: "65112877",
     cercasi: "65112878", emporio: "65112879", png: "", cimitero: "", platonici: "", romantici: "", famiglia: "", nemici: "",
-    chiacchiere: "65123672", giochi: "65123673", concluse: "65123674", bachecaMissioni: "65123651"
+    chiacchiere: "65123672", giochi: "65123673", concluse: "65123674", bachecaMissioni: "65123651",
+    trama: "81317410"
   };
   /* le immagini del forum stanno accanto a questo file, su GitHub */
   var IMGB = (function () { var sc = d.currentScript && d.currentScript.src; return sc ? sc.replace(/[^\/]*$/, "") + "img/" : "img/"; })();
@@ -628,7 +629,8 @@
   };
   var PARENT = {};
   Object.keys(TREE).forEach(function (a) { TREE[a].forEach(function (p) { p[1].forEach(function (s) { PARENT[s] = p[0]; }); }); });
-  [S.approvate, S.revisione].forEach(function (s) { PARENT[s] = S.schedario; });
+  [S.approvate, S.revisione, S.emporio].forEach(function (s) { PARENT[s] = S.schedario; });
+  PARENT[S.alleanze] = S.bacheca; PARENT[S.giochi] = S.chiacchiere;
   I.NAMES = NAMES; I.TREE = TREE; I.PARENT = PARENT;
   /* le pagine del compendio (discussioni nel Manuale) */
   I.COMP = I.COMP || {};
@@ -817,8 +819,7 @@
       '<div class="pls-dd pls-dd-map"><button type="button" aria-expanded="false"><span>Mappa</span>' + ico("chev", 10) + '</button><div class="pls-dd-panel pls-mm">' + map + "</div></div>" +
       L("/?f=" + S.bachecaMissioni, "Minacce", f === S.bachecaMissioni) + L("/?f=" + S.schedario, "Dossier", [S.schedario, S.approvate, S.revisione].indexOf(f) > -1) + L("/?f=" + S.manuale, "Manuale", f === S.manuale) +
       '<div class="pls-dd"><button type="button" aria-expanded="false"><span>Compendio</span>' + ico("chev", 10) + '</button><div class="pls-dd-panel pls-comp-menu">' + comp + "</div></div></div>" +
-      '<div class="pls-nav-r"><span class="pls-nyc"><span class="pls-wx">NYC <b data-pls-wx0>--</b></span><span class="pls-clk"><b data-pls-clock>--:--</b> EST</span></span><span class="pls-live"><i></i>Live</span>' +
-      '<form class="pls-find" action="/" method="get" role="search"><input type="hidden" name="act" value="Search"><input type="hidden" name="f" value="all"><input type="search" name="q" placeholder="Cerca…" aria-label="Cerca">' + ico("search", 14) + "</form>" +
+      '<div class="pls-nav-r">' + (mini ? "" : '<div class="pls-ffi" data-pls-ffi></div>') + '<span class="pls-nyc"><span class="pls-wx">NYC <b data-pls-wx0>--</b></span><span class="pls-clk"><b data-pls-clock>--:--</b> EST</span></span><span class="pls-live"><i></i>Live</span>' +
       themeBtn() + "</div></nav>";
   }
   function tickerHtml() {
@@ -843,12 +844,6 @@
     }).catch(function () { qa("[data-pls-wx0], [data-pls-wx]").forEach(function (x) { x.textContent = "pioggia"; }); });
     var tk = function () { var h = nyTime(true); qa("[data-pls-clock]").forEach(function (x) { x.textContent = h; }); };
     tk(); setInterval(tk, 1000);
-    /* barra compatta quando la testata esce dallo schermo */
-    var mini = el("div", "pls-mini", navHtml(true));
-    d.body.appendChild(mini);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { H.classList.toggle("pls-stuck", !en[0].isIntersecting); }, { rootMargin: "-40px 0px 0px 0px" }).observe(q(".pls-nav", m));
-    }
   }
   /* menu a tendina della testata */
   d.addEventListener("click", function (e) {
@@ -881,21 +876,14 @@
   }
   function footer() {
     if (q(".pls-colophon")) return;
-    var qt = QUOTES[new Date().getDate() % QUOTES.length], n = statGrab();
-    var bar = el("section", "pls-statbar",
-      '<div class="pls-sb-n"><div><b>' + esc(n.usr) + "</b><small>Iscritti</small></div><div><b>" + esc(n.msg) + "</b><small>Messaggi</small></div><div><b>" + esc(n.top) + "</b><small>Discussioni</small></div><div><b>" + esc(String(n.on || "·")) + "</b><small>Collegati</small></div></div>" +
-      '<div class="pls-sb-last"><small>Ultimo arrivato a New York</small>' + (n.last ? '<a href="' + esc(n.last.h) + '">' + esc(n.last.n) + "</a>" : "<b>—</b>") + "</div>" +
-      '<blockquote class="pls-sb-q"><q>' + esc(qt[0]) + "</q><cite>" + esc(qt[1]) + "</cite></blockquote>");
     var f = el("footer", "pls-colophon",
       '<div class="pls-col-big" aria-hidden="true">The <span>·</span> Pulse</div>' +
-      '<div class="pls-col-grid"><div><a class="pls-logo" href="/">' + I.ECG + "<span><b>The Pulse</b><small>Daily Bugle · NYC</small></span></a><p>GDR play-by-forum Marvel. New York, oggi, dopo il Blackout di ottobre e l’Ordinanza 77. Solo personaggi canon, timeline libera, sistema Doppia Vita.</p></div>" +
-      '<div><h4>Il gioco</h4><a href="/?f=' + S.manuale + '">Il Manuale</a><a href="/?f=' + S.schedario + '">Dossier e registro</a><a href="/?f=' + S.bachecaMissioni + '">Bacheca delle Allerte</a><a href="/?f=' + S.bacheca + '">Redazione</a></div>' +
-      '<div><h4>Il compendio</h4>' + COMPS.map(function (c) { return '<a href="' + compHref(c[0]) + '">' + c[1] + "</a>"; }).join("") + "</div>" +
-      '<div><h4>Crediti</h4><p>GDR amatoriale e non ufficiale: Marvel e i suoi personaggi appartengono ai rispettivi proprietari. Sistema basato su <i>Blades in the Dark</i> di John Harper (One Seven Design), licenza Creative Commons Attribuzione 3.0. Foto: Unsplash. Ora e meteo di New York: Open-Meteo.</p></div></div>' +
-      '<p class="pls-col-end"><span>Codice di Skylark · tutti i diritti riservati</span>' + themeBtn() + "</p>");
+      '<div class="pls-col-r"><span>The Pulse · GDR play-by-forum Marvel · New York, oggi · sistema Doppia Vita (hack di <i>Forged in the Dark</i>)</span>' +
+      '<span><a href="/?f=' + S.manuale + '">Il Manuale</a> · <a href="/?f=' + S.bacheca + '">Redazione</a> · codice di Skylark · foto Unsplash · meteo Open-Meteo</span>' +
+      "<span>GDR amatoriale e non ufficiale. Marvel e i suoi personaggi appartengono ai rispettivi proprietari. <i>Blades in the Dark</i> è di John Harper, licenza CC BY 3.0.</span></div>");
     var foot = q("body > .footer") || q(".footer");
-    if (foot) { foot.parentNode.insertBefore(bar, foot); foot.parentNode.insertBefore(f, foot); }
-    else { d.body.appendChild(bar); d.body.appendChild(f); }
+    if (foot) foot.parentNode.insertBefore(f, foot);
+    else d.body.appendChild(f);
   }
 
   /* ---------- la barra di ForumFree in alto: solo ripulita ---------- */
@@ -1002,8 +990,9 @@
     return '<svg class="pls-bclock" viewBox="0 0 120 120" aria-hidden="true">' + p + '<circle cx="60" cy="60" r="12"/></svg>';
   }
   I.bigClock = bigClock;
-  function secH(n, title, outline, text, id) {
-    return '<header class="pls-psh"' + (id ? ' id="' + id + '"' : "") + '><span class="pls-psh-n">' + n + "</span><h2>" + title + (outline ? "<br><em>" + outline + "</em>" : "") + "</h2>" + (text ? "<p>" + text + "</p>" : "") + "</header>";
+  function secH(n, title, outline, text, id, href) {
+    var t = title + (outline ? "<br><em>" + outline + "</em>" : "");
+    return '<header class="pls-psh' + (href ? " has-link" : "") + '"' + (id ? ' id="' + id + '"' : "") + '><span class="pls-psh-n">' + n + "</span><h2>" + (href ? '<a href="' + href + '">' + t + '<i class="pls-psh-go" aria-hidden="true">→</i></a>' : t) + "</h2>" + (text ? "<p>" + text + "</p>" : "") + "</header>";
   }
   I.secH = secH;
   function tape(cls, words) {
@@ -1028,7 +1017,8 @@
       '<div class="pls-feed"><div class="pls-feed-h"><span><i class="pls-dot"></i>Segnalazioni in diretta</span><span data-pls-feedn></span></div>' +
       feed.map(function (x) {
         return '<a class="pls-inc" style="--lv:' + LVC[x.lv] + '" href="' + esc(x.href || "/") + '">' + cctv(x.img, "", "is-sm", 300) + '<span class="pls-inc-b"><span class="pls-inc-tg">Livello ' + LV[x.lv] + "<small>" + esc(x.ago || "") + "</small></span><b>" + esc(x.title) + "</b><small><strong>" + esc(x.where) + "</strong>" + (x.who ? " · " + esc(x.who) : "") + "</small></span></a>";
-      }).join("") + '<a class="pls-feed-more" href="#pls-mappa">Tutte le zone sulla mappa →</a></div></div>';
+      }).join("") + '<a class="pls-feed-more" href="#pls-mappa">Tutte le zone sulla mappa →</a></div></div>' +
+      '<button type="button" class="pls-cue" data-pls-cue aria-label="Scorri alla redazione"><span>Scorri</span><i></i></button>';
     var tot = 0;
     Object.keys(PLACES).forEach(function (f) { tot += nInt(secInfo(f).tp); });
     q("[data-pls-feedn]", s).textContent = tot + " scene";
@@ -1092,11 +1082,11 @@
       '<a class="pls-bt is-red is-full" href="/?f=' + f + '">Entra in zona <i>→</i></a></div>';
   }
   function homeMap() {
-    var s = el("section", "pls-psec pls-map2");
+    var s = el("section", "pls-psec pls-map2 pls-screen");
     s.id = "pls-mappa";
     var first = Object.keys(ZONES).filter(function (f) { return PLACES[f] && PLACES[f][3] != null; });
     var start = first.reduce(function (a, f) { return nInt(secInfo(f).tp) > nInt(secInfo(a).tp) ? f : a; }, "65123658");
-    s.innerHTML = secH("01", "Ogni pin", "è una zona di gioco", "Otto zone, otto sezioni del forum. Il colore è il livello di minaccia, il numero sono le scene aperte. Toccate un punto per vedere chi comanda e dove entrare.") +
+    s.innerHTML = secH("02", "Ogni pin", "è una zona di gioco", "Otto zone, otto sezioni del forum. Il colore è il livello di minaccia, il numero sono le scene aperte. Toccate un punto per vedere chi comanda e dove entrare.") +
       '<div class="pls-mapwrap"><div class="pls-map">' + mapSvg() + '<div class="pls-radar"></div><div class="pls-vig"></div>' +
       '<div class="pls-map-ui"><div class="pls-mchips"><button type="button" class="on" data-mf="all">Tutte le zone</button><button type="button" data-mf="hot">Minaccia alta</button><button type="button" data-mf="manhattan">Manhattan</button><button type="button" data-mf="distretti">Altri distretti</button></div>' +
       '<div class="pls-mcoord">NYC · 5 distretti<br><span data-pls-ts>' + esc(I.nyTime(true)) + "</span></div></div>" +
@@ -1137,12 +1127,12 @@
   }
   I.clockCard = clockCard;
   function homeClocks(cfg) {
-    var s = el("section", "pls-psec");
+    var s = el("section", "pls-psec pls-screen");
     s.id = "pls-minacce";
     var list = cfg.clocks.length ? cfg.clocks : CLOCK0;
-    s.innerHTML = secH("02", "Le minacce", "avanzano", "Orologi di città. Avanzano ogni lunedì, con i vostri fallimenti e con il silenzio. Si fermano soltanto giocando.") +
+    s.innerHTML = secH("03", "Le minacce", "avanzano", "Orologi di città: avanzano ogni lunedì, con i vostri fallimenti e con il silenzio, e si fermano soltanto giocando. Toccate il titolo per leggere la trama.", "", S.trama ? "/?t=" + S.trama : "/?f=" + S.bachecaMissioni) +
       '<div class="pls-clocks">' + list.slice(0, 4).map(clockCard).join("") + "</div>" +
-      '<p class="pls-psec-more"><a href="/?f=' + S.bachecaMissioni + '">Bacheca delle Allerte →</a></p>';
+      '<p class="pls-psec-more"><a href="' + (S.trama ? "/?t=" + S.trama : "/?f=" + S.bachecaMissioni) + '">La trama finora →</a><a href="/?f=' + S.bachecaMissioni + '">Bacheca delle Allerte →</a></p>';
     return s;
   }
   /* 5. avvistati: i fascicoli approvati e i canon che aspettano un giocatore */
@@ -1160,25 +1150,29 @@
   function sgCard(p, i) {
     var st = p.st || "free";
     return '<' + (p.href ? 'a href="' + esc(p.href) + '"' : "article") + ' class="pls-sg">' + cctv(p.img, "Segnalazione #" + (4410 + i * 37) + " · " + (p.z || "NYC"), "is-port", 500) +
-      '<span class="pls-sg-b"><span class="pls-sg-top"><i class="pls-tag">' + esc(p.arch || "Canon") + '</i><i class="pls-pill is-' + st + '">' + (st === "play" ? "In gioco" : st === "want" ? "Ricercato" : "Disponibile") + "</i></span>" +
+      '<span class="pls-sg-b"><span class="pls-sg-top"><i class="pls-tag">' + esc(p.arch || "Canon") + '</i><i class="pls-pill is-' + st + '">' + (st === "live" ? "Appena visto" : st === "play" ? "In gioco" : st === "want" ? "Ricercato" : "Disponibile") + "</i></span>" +
       "<b>" + esc(p.c) + '</b><span class="pls-sg-id">Identità: <span class="pls-rd">' + esc(p.id || "—") + "</span></span>" + famaBar(p.fama) +
       '<span class="pls-sg-seen"><b>Visto:</b> ' + esc(p.seen || p.z || "") + "</span></span>" + (p.href ? "</a>" : "</article>");
   }
   I.sgCard = sgCard;
   function homeSight(cfg) {
-    var s = el("section", "pls-psec");
+    var s = el("section", "pls-psec pls-screen");
     s.id = "pls-avvistati";
-    s.innerHTML = secH("03", "Avvistati", "nelle ultime 24 ore", "Solo personaggi canon. Le foto sono quelle che i cittadini caricano su The Pulse: sgranate, di notte, mai abbastanza nitide per un nome. Il prestavolto lo scegliete voi.") +
+    s.innerHTML = secH("04", "Avvistati", "nelle ultime 24 ore", "Personaggi, non account: chi ha scritto in una zona di gioco nelle ultime ventiquattro ore, dal più recente. Si aggiorna da solo. Dopo di loro, i canon ancora liberi.") +
       '<div class="pls-sight"><p class="pls-empty">Si scaricano le segnalazioni…</p></div>';
     var g = q(".pls-sight", s), want = cfg.wanted.length ? cfg.wanted : WANT0;
-    I.d.chars().then(function (l) {
-      var live = l.filter(function (c) { return c.status === "approvata"; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-      var cards = live.slice(0, 10).map(function (c) {
+    Promise.all([I.d.chars(), seenFeed().catch(function () { return []; })]).then(function (r) {
+      var l = r[0], seen = r[1], cards = [], taken = {};
+      var card = function (c, extra) {
         var V = HOUSES[houseKey(c.vocazione)];
-        return { c: c.nome, id: c.vero || "", z: c.zona || "", arch: V ? V.n : "Canon", img: c.ritratto, fama: num(c.fama) || 0, seen: c.zona ? "Ultima zona: " + c.zona : "Fascicolo approvato", st: "play", href: "/?t=" + c.t };
+        return { c: c.nome, id: c.vero || "", z: extra ? extra.z : c.zona || "", arch: V ? V.n : "Canon", img: c.ritratto, fama: num(c.fama) || 0, seen: extra ? extra.seen : c.zona ? "Ultima zona: " + c.zona : "Fascicolo approvato", st: extra ? "live" : "play", href: extra ? extra.href : "/?t=" + c.t };
+      };
+      seen.forEach(function (x) { if (cards.length < 10 && !taken[x.c.t]) { taken[x.c.t] = 1; cards.push(card(x.c, x)); } });
+      l.filter(function (c) { return c.status === "approvata"; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).forEach(function (c) {
+        if (cards.length < 10 && !taken[c.t]) { taken[c.t] = 1; cards.push(card(c)); }
       });
-      var taken = cards.map(function (x) { return fold(x.c); });
-      want.forEach(function (w) { if (cards.length < 10 && taken.indexOf(fold(w.c)) < 0) { w.st = w.st || "free"; w.href = "/?f=" + S.prestavolti; cards.push(w); } });
+      var names = cards.map(function (x) { return fold(x.c); });
+      want.forEach(function (w) { if (cards.length < 10 && names.indexOf(fold(w.c)) < 0) { w.st = w.st || "free"; w.href = "/?f=" + S.prestavolti; cards.push(w); } });
       g.innerHTML = cards.map(sgCard).join("");
     });
     return s;
@@ -1191,9 +1185,9 @@
     var poll = cfg.poll.length ? cfg.poll : [["Luke Cage", 71], ["Occhio di Falco", 64], ["Pugno d'Acciaio", 58], ["Daredevil", 49], ["L'Uomo Ragno", 38], ["Il Punitore", 22]];
     var paras = String(b.text || "").match(/<p[\s\S]*?<\/p>/gi) || ["<p>" + b.text + "</p>"], half = Math.ceil(paras.length / 2);
     var reg = nInt(o.reg), nreg = nInt(o.nreg), rt = Math.max(1, reg + nreg);
-    var s = el("section", "pls-psec");
+    var s = el("section", "pls-psec pls-screen");
     s.id = "pls-bugle";
-    s.innerHTML = secH("04", "Il Bugle", "ha un’opinione", "Ogni settimana l’editoriale di Jameson sposta la Fama dei personaggi. I sondaggi di The Pulse la misurano. Lo staff la aggiorna sui fascicoli.") +
+    s.innerHTML = secH("05", "Il Bugle", "ha un’opinione", "Ogni settimana l’editoriale di Jameson sposta la Fama dei personaggi. I sondaggi di The Pulse la misurano. Lo staff la aggiorna sui fascicoli.") +
       '<div class="pls-bugle"><article class="pls-ed"><div class="pls-ed-mast"><span>Edizione della notte</span><b>Daily Bugle</b><span>New York · 1,50 $</span></div>' +
       '<div class="pls-ed-sub"><span>L’editoriale</span><span>' + esc(b.date || (icDate().n + " " + icDate().m + " " + icDate().y)) + "</span><span>Pagina 1</span></div>" +
       "<h3>" + (b.href ? '<a href="' + esc(b.href) + '">' + esc(b.title) + "</a>" : esc(b.title)) + '</h3><p class="pls-ed-deck">' + esc(b.deck) + "</p>" +
@@ -1228,23 +1222,24 @@
   }
   I.mug = mug;
   function homeRaft(cfg) {
-    var s = el("section", "pls-psec");
+    var s = el("section", "pls-psec pls-screen");
     s.id = "pls-raft";
     var list = cfg.raft.length ? cfg.raft : RAFT0;
-    s.innerHTML = secH("05", "I Dodici", "del Raft", "Le porte si sono aperte da sole alla mezzanotte del 17 ottobre. Damage Control paga le taglie, l’Unità 77 vuole i meriti. Anche i cattivi si possono giocare.") +
+    var free = list.filter(function (r) { return r.run; }).length;
+    s.innerHTML = secH("06", "I Dodici", "del Raft", "I ricercati: dodici supercriminali evasi dal Raft durante il Blackout. " + free + " sono ancora liberi, gli altri sono tornati dentro. Damage Control paga le taglie, e anche i cattivi si possono giocare.") +
       '<div class="pls-raft">' + list.map(mug).join("") + "</div>";
     return s;
   }
   /* 8. scanner e canali */
   var SCAN0 = [["10-13", "Agente a terra, W 47th e 10th Ave. Unità 77 in arrivo", "r"], ["10-34", "Rissa in corso all'interno di Josie's. Nessun potenziato segnalato", ""], ["AVV", "Sagoma sui cavi del Queensboro Bridge. Nessun intervento richiesto", "y"], ["10-52", "Ambulanza a Mott St. Ferite da lama, armi antiche", "r"], ["10-31", "Effrazione al Navy Yard, hangar 9. Allarme disattivato da remoto", ""], ["D.C.", "Squadra 4 su Bleecker St. Anomalia gravitazionale in esaurimento", "v"], ["10-85", "Blackout localizzato a Hunts Point, quattro isolati. Richiesti rinforzi", "y"], ["10-13", "Contatto con individuo potenziato, linea 7. Sostanza nera sui binari", "r"], ["U-77", "Fermo di individuo non registrato a Harlem. Rilasciato su cauzione", ""], ["10-10", "Possibile reato al Molo 50. Container aperti, nessuno in vista", ""], ["AVV", "Armatura in volo sopra la 42esima. Transponder spento", "y"], ["S.H.I.", "Divieto di sorvolo sulla baia fino alle 06:00", "v"]];
   function homeOps(cfg, rows) {
-    var s = el("section", "pls-psec");
+    var s = el("section", "pls-psec pls-screen pls-ops-w");
     s.id = "pls-canali";
     var lines = (cfg.scan.length ? cfg.scan : SCAN0).slice();
     rows.slice(0, 6).forEach(function (r) { lines.unshift([r.game ? "AVV" : "OFF", (r.who ? r.who + " in " : "") + (NAMES[r.f] || r.sec) + ": " + r.topic, r.game ? "y" : "", r.href]); });
     var areas = Object.keys(AREAS);
     s.innerHTML = tape("is-dark", "Frequenze di polizia · Ascolto non autorizzato · Unità 77 · Damage Control") +
-      secH("06", "Scanner", "e canali", "A sinistra le frequenze della notte. A destra il gioco: sei canali, ventiquattro sezioni. Ogni canale ha un posto nella città.") +
+      secH("07", "Scanner", "e canali", "A sinistra le frequenze della notte. A destra il gioco: sei canali, ventiquattro sezioni. Ogni canale ha un posto nella città.") +
       '<div class="pls-ops"><div class="pls-scan"><div class="pls-scan-h"><span>Frequenza <b>NYPD 460.250</b></span><span>Manhattan sud</span><span class="pls-eq">' + Array.from({ length: 14 }, function (_, i) { return '<i style="animation-delay:' + (i * 0.13 % 0.9).toFixed(2) + "s;animation-duration:" + (0.6 + (i * 0.17) % 0.6).toFixed(2) + 's"></i>'; }).join("") + '</span></div><div class="pls-scan-b"></div></div>' +
       '<div class="pls-chans">' + areas.map(function (a, i) {
         var A = AREAS[a], ids = TREE[a].map(function (p) { return p[0]; }), tp = 0, rp = 0;
@@ -1271,11 +1266,13 @@
     if (cfg.tick.length) { ls("tick", cfg.tick); var ti = q(".pls-tick-in"); if (ti) { var it = cfg.tick.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(""); ti.innerHTML = it + it; } }
     var wrap = el("div", "pls-home");
     [function () { return homeHero(cfg, rows); }, function () { return homeStats(cfg); }, function () { var t = el("div", "pls-tape-w"); t.innerHTML = tape("is-y", "Non oltrepassare · Area sotto sorveglianza · The Pulse · Allerta in corso"); return t; },
-      homeMap, function () { return homeClocks(cfg); }, function () { return homeSight(cfg); }, function () { return homeBugle(cfg); }, function () { return homeRaft(cfg); }, function () { return homeOps(cfg, rows); }].forEach(function (fn, i) {
+      function () { return homeOff(); }, homeMap, function () { return homeClocks(cfg); }, function () { return homeSight(cfg); }, function () { return homeBugle(cfg); }, function () { return homeRaft(cfg); }, function () { return homeOps(cfg, rows); }].forEach(function (fn, i) {
       try { wrap.appendChild(fn()); } catch (e) { if (window.console) console.warn("PULSE home", i, e); }
     });
     if (mast && mast.nextSibling) c.insertBefore(wrap, mast.nextSibling);
     else c.insertBefore(wrap, c.firstChild);
+    d.body.classList.add("pls-home-page");
+    homeScroll(wrap);
     var board = q(".board");
     if (board) {
       board.classList.add("pls-index");
@@ -1650,7 +1647,7 @@
           side.insertAdjacentHTML("afterbegin", pgSide(c));
         });
       }
-      var isChap = i === 0 && f === S.manuale && /(^|\s)first(\s|$)/.test(d.body.className) && !/#compendio:|#prestavolti/i.test(raw) && /#capitolo/i.test(raw);
+      var isChap = i === 0 && (f === S.manuale || f === S.bachecaMissioni) && /(^|\s)first(\s|$)/.test(d.body.className) && !/#compendio:|#prestavolti/i.test(raw) && /#capitolo/i.test(raw);
       if (isChap) { post.classList.add("pls-chap-post"); chapter(cell, post); return; }
       bbNode(cell);
       if (game && !m) post.classList.add("pls-no-pg");
@@ -2616,8 +2613,7 @@
     safe(xBar, "barra2");
     safe(xRail, "segnalibri");
     safe(xFindHook, "archivio");
-    safe(xIndex, "indice");
-    safe(xBulletin, "bollettino");
+    safe(v2Bul, "bollettino");
     safe(xLive, "foto");
     safe(xProfile, "tessera");
     safe(xLists, "albo");
@@ -2697,6 +2693,7 @@
     if (k === "mappa" || k === "zone") return '<div class="pls-tool-lands">' + Object.keys(TREE).map(function (a) { var A = AREAS[a]; return '<div class="pls-tl" style="--ac:' + A.c + '"><b><i>' + A.num + "</i>" + esc(A.n) + "</b><small>" + esc(A.s) + "</small>" + TREE[a].map(function (p) { return '<a href="/?f=' + p[0] + '">' + esc(NAMES[p[0]]) + "</a>"; }).join("") + "</div>"; }).join("") + "</div>";
     if (k === "azioni") return '<div class="pls-tool-acts">' + AB.map(function (g) { return '<div class="pls-attr pls-attr-' + g[0] + '"><header><b>' + g[1] + "</b></header>" + g[2].map(function (a) { return '<div class="pls-action"><span>' + a[1] + "</span></div>"; }).join("") + "</div>"; }).join("") + "</div>";
     if (k === "esiti") return '<div class="pls-tool-esiti">' + [["66", "Critico", "Due 6 o più: ci riesci, e meglio del previsto.", "crit"], ["6", "Successo pieno", "Fai quello che volevi, senza prezzi.", "ok"], ["4–5", "Successo con un prezzo", "Ci riesci, ma arriva una conseguenza.", "mid"], ["1–3", "Le cose vanno storte", "Arriva la conseguenza, e non ottieni quello che volevi.", "ko"]].map(function (e) { return '<div class="pls-es is-' + e[3] + '"><b>' + e[0] + "</b><strong>" + e[1] + "</strong><p>" + e[2] + "</p></div>"; }).join("") + "</div>";
+    if (k === "orologi" || k === "minacce") return '<div class="pls-clocks pls-tool-clocks" data-pls-clocks><p class="pls-empty">Si leggono gli orologi…</p></div>';
     if (k === "griglia" || k === "powergrid") return '<div class="pls-tool-grid">' + GRID.map(function (g) { return "<div><b>" + g[1] + "</b><span>1–7</span></div>"; }).join("") + "</div>";
     return "";
   }
@@ -2911,6 +2908,305 @@
     run(); setTimeout(run, 1200); setTimeout(run, 4000);
   }
 
+  /* =====================================================================
+     The Pulse v2: una barra sola, la redazione in prima pagina, avvistati automatici,
+     bollettino, testate di sezione e discussione, post e pagine di servizio come il prototipo
+     ===================================================================== */
+  function barH() { var n = q("#pls-mast .pls-nav"); return n ? n.getBoundingClientRect().height : 58; }
+
+  /* ---------- la barra di ForumFree dentro quella di The Pulse, come icone ---------- */
+  function v2Bar() {
+    var slot = q("#pls-mast [data-pls-ffi]"), mw = q(".menuwrap");
+    if (!slot || !mw || slot.contains(mw)) return;
+    var wrap = mw.parentNode;
+    qa(".pls-mb-date, .pls-mb-find", mw).forEach(function (x) { x.parentNode.removeChild(x); });
+    var ul = q(":scope > ul.left", mw) || q(":scope > ul", mw);
+    if (ul && !q(".pls-mb-search", ul)) {
+      var li = el("li", "menu pls-mb-i pls-mb-search", '<a href="#" data-x="find" title="Cerca: personaggi, poteri, zone"><span class="pls-mb-ico">' + ico("search", 16) + '</span><span class="pls-mb-lab">Cerca</span></a>');
+      ul.insertBefore(li, ul.firstChild);
+    }
+    qa("li.menu > a", mw).forEach(function (a) { if (!a.title) a.title = txt(q(".pls-mb-lab", a) || a); });
+    slot.appendChild(mw);
+    if (wrap && wrap !== d.body) wrap.classList.add("pls-ff-gone");
+    H.classList.add("pls-onebar");
+  }
+
+  /* ---------- prima pagina: la redazione, prima di scendere in strada ---------- */
+  var OFF8 = [
+    [S.bacheca, "Staff", "r", "Comunicati, novità e i turni di città del lunedì."],
+    [S.presentazioni, "Benvenuti", "y", "Appena arrivati a New York? Presentatevi qui."],
+    [S.manuale, "Da leggere", "r", "Ambientazione, regolamento e il sistema Doppia Vita."],
+    [S.schedario, "Fascicoli", "y", "Il registro delle schede: in revisione, approvate, risorse."],
+    [S.prestavolti, "Canon", "v", "I personaggi già presi e i prestavolto in uso."],
+    [S.cercasi, "Legami", "v", "Alleati, nemici, amori e vecchi debiti da trovare."],
+    [S.chiacchiere, "Off topic", "w", "Fuori dal personaggio, davanti a un caffè. Con giochi e contest."],
+    [S.concluse, "Archivio", "w", "Le scene e i casi chiusi, in ordine di data."]
+  ];
+  function offCard(o, i) {
+    var f = o[0], info = secInfo(f), li = q(".board li#f" + f), subs = li ? qa(".subs dd a", li) : [], off = OFF[f] || [], u = srcOf(off[0], 700);
+    var name = NAMES[f] || (li ? txt(q("h3 a", li)) : "");
+    return '<article class="pls-oc is-' + o[2] + (info.unread ? " is-new" : "") + '"><a class="pls-oc-ph" href="/?f=' + f + '" tabindex="-1">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=0">' : "") +
+      '<span class="pls-oc-n">' + String(i + 1).padStart(2, "0") + '</span><span class="pls-oc-tag">' + esc(o[1]) + "</span>" + (info.unread ? '<span class="pls-oc-new">Novità</span>' : "") + "</a>" +
+      '<div class="pls-oc-b"><h3><a href="/?f=' + f + '">' + esc(name) + "</a></h3><p>" + esc(o[3]) + "</p>" +
+      (subs.length ? '<div class="pls-oc-subs">' + subs.map(function (a) { return '<a href="' + esc(a.getAttribute("href")) + '">' + esc(txt(a)) + "</a>"; }).join("") + "</div>" : "") +
+      '<footer><span class="pls-oc-cnt"><b>' + nInt(info.tp) + "</b> disc. · <b>" + nInt(info.rp) + "</b> risp.</span>" +
+      (info.where ? '<a class="pls-oc-last" href="' + esc(info.href) + '"><b>' + esc(info.where) + "</b><small>" + esc([info.who, info.when].filter(Boolean).join(" · ")) + "</small></a>" : '<span class="pls-oc-last is-empty"><small>Ancora vuota: la prima la apri tu.</small></span>') +
+      "</footer></div></article>";
+  }
+  function homeOff() {
+    var s = el("section", "pls-psec pls-off pls-screen");
+    s.id = "pls-redazione";
+    s.innerHTML = secH("01", "Prima di uscire", "passa in redazione", "Regole, fascicoli, presentazioni e comunicati: tutto quello che serve prima della prima scena. Otto porte, e dietro ognuna qualcuno che risponde.") +
+      '<div class="pls-off-news"><div class="pls-off-nh"><span><i class="pls-dot"></i>Il notiziario della redazione</span><a href="/?f=' + S.bacheca + '">Tutti i comunicati →</a></div><div class="pls-off-nl"><p class="pls-empty">Si leggono i comunicati…</p></div></div>' +
+      '<div class="pls-off-g">' + OFF8.map(offCard).join("") + "</div>";
+    var nl = q(".pls-off-nl", s);
+    api("/api.php?f=" + S.bacheca).then(function (j) {
+      var th = (j.threads || []).map(function (t) { var i = t.info || {}, st = i.start || {}; return { t: t.id, title: unHtml(t.title || ""), desc: unHtml(t.desc || ""), by: st.name || "", at: Date.parse(st.date) || 0 }; })
+        .sort(function (a, b) { return b.at - a.at; }).slice(0, 3);
+      if (!th.length) { nl.innerHTML = '<p class="pls-empty">Nessun comunicato, per ora. Quando lo staff scrive, lo trovate qui.</p>'; return; }
+      nl.innerHTML = th.map(function (x) {
+        var dd = new Date(x.at);
+        return '<a class="pls-nw" href="/?t=' + x.t + '"><span class="pls-nw-d"><b>' + String(dd.getDate()).padStart(2, "0") + "</b><small>" + MESI[dd.getMonth()].slice(0, 3) + "</small></span><span><b>" + esc(x.title) + "</b><small>" + esc(x.desc || (x.by ? "Scritto da " + x.by : "")) + "</small></span></a>";
+      }).join("");
+    }).catch(function () { nl.innerHTML = '<p class="pls-empty">Il notiziario non risponde. Riprovate tra poco.</p>'; });
+    return s;
+  }
+  /* chi si e' visto nelle zone di gioco: personaggi, dal [pg:] dei post o dall'account */
+  function nyAt(t) {
+    if (!t) return "";
+    try {
+      var o = { timeZone: "America/New_York" }, dd = new Date(t), now = new Date();
+      var day = function (x) { return x.toLocaleDateString("it-IT", o); };
+      var hm = dd.toLocaleTimeString("it-IT", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
+      if (day(dd) === day(now)) return hm;
+      if (day(dd) === day(new Date(now - 864e5))) return "ieri, " + hm;
+      return dd.toLocaleDateString("it-IT", { timeZone: "America/New_York", day: "numeric", month: "short" });
+    } catch (e) { return ""; }
+  }
+  function seenIn(tp) {
+    return api("/api.php?t=" + tp.t).then(function (j) {
+      var pages = (j.info && j.info.pages) || 1;
+      if (pages < 2) return j.messages || [];
+      return api("/api.php?t=" + tp.t + "&st=" + (pages - 1) * 30).then(function (k) { return (j.messages || []).concat(k.messages || []); });
+    }).then(function (msgs) {
+      var z = NAMES[tp.f] || "";
+      return msgs.map(function (m) {
+        var at = Date.parse(m.info && m.info.date) || 0, c = String(m.content || "").match(/\[pg[:=](\d{5,12})\]/i);
+        return { pg: c ? c[1] : "", uid: String((m.user || {}).id || ""), at: at, z: z, href: "/?t=" + tp.t + (m.id ? "#entry" + m.id : "") };
+      });
+    }).catch(function () { return []; });
+  }
+  function seenFeed() {
+    var hit = ls("seen2");
+    var get = hit && hit.list && Date.now() - hit.at < 5 * 60e3 ? Promise.resolve(hit.list) : xGameTopics().then(function (tps) {
+      tps = tps.filter(function (tp) { return tp.last; }).sort(function (a, b) { return b.last - a.last; });
+      var day = tps.filter(function (tp) { return Date.now() - tp.last < 864e5; });
+      return xPool((day.length ? day : tps).slice(0, 6), 3, seenIn).then(function (res) {
+        var out = [];
+        res.forEach(function (a) { if (a) out = out.concat(a); });
+        out.sort(function (a, b) { return b.at - a.at; });
+        ls("seen2", { at: Date.now(), list: out.slice(0, 80) });
+        return out;
+      });
+    });
+    return Promise.all([get, I.d.chars()]).then(function (r) {
+      var byT = {}, byMid = {}, out = [];
+      r[1].forEach(function (c) { byT[c.t] = c; if ((c.status === "approvata" || c.status === "png") && c.mid && !byMid[c.mid]) byMid[c.mid] = c; });
+      r[0].forEach(function (x) {
+        var c = x.pg ? byT[x.pg] : byMid[x.uid];
+        if (c) out.push({ c: c, z: x.z, at: x.at, href: x.href, seen: x.z + (x.at ? ", " + nyAt(x.at) : "") });
+      });
+      return out;
+    });
+  }
+  /* la prima schermata scorre da sola fino al resto del sito */
+  function homeScroll(wrap) {
+    var hero = q(".pls-hero2", wrap);
+    if (!hero) return;
+    var target = function () { return hero.nextElementSibling || q("#pls-redazione", wrap); };
+    var busy = false;
+    var go = function () {
+      var n = target();
+      if (!n) return;
+      busy = true;
+      scrollTo({ top: n.getBoundingClientRect().top + scrollY - barH(), behavior: "smooth" });
+      setTimeout(function () { busy = false; }, 900);
+    };
+    var cue = q("[data-pls-cue]", hero);
+    if (cue) cue.addEventListener("click", go);
+    var onHero = function () { var r = hero.getBoundingClientRect(); return r.top > -40 && scrollY < r.height * 0.3; };
+    addEventListener("wheel", function (e) {
+      if (busy) { if (e.deltaY > 0) e.preventDefault(); return; }
+      if (e.deltaY <= 4 || e.ctrlKey || !onHero()) return;
+      e.preventDefault();
+      go();
+    }, { passive: false });
+    addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (t && (/^(input|textarea|select|button)$/i.test(t.tagName) || t.isContentEditable)) return;
+      if (!/^(PageDown|ArrowDown| )$/.test(e.key) || !onHero()) return;
+      e.preventDefault();
+      go();
+    });
+    var y0 = null;
+    addEventListener("touchstart", function (e) { y0 = onHero() ? e.touches[0].clientY : null; }, { passive: true });
+    addEventListener("touchend", function (e) { if (y0 != null && y0 - e.changedTouches[0].clientY > 40) go(); y0 = null; }, { passive: true });
+  }
+  /* il bollettino: pochi numeri, in fondo alla prima pagina */
+  function v2Bul() {
+    if (d.body.id !== "board" || q(".pls-bul2")) return;
+    var home = q(".pls-home");
+    if (!home) return;
+    var n = statGrab(), bot = q("li.skin_tbl.bottom"), st = bot ? txt(q(".zz", bot) || bot) : "", rec = st.match(/stato di\s*(\d+)\s*il\s*([\d/]+)/i), t = icDate();
+    var s = el("section", "pls-bul2");
+    s.innerHTML = '<div class="pls-bul2-h"><span class="pls-psh-n">08</span><div><b>Il bollettino</b><small>' + esc(t.n + " " + t.m + " " + t.y) + ' · <span data-pls-ts>' + esc(I.nyTime(true)) + "</span> EST</small></div></div>" +
+      '<div class="pls-bul2-n"><div><b>' + esc(n.usr) + "</b><span>Iscritti</span></div><div><b>" + esc(n.msg) + "</b><span>Messaggi</span></div><div><b>" + esc(n.top) + "</b><span>Discussioni</span></div><div><b>" + esc(String(n.on || 0)) + '</b><span>Collegati ora</span></div></div>' +
+      '<div class="pls-bul2-x"><div><small>Ultimo arrivato</small>' + (n.last ? '<a href="' + esc(n.last.h) + '">' + esc(n.last.n) + "</a>" : "<b>—</b>") + '</div><div><small>Ultimo fascicolo approvato</small><span data-pls-lastpg><b>—</b></span></div>' +
+      (rec ? "<div><small>Record di presenze</small><b>" + esc(rec[1]) + " · " + esc(rec[2]) + "</b></div>" : "") + "</div>";
+    home.appendChild(s);
+    I.d.chars().then(function (l) {
+      var c = l.filter(function (x) { return x.status === "approvata"; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })[0];
+      if (c) q("[data-pls-lastpg]", s).innerHTML = '<a href="/?t=' + c.t + '">' + esc(c.nome) + "</a>";
+    });
+  }
+  /* la prima pagina senza tagboard ne' indice di ForumFree */
+  function v2HomeClean() {
+    if (d.body.id !== "board") return;
+    var c = q(".container");
+    qa("div.tag, #tagboard, .tagboard").forEach(function (t) {
+      var w = t;
+      while (w.parentNode && w.parentNode !== c && w.parentNode !== d.body) w = w.parentNode;
+      w.classList.add("pls-tb-off");
+    });
+  }
+
+  /* ---------- pulsanti di ForumFree, piccoli, dentro le testate ---------- */
+  function actHtml(scope) {
+    var b = q(scope + " .buttons");
+    if (!b) return "";
+    var out = qa("a", b).map(function (a, i) {
+      var t = fold(txt(a)), lab = /rispond/.test(t) ? "Rispondi" : /sondagg/.test(t) ? "Sondaggio" : /nuov/.test(t) ? (isGame(fid()) ? "Apri una scena" : "Nuova discussione") : txt(a);
+      var icn = /rispond/.test(t) ? "quill" : /sondagg/.test(t) ? "target" : "plus";
+      return '<a class="pls-act' + (i === 0 ? " is-main" : "") + '" href="' + esc(a.getAttribute("href") || "#") + '"' + (a.getAttribute("onclick") ? ' data-pls-proxy="' + i + '"' : "") + ">" + ico(icn, 13) + "<span>" + esc(lab) + "</span></a>";
+    }).join("");
+    d.body.classList.add("pls-acts-moved");
+    return out ? '<div class="pls-acts">' + out + "</div>" : "";
+  }
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-pls-proxy]");
+    if (!a) return;
+    var orig = qa(".navsub.top .buttons a")[+a.getAttribute("data-pls-proxy")];
+    if (orig) { e.preventDefault(); orig.click(); }
+  });
+  function stripHtml(cells, acts) {
+    return '<div class="pls-hstrip">' + cells.filter(Boolean).map(function (c) { return "<div><span>" + c[0] + "</span><b>" + c[1] + "</b></div>"; }).join("") + (acts || "") + "</div>";
+  }
+
+  /* ---------- sezioni: testata, numeri, pulsanti, elenco ---------- */
+  function v2Sec() {
+    if (d.body.id !== "forum") return;
+    var f = fid(), game = isGame(f), rows = qa(".forum ol.big_list > li"), rp = 0, last = 0, lastTxt = "";
+    rows.forEach(function (li) {
+      rp += nInt(txt(q(".yy .replies em", li)) || txt(q(".yy em", li)));
+      var w = q(".zz .when", li), t = w ? parseWhen(txt(w)) : 0;
+      if (t > last) { last = t; lastTxt = txt(w).replace(/,.*$/, ""); }
+    });
+    var head = q(".pls-zwrap") || q(".pls-zh") || q(".pls-sh");
+    var acts = actHtml(".navsub.top");
+    if (q(".pls-zstrip")) { if (acts) q(".pls-zstrip").insertAdjacentHTML("beforeend", acts); }
+    else if (head) head.insertAdjacentHTML("afterend", stripHtml([[game ? "Scene" : "Discussioni", rows.length], ["Risposte", rp], ["Ultima attività", last ? esc(ago(last)) : "—"], PARENT[f] ? ["Dentro", '<a href="/?f=' + PARENT[f] + '">' + esc(NAMES[PARENT[f]] || "") + "</a>"] : null], acts));
+    var main = q(".forum");
+    if (!main) return;
+    var list = q("ol.big_list", main);
+    var hh = el("div", "pls-tl-h", "<h2>" + (game ? "Scene in corso" : f === S.bacheca ? "Comunicati" : "Discussioni") + "</h2><span>" + rows.length + (game ? (rows.length === 1 ? " scena" : " scene") : (rows.length === 1 ? " discussione" : " discussioni")) + " · " + rp + " risposte</span>");
+    main.parentNode.insertBefore(hh, main);
+    if (!rows.length && !q(".pls-gal-host") && f !== S.schedario) {
+      var nb = q(".navsub.top .buttons a");
+      var e2 = el("div", "pls-tl-empty", game ? '<p>Una nuova storia comincia con un post. Scegli il luogo, il livello e chi può entrare.</p>' : "<p>Qui non ha ancora scritto nessuno. La prima discussione la apri tu.</p>");
+      if (nb) e2.insertAdjacentHTML("beforeend", '<a class="pls-bt is-red" href="' + esc(nb.getAttribute("href")) + '">' + (game ? "Apri una scena" : "Nuova discussione") + " <i>→</i></a>");
+      main.parentNode.insertBefore(e2, main);
+      main.classList.add("pls-tl-none");
+    } else if (list && game) {
+      var nb2 = q(".navsub.top .buttons a");
+      if (nb2) main.insertAdjacentHTML("afterend", '<div class="pls-tl-cta"><p>Una nuova storia comincia con un post. Scegli il luogo, il livello e chi può entrare.</p><a class="pls-bt is-red" href="' + esc(nb2.getAttribute("href")) + '">Apri una scena <i>→</i></a></div>');
+    }
+  }
+
+  /* ---------- discussioni: testata con i numeri, pulsanti piccoli ---------- */
+  function v2Topic() {
+    if (d.body.id !== "topic") return;
+    var f = fid(), th = q(".pls-th"), first = q(".topic li.post"), sheetPage = !!SHEETS[f] && /(^|\s)first(\s|$)/.test(d.body.className) && first && q(".pls-ds, .pls-dossier, .pls-sheet", first);
+    if (!th) return;
+    var nav = q(".topic .title.top");
+    var links = nav ? qa(".left a, .right a", nav).map(function (a) {
+      var t = fold(txt(a)), lab = /precedent/.test(t) ? "← Precedente" : /successiv/.test(t) ? "Successiva →" : /simil/.test(t) ? "Simili" : /stampa/.test(t) ? "Stampa" : /iscri|segui|track/.test(t) || /track/.test(a.className) ? "Segui" : txt(a);
+      return '<a href="' + esc(a.getAttribute("href") || "#") + '"' + (a.getAttribute("onclick") ? ' onclick="' + esc(a.getAttribute("onclick")) + '"' : "") + ">" + esc(lab) + "</a>";
+    }).join("") : "";
+    if (nav) nav.classList.add("pls-gone");
+    var views = q(".topic .title.bottom .views"), posts = qa(".topic li.post").length, au = first ? q(".nick a", first) : null;
+    var acts = actHtml(".navsub.top");
+    th.insertAdjacentHTML("beforeend", stripHtml([
+      ["Sezione", '<a href="/?f=' + f + '">' + esc(NAMES[f] || "Sezione") + "</a>"],
+      au ? ["Aperta da", esc(txt(au))] : null,
+      ["Messaggi", posts + (q(".topic .jump, .pages") ? "+" : "")],
+      views ? ["Visite", esc((txt(views).match(/[\d.]+/) || ["—"])[0])] : null
+    ], acts) + (links ? '<nav class="pls-tnav">' + links + "</nav>" : ""));
+    if (sheetPage) d.body.classList.add("pls-dos-page");
+    qa(".topic li.post").forEach(function (p, i) {
+      p.classList.add("pls-p2");
+      var lt = q("tr.title2 .lt", p) || q("tr.title2 .left", p);
+      if (lt && !q(".pls-pno", p)) lt.insertAdjacentHTML("afterbegin", '<span class="pls-pno">#' + (i + 1 + (+(param("st") || 0))) + "</span>");
+    });
+  }
+
+  /* ---------- pagine di servizio: una testata come il prototipo ---------- */
+  var PAGES = {
+    profile: ["Il giocatore", "Profilo", "Chi c’è dietro le maschere: gruppo, messaggi, personaggi."],
+    msg: ["La posta", "I tuoi messaggi", "Messaggi privati, avvisi e rubrica."],
+    usercp: ["Il tuo account", "Il pannello", "Profilo, avatar, firma e impostazioni."],
+    members: ["I giocatori", "Gli iscritti", "Tutti i giocatori di The Pulse."],
+    online: ["In questo momento", "Chi c’è adesso", "Chi sta leggendo, e quale pagina ha aperto."],
+    search: ["L’archivio", "Ricerca", "Messaggi, discussioni e fascicoli."],
+    post: ["Nuovo messaggio", "Scrivi", "Titolo, testo e, nel gioco, con quale personaggio entri."],
+    help: ["Guida", "Aiuto", "Le domande frequenti di ForumFree."]
+  };
+  function v2Pages() {
+    var act = fold(param("act") || "").replace(/[^a-z]/g, "");
+    if (d.body.id === "msg" || /msg/.test(act)) act = "msg";
+    if (/usercp/.test(act) || d.body.id === "usercp") act = "usercp";
+    var P = PAGES[act];
+    if (!P) return;
+    d.body.classList.add("pls-svc", "pls-svc-" + act);
+    var old = q(".pls-cp-h, .pls-albo-h");
+    if (old) old.parentNode.removeChild(old);
+    if (q(".pls-ph2")) return;
+    var mast = q("#pls-mast");
+    if (!mast) return;
+    var h = el("header", "pls-ph2", '<div class="pls-ph2-in"><span class="pls-psh-n">' + esc(P[0]) + "</span><h1>" + esc(P[1]) + "</h1><p>" + esc(P[2]) + "</p></div>");
+    mast.parentNode.insertBefore(h, mast.nextSibling);
+  }
+
+  /* gli orologi dentro la trama: {{orologi}} */
+  function v2ChapClocks() {
+    qa("[data-pls-clocks]").forEach(function (b) {
+      if (b.getAttribute("data-done")) return;
+      b.setAttribute("data-done", "1");
+      I.homeCfgAny().then(function (cfg) {
+        var list = cfg.clocks.length ? cfg.clocks : I.CLOCK0;
+        b.innerHTML = list.map(I.clockCard).join("");
+      });
+    });
+  }
+
+  function v2() {
+    safe(v2Bar, "una barra");
+    safe(v2HomeClean, "tagboard");
+    safe(v2Sec, "sezione v2");
+    safe(v2Topic, "discussione v2");
+    safe(v2Pages, "pagine v2");
+    safe(v2ChapClocks, "orologi");
+  }
+
   function init() {
     if (I.ready) return;
     I.ready = true;
@@ -2926,6 +3222,7 @@
     safe(misc, "varie");
     safe(footer, "piede");
     tools();
+    v2();
     safe(ghosts, "scritte");
     d.body.classList.add("pls-ready");
     /* il registro si aggiorna in silenzio */
