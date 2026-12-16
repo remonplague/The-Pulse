@@ -3696,7 +3696,9 @@ html.pls-skin body.pls-dos-page li.post:has(.pls-dos) tr.center > td.right { pad
 html.pls-skin body.pls-dos-page li.post:has(.pls-dos) tr:is(.bottom, .pls-sig-row) { display: none !important; }
 
 /* la risposta rapida, come in Excelsior */
-html.pls-skin form#newReply.pls-qr { padding: 22px 24px 20px !important; background: #0b0b0d !important; border: 1px solid var(--hair) !important; border-top: 2px solid var(--acc) !important; }
+html.pls-skin form#newReply.pls-qr { padding: 0 !important; background: none !important; border: 0 !important; margin-top: 26px !important; }
+html.pls-skin form#newReply.pls-qr .fast { margin-top: 0 !important; border-top: 2px solid var(--acc) !important; }
+html.pls-skin form#newReply.pls-qr .pls-qr-pic .pls-photo { width: 100% !important; height: 100% !important; margin: 0 !important; }
 html.pls-skin form#newReply.pls-qr .mtitle { display: flex !important; align-items: center; gap: 14px; margin: 0 0 16px !important; padding: 0 0 16px !important; border: 0 !important; border-bottom: 1px solid var(--hair) !important; background: none !important; font: inherit !important; letter-spacing: 0 !important; text-transform: none !important; }
 html.pls-skin form#newReply.pls-qr .mtitle::before, html.pls-skin form#newReply.pls-qr .mtitle::after { display: none !important; }
 html.pls-skin .pls-qr-pic { display: grid; place-items: center; flex: none; width: 46px; height: 56px; overflow: hidden; background: var(--bg3); box-shadow: 0 0 0 1px var(--hair2); font: 400 24px/1 var(--f-black); color: var(--ink4); }

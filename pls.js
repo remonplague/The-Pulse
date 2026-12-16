@@ -3521,7 +3521,7 @@
         if (!dl || !dl.className || SKIP.test(dl.className)) return;
         var dt = q("dt", dl), dd = q("dd", dl), k = (dl.className.match(/profile-([a-z]+)/) || [])[1];
         if (!dd) return;
-        var fc = el("div", "pls-pf-fact", '<i>' + ico(PFI[k] || "pulse", 16) + "</i><span>" + esc(txt(dt) || "Dato") + "</span><b></b>"), bb2 = q("b", fc);
+        var fc = el("div", "pls-pf-fact", '<i>' + ico(PFI[k] || "pulse", 16) + "</i><span>" + esc(txt(dt) || (k === "search" || q("a[href*='act=Search']", dd) ? "Ricerca" : "Altro")) + "</span><b></b>"), bb2 = q("b", fc);
         while (dd.firstChild) bb2.appendChild(dd.firstChild);
         if (k === "posts") bb2.textContent = txt(bb2).replace(/\s*[(][\s\S]*/, "");
         if (!txt(bb2) && !q("img", bb2)) bb2.textContent = "–";
@@ -3580,7 +3580,7 @@
     var me = myId(), fd = fid(), game = isGame(fd);
     function put(pic, name, sub) {
       var keepW = q(".pls-who", t);
-      t.innerHTML = '<span class="pls-qr-pic">' + (pic ? '<img src="' + esc(pic) + '" alt="" referrerpolicy="no-referrer">' : esc((name || "?").charAt(0))) + '</span><span class="pls-qr-t"><small>Risposta rapida' + (sub ? " · " + esc(sub) : "") + "</small><b>Scrivi come <em>" + esc(name) + "</em></b></span>";
+      t.innerHTML = '<span class="pls-qr-pic">' + (pic ? (/^</.test(pic) ? pic : '<img src="' + esc(pic) + '" alt="" referrerpolicy="no-referrer">') : esc((name || "?").charAt(0))) + '</span><span class="pls-qr-t"><small>Risposta rapida' + (sub ? " · " + esc(sub) : "") + "</small><b>Scrivi come <em>" + esc(name) + "</em></b></span>";
       if (keepW) t.appendChild(keepW);
     }
     var nick = (q(".pls-fbar [data-pls-nick]") || {}).getAttribute ? q(".pls-fbar [data-pls-nick]").getAttribute("data-pls-nick") : "";
@@ -3590,7 +3590,7 @@
     function asChar(tid) {
       I.d.mine().then(function (l) {
         var c = l.filter(function (x) { return x.t === tid; })[0] || l[0];
-        if (c) put(c.ritratto, c.nome, "nel gioco");
+        if (c) put(c.ritratto ? photo(c.ritratto, "", c.nome) : "", c.nome, "nel gioco");
         var w = q(".pls-who", f);
         if (w && w.parentNode !== t) t.appendChild(w);
       });
