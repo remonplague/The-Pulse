@@ -384,7 +384,18 @@
     radio: '<rect x="3.5" y="8" width="17" height="12" rx="1.5"/><path d="M7 8l9-4.5"/><circle cx="15.5" cy="14" r="3"/><path d="M6.5 12h4M6.5 15h4M6.5 18h4"/>',
     news: '<path d="M4 5.5h13v13.5a1.5 1.5 0 0 0 3 0V9h-3"/><path d="M4 5.5V19a1.5 1.5 0 0 0 1.5 1.5H18.5M7 9h7M7 12.5h7M7 16h4"/>',
     globe: '<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.6 2.6 3.6 5.5 3.6 8.8s-1 6.2-3.6 8.8c-2.6-2.6-3.6-5.5-3.6-8.8s1-6.2 3.6-8.8z"/>',
-    idcard: '<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.7 1.6-2.5 3-2.5s2.4.8 3 2.5M14 9.5h4.5M14 12.5h4.5M14 15.5h3"/>'
+    idcard: '<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.7 1.6-2.5 3-2.5s2.4.8 3 2.5M14 9.5h4.5M14 12.5h4.5M14 15.5h3"/>',
+    user: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.5c.8-4.2 3.6-6.6 7.2-6.6s6.4 2.4 7.2 6.6"/>',
+    mail: '<rect x="3.5" y="5.5" width="17" height="13"/><path d="M3.8 6l8.2 7 8.2-7"/>',
+    out: '<path d="M14 4.5H5.5v15H14M10 12h10M16.5 8.5L20 12l-3.5 3.5"/>',
+    trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10.5 10.5v6M13.5 10.5v6"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+    folder: '<path d="M3.5 6.5h6l2 2h9v11h-17z"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    upl: '<path d="M12 16V4.5M7.5 9L12 4.5 16.5 9M4.5 15v4.5h15V15"/>',
+    pen: '<path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/>',
+    img: '<rect x="3.5" y="4.5" width="17" height="15"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5.5-5 4 3.5 2.5-2 4 3.5"/>',
+    list: '<path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11"/><circle cx="4.8" cy="6.5" r=".9"/><circle cx="4.8" cy="12" r=".9"/><circle cx="4.8" cy="17.5" r=".9"/>'
   };
   function ico(n, s, cls) {
     return '<svg class="pls-ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" width="' + (s || 18) + '" height="' + (s || 18) + '" aria-hidden="true">' + (ICO[n] || ICO.star) + "</svg>";
@@ -1679,6 +1690,59 @@
     }
   }
 
+  /* vita privata come nel prototipo: lo sfogo, gli orologi, i legami con le tacche */
+  function lifeHtml(c, life, bond) {
+    var clocks = [], text = String(life || "");
+    var RE = /\[orologio\s+(\d+)\s*\/\s*(\d+)\s+([^\]]+)\]/gi;
+    text.replace(RE, function (m, a, b, n, at) {
+      var s0 = text.lastIndexOf(".", at), s1 = text.indexOf(".", at + m.length);
+      var sent = text.slice(s0 + 1, s1 < 0 ? text.length : s1 + 1).replace(RE, "").replace(/\s*[:,]\s*\.$/, ".").replace(/\s+/g, " ").replace(/\s*:\s*$/, "").trim();
+      clocks.push([n.trim(), +a, +b, sent]);
+      return m;
+    });
+    var prose = text.replace(RE, function (m, a, b, n) { return n.trim(); });
+    var out = c.sfogo ? '<p class="pls-vp-sfogo">' + esc(c.sfogo) + "</p>" : "";
+    if (prose.trim() && !clocks.length) out += '<div class="pls-ds2-prose is-small">' + para(prose) + "</div>";
+    out += clocks.map(function (k) { return '<div class="pls-lclk is-life">' + I.bigClock(k[2], k[1]) + "<div><b>" + esc(k[0]) + " · " + k[1] + "/" + k[2] + "</b><small>" + esc(k[3]) + "</small></div></div>"; }).join("");
+    if (bond) {
+      var rows = String(bond).split("\n").map(function (l) { return l.replace(/^\s*[-–•]\s+/, "").trim(); }).filter(Boolean);
+      out += '<span class="pls-mini-h is-gap">Legami<em>−3 / +3</em></span>' + rows.map(function (l) {
+        var mm = l.match(/^([^:|]{2,40})[:|]\s*(.*)$/), name = mm ? mm[1].trim() : l, rest = mm ? mm[2] : "";
+        var v = (rest.match(/([+\-−–]\s*[0-3])\s*$/) || [])[1], n = v ? parseInt(v.replace(/[−–]/, "-").replace(/\s+/g, ""), 10) : 0;
+        var desc = rest.replace(/[,;]?\s*[+\-−–]\s*[0-3]\s*$/, "").trim();
+        var pips = [-3, -2, -1, 1, 2, 3].map(function (x) { return '<i class="' + (n < 0 && x < 0 && x >= n ? "n" : n > 0 && x > 0 && x <= n ? "p" : "") + '"></i>'; }).join("");
+        return '<div class="pls-bond"><div><b>' + esc(name) + "</b>" + (desc ? "<small>" + bb(desc) + "</small>" : "") + '</div><div class="pls-bpips" title="' + (n > 0 ? "+" + n : n) + '">' + pips + "</div></div>";
+      }).join("");
+    }
+    return out;
+  }
+  /* equipaggiamento: il carico e gli oggetti con le loro caselle */
+  function gearHtml(c, eq) {
+    var ld = fold(c.carico || ""), on = /legger/.test(ld) ? 0 : /pesant/.test(ld) ? 2 : /normal/.test(ld) ? 1 : -1;
+    var out = '<div class="pls-load">' + ["Leggero 3", "Normale 5", "Pesante 6"].map(function (l, i) { return '<span class="' + (i === on ? "on" : "") + '">' + l + "</span>"; }).join("") + "</div>";
+    var items = String(c.inventario || "").split(/\s*[,;]\s*/).filter(Boolean);
+    out += items.map(function (x) {
+      var w = +((x.match(/\((\d)\)\s*$/) || [])[1] || 1);
+      return '<div class="pls-gear"><span>' + esc(x.replace(/\s*\(\d\)\s*$/, "")) + '</span><div class="pls-ld">' + new Array(w + 1).join('<i class="f"></i>') + "</div></div>";
+    }).join("");
+    if (eq) out += '<div class="pls-ds2-prose is-small">' + para(eq) + "</div>";
+    return out;
+  }
+  /* il diario: le scene aperte o chiuse da questo giocatore nelle zone */
+  function diaryFill() {
+    qa("[data-pls-diary]").forEach(function (box) {
+      if (box.getAttribute("data-done")) return;
+      box.setAttribute("data-done", "1");
+      var who = fold(box.getAttribute("data-pls-diary") || "");
+      xGameTopics().then(function (l) {
+        var mine = l.filter(function (tp) { return who && (fold(tp.lastBy || "") === who || fold(tp.startBy || "") === who) && tp.f !== S.bachecaMissioni; }).sort(function (a, b) { return b.last - a.last; }).slice(0, 5);
+        box.innerHTML = mine.length ? mine.map(function (tp) {
+          var open = tp.status !== "closed";
+          return '<a href="/?t=' + tp.t + '"><time>' + esc(nyAt(tp.last)) + "</time><span>" + esc(tp.title) + "<small>" + esc(NAMES[tp.f] || "") + '</small></span><em class="' + (open ? "on" : "") + '">' + (open ? "In corso" : "Conclusa") + "</em></a>";
+        }).join("") : '<p class="pls-empty">Nessuna scena, per ora. La prima comincia in una zona della mappa.</p>';
+      }).catch(function () { box.innerHTML = '<p class="pls-empty">Il diario non si apre. Riprovate tra poco.</p>'; });
+    });
+  }
   /* ---------- la scheda: il fascicolo dell'Ordinanza 77 ---------- */
   function para(s) {
     return String(s || "").split(/\n{2,}/).map(function (b) {
@@ -1765,9 +1829,10 @@
     if (pw || ab) blocks.push('<section class="pls-blk" id="ds-poteri"><h3>Poteri e abilità<small>Al massimo costano stress</small></h3><div class="pls-pw">' + pw + ab + "</div>" + (c.limite ? '<p class="pls-blk-n"><b>Limite:</b> ' + esc(c.limite) + "</p>" : "") + "</section>");
     if (c.credo || c.citazione) blocks.push('<blockquote class="pls-credo">' + esc((c.credo || c.citazione).replace(/^["“«]|["”»]$/g, "")) + "<small>Credo · segna esperienza quando lo metti alla prova</small></blockquote>");
     var life = sec["vita privata"] || sec["vita civile"] || "", bond = sec.legami || "";
-    if (life || bond || c.sfogo) blocks.push('<section class="pls-blk" id="ds-vita"><h3>Vita privata<small>' + esc(c.sfogo ? "Sfogo: " + c.sfogo : "Legami e orologi") + "</small></h3>" + (life ? '<div class="pls-ds2-prose">' + para(life) + "</div>" : "") + (bond ? '<h5>Legami</h5>' + bonds(bond) : "") + "</section>");
-    var eq = sec.equipaggiamento || sec.inventario;
-    if (c.inventario || eq || c.carico) blocks.push('<section class="pls-blk" id="ds-eq"><h3>Equipaggiamento<small>' + esc(c.carico ? "Carico: " + c.carico : "Carico") + "</small></h3>" + (c.inventario ? '<ul class="pls-inv">' + String(c.inventario).split(/\s*[,;]\s*/).filter(Boolean).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + (eq ? '<div class="pls-ds2-prose">' + para(eq) + "</div>" : "") + "</section>");
+    var eq = sec.equipaggiamento || sec.inventario, pair = [];
+    if (life || bond || c.sfogo) pair.push('<section class="pls-blk" id="ds-vita"><h3>Vita privata<small>Sfogo</small></h3>' + lifeHtml(c, life, bond) + "</section>");
+    if (c.inventario || eq || c.carico) pair.push('<section class="pls-blk" id="ds-eq"><h3>Equipaggiamento<small>Carico</small></h3>' + gearHtml(c, eq) + '<span class="pls-mini-h is-gap">Diario delle scene</span><div class="pls-diary" data-pls-diary="' + esc(c.player || "") + '"><p class="pls-empty">Si sfogliano le scene…</p></div></section>');
+    if (pair.length) blocks.push(pair.length > 1 ? '<div class="pls-g2">' + pair.join("") + "</div>" : pair[0]);
     var KICK = { aspetto: "Come lo riconoscono", carattere: "Come si comporta", storia: "Da dove viene", curiosita: "Appunti a margine", "prima di the pulse": "Prima del Blackout" };
     c.order.forEach(function (o) {
       if (!sec[o[0]] || /^(poteri|abilita|abilita speciali|vita privata|vita civile|legami|equipaggiamento|inventario)$/.test(o[0])) return;
@@ -2200,7 +2265,7 @@
     return api("/api.php?f=" + f).then(function (j) {
       return (j.threads || []).map(function (t) {
         var i = t.info || {};
-        return { t: String(t.id), title: unHtml(t.title || ""), desc: unHtml(t.desc || ""), f: String(f), last: Date.parse(i.last && i.last.date) || 0, lastBy: (i.last && i.last.name) || "", status: i.status || "", pinned: +i.pinned || 0 };
+        return { t: String(t.id), title: unHtml(t.title || ""), desc: unHtml(t.desc || ""), f: String(f), last: Date.parse(i.last && i.last.date) || 0, lastBy: (i.last && i.last.name) || "", startBy: (i.start && i.start.name) || "", status: i.status || "", pinned: +i.pinned || 0 };
       });
     }).catch(function () { return []; });
   }
@@ -2926,10 +2991,126 @@
       ul.insertBefore(li, ul.firstChild);
     }
     qa("li.menu > a", mw).forEach(function (a) { if (!a.title) a.title = txt(q(".pls-mb-lab", a) || a); });
+    /* l'account: un'icona come le altre, niente avatar e niente nome */
+    var me = q("li.pls-mb-me", mw), ma = me && q(":scope > a", me);
+    if (ma && !q(".pls-mb-ico", ma)) {
+      ma.setAttribute("data-pls-nick", txt(q(".nick", ma) || ma).trim());
+      var keep = el("span", "pls-mb-orig");
+      while (ma.firstChild) keep.appendChild(ma.firstChild);
+      ma.innerHTML = '<span class="pls-mb-ico">' + ico("user", 17) + '</span><span class="pls-mb-lab">Il mio account</span>';
+      ma.appendChild(keep);
+      ma.title = "Il mio account";
+      me.classList.add("pls-mb-i");
+    }
     slot.appendChild(mw);
+    popMenus(mw);
     if (wrap && wrap !== d.body) wrap.classList.add("pls-ff-gone");
     H.classList.add("pls-onebar");
   }
+
+  /* ---------- i menu della barra si aprono con un clic, in una finestra ---------- */
+  var PNAME = { account: "Il mio account", msg: "La posta", disc: "Discussioni", admin: "Pannello", mod: "Moderazione", users: "Iscritti", more: "Altro" };
+  var PKICK = { account: "Il tuo fascicolo", msg: "Messaggi privati", disc: "Il forum", admin: "Staff", mod: "Staff", users: "Chi gioca", more: "ForumFree" };
+  var PKI = { account: "user", msg: "mail", disc: "chat", admin: "gear", mod: "shield", users: "users", more: "list" };
+  var PW = [
+    [/esci|logout/, "out"], [/password/, "key"], [/avatar|album|logo|immagin|emotic/, "img"], [/upload/, "upl"],
+    [/firma|modifica (profilo|titolo|nome)|modifica$/, "pen"], [/profilo|utente|convalida|account/, "user"],
+    [/impostaz|opzion|colori|skin|codice|script|grafica|tabs|men[uù]|sito/, "gear"], [/email|newsletter|lettera|posta|messagg|invia|rubrica|messenger/, "mail"],
+    [/notific|segui/, "bell"], [/attive|popolari|lette di piu|piu lette/, "fire"], [/cartell|archivi/, "folder"], [/chiudi|apri discus|blocca|coda/, "lock"],
+    [/rilievo|annuncio|importante/, "pin"], [/spost|trasferisc|unisci|dividi/, "arrow"], [/elimin|cancell|ban\b/, "trash"],
+    [/gruppi|staff|utenti|membri|livelli|iscritti/, "users"], [/cerca|search/, "search"], [/online/, "eye"], [/preferit|top /, "star"],
+    [/forumfree|crea il tuo|mobile|app|blog|forum/, "globe"], [/segna tutto|approva/, "check"], [/discussion|post|iscrizion|sezion|cronologia/, "scroll"],
+    [/pagine|wiki|guida|aiuto|categorie|regolam/, "book"], [/note|blocco|appunti/, "quill"], [/statistic|registro/, "list"]
+  ];
+  function pico(label) {
+    var f = fold(label);
+    for (var i = 0; i < PW.length; i++) if (PW[i][0].test(f)) return ico(PW[i][1], 16);
+    return ico("pulse", 16);
+  }
+  var POP = null, PLAST = null;
+  function closePop() {
+    if (!POP) return;
+    var p = POP;
+    p.classList.remove("is-open");
+    H.classList.remove("pls-pop-on");
+    setTimeout(function () { if (p.parentNode && !p.classList.contains("is-open")) p.parentNode.removeChild(p); }, 240);
+    POP = null;
+    if (PLAST && PLAST.focus) PLAST.focus({ preventScroll: true });
+  }
+  function popKind(li) {
+    var a = q(":scope > a", li);
+    if (!a) return "";
+    if (li.classList.contains("pls-mb-me")) return "account";
+    var t = fold((a.getAttribute("title") || "") + " " + txt(q(".pls-mb-lab", a) || a));
+    if (/posta|messenger/.test(t)) return "msg";
+    if (/pannello|amministraz/.test(t)) return "admin";
+    if (/moderaz/.test(t)) return "mod";
+    if (/discussioni/.test(t)) return "disc";
+    if (/iscritti|utenti/.test(t)) return "users";
+    if (/altro/.test(t)) return "more";
+    return "";
+  }
+  function openPop(li, kind, trigger) {
+    closePop();
+    var ul = q(":scope > ul", li), top = q(":scope > a", li);
+    if (!ul) return;
+    var groups = [{ h: "", items: [] }], links = [];
+    function add(a, label) {
+      links.push(a);
+      var href = a.getAttribute("href") || "#";
+      groups[groups.length - 1].items.push('<a class="pls-pop-i" href="' + esc(/^javascript:/i.test(href) ? "#" : href) + '"' + (a.target ? ' target="' + esc(a.target) + '" rel="noopener"' : "") +
+        ' data-i="' + (links.length - 1) + '"><i>' + pico(label) + "</i><span>" + esc(label) + "</span></a>");
+    }
+    var th = top && (top.getAttribute("href") || "");
+    if (th && !/^(#|javascript:)/i.test(th) && (kind === "account" || kind === "msg")) add(top, kind === "account" ? "Il mio profilo" : "Apri la posta");
+    qa(":scope > li", ul).forEach(function (x) {
+      if (x.classList.contains("pls-mb-hide")) return;
+      var sub = q(":scope > ul", x), a = q(":scope > a", x), label = txt(a || x).trim().replace(/\s+/g, " ");
+      if (sub) {
+        groups.push({ h: label, items: [] });
+        qa("a", sub).forEach(function (s2) { var tx = txt(s2).trim(); if (tx) add(s2, tx); });
+        groups.push({ h: "", items: [] });
+        return;
+      }
+      if (a && label) { add(a, label); return; }
+      if (label) groups.push({ h: label, items: [] });
+      else if (groups[groups.length - 1].items.length) groups.push({ h: "", items: [] });
+    });
+    var nick = kind === "account" && top ? top.getAttribute("data-pls-nick") || "" : "";
+    var h = '<div class="pls-pop-bg" data-x="1"></div><div class="pls-pop-card" role="dialog" aria-modal="true" aria-labelledby="pls-pop-t">' +
+      '<header class="pls-pop-h"><span class="pls-pop-ico">' + ico(PKI[kind] || "pulse", 20) + '</span><div class="pls-pop-tt"><small><i class="pls-dot"></i>The Pulse · ' + esc(PKICK[kind] || "") + '</small><h2 id="pls-pop-t">' + esc(nick || PNAME[kind] || "") + "</h2>" +
+      (kind === "account" ? '<p data-pls-pop-pg></p>' : "") + '</div><button type="button" class="pls-pop-x" data-x="1" aria-label="Chiudi">' + ico("x", 16) + '</button></header><div class="pls-pop-body">';
+    groups.forEach(function (g) { if (g.items.length) h += '<section class="pls-pop-g">' + (g.h ? "<h3>" + esc(g.h) + "</h3>" : "") + '<div class="pls-pop-grid">' + g.items.join("") + "</div></section>"; });
+    h += '</div><footer class="pls-pop-f"><span>Esc per chiudere</span><span data-pls-ts>' + esc(I.nyTime(true)) + " EST</span></footer></div>";
+    var p = el("div", "pls-pop pls-pop-" + kind, h);
+    d.body.appendChild(p);
+    POP = p;
+    PLAST = trigger;
+    H.classList.add("pls-pop-on");
+    if (kind === "account") I.d.mine().then(function (l) { var x = q("[data-pls-pop-pg]", p); if (x && l.length) x.innerHTML = l.length === 1 ? "Gioca come <b>" + esc(l[0].nome) + "</b>" : "Gioca con <b>" + l.length + "</b> personaggi"; }).catch(function () {});
+    p.addEventListener("click", function (e) {
+      if (e.target.closest("[data-x]")) { e.preventDefault(); closePop(); return; }
+      var it = e.target.closest(".pls-pop-i");
+      if (!it) return;
+      var orig = links[+it.getAttribute("data-i")];
+      if (!orig) return;
+      var hr = orig.getAttribute("href") || "", special = !hr || /^(#|javascript:)/i.test(hr) || orig.getAttribute("onclick");
+      if (special) { e.preventDefault(); closePop(); setTimeout(function () { orig.click(); }, 30); }
+    });
+    requestAnimationFrame(function () { p.classList.add("is-open"); var f = q(".pls-pop-i", p); if (f) f.focus({ preventScroll: true }); });
+  }
+  function popMenus(mw) {
+    qa("li.menu", mw).forEach(function (li) {
+      if (li.getAttribute("data-pls-pop")) return;
+      var kind = popKind(li), top = q(":scope > a", li);
+      if (!kind || !top || !q(":scope > ul", li)) return;
+      li.setAttribute("data-pls-pop", kind);
+      li.classList.add("pls-mb-pop");
+      top.setAttribute("aria-haspopup", "dialog");
+      top.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openPop(li, kind, top); }, true);
+    });
+  }
+  d.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
 
   /* ---------- prima pagina: la redazione, prima di scendere in strada ---------- */
   var OFF8 = [
@@ -2999,7 +3180,7 @@
   function seenFeed() {
     var hit = ls("seen2");
     var get = hit && hit.list && Date.now() - hit.at < 5 * 60e3 ? Promise.resolve(hit.list) : xGameTopics().then(function (tps) {
-      tps = tps.filter(function (tp) { return tp.last; }).sort(function (a, b) { return b.last - a.last; });
+      tps = tps.filter(function (tp) { return tp.last && tp.f !== S.bachecaMissioni; }).sort(function (a, b) { return b.last - a.last; });
       var day = tps.filter(function (tp) { return Date.now() - tp.last < 864e5; });
       return xPool((day.length ? day : tps).slice(0, 6), 3, seenIn).then(function (res) {
         var out = [];
@@ -3205,6 +3386,7 @@
     safe(v2Topic, "discussione v2");
     safe(v2Pages, "pagine v2");
     safe(v2ChapClocks, "orologi");
+    safe(diaryFill, "diario");
   }
 
   function init() {
