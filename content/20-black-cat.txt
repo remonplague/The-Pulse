@@ -1,0 +1,75 @@
+Black Cat|Felicia Hardy · Ombra
+Nome in codice: Black Cat
+Vero nome: Felicia Sara Hardy
+Ritratto: 1605895773434-3579e181bc3e
+Identità: Segreta
+Archetipo: Ombra
+Livello: Strada
+Zona: Midtown e Times Square
+Base: Un attico nell'Upper East Side intestato a nessuno
+Squadra: Nessuna, per scelta
+Età: 27
+Origine: Forest Hills, Queens
+Vita civile: Titolare della Cat's Eye, agenzia di sicurezza privata: insegna ai ricchi a difendersi da gente come lei
+Ordinanza 77: Non registrato
+Fama: -1
+Esposizione: 3
+Orologio identità: 1/8
+Intelletto: 3
+Forza: 2
+Velocità: 2
+Resistenza: 2
+Proiezione d'energia: 1
+Combattimento: 3
+Colpire: 1
+Muoversi: 3
+Celarsi: 3
+Distruggere: 0
+Indagare: 1
+Studiare: 0
+Inventare: 0
+Hackerare: 0
+Ispirare: 0
+Convincere: 2
+Contatti: 1
+Intimidire: 0
+Stress: 2
+Traumi: nessuno
+Danni:
+Armatura: Costume
+Sfogo: Il brivido: un colpo pulito, anche quando non le serve niente
+Credo: Il miao è gratis. Il resto si paga.
+Equipaggiamento: Tuta nera con il collo di pelliccia, Rampino da polso, Grimaldelli, Artigli nei guanti, Telefono usa e getta
+Carico: Leggero
+Esperienza: Corpo 1/6, Ingegno 0/6, Cuore 2/6, Archetipo 3/8
+Prestavolto: a scelta del giocatore
+Giocatore: scheda di esempio dello staff
+Moodboard: https://images.unsplash.com/photo-1605895773434-3579e181bc3e?w=900&q=70&auto=format&fit=crop https://images.unsplash.com/photo-1635963802695-51423e722131?w=900&q=70&auto=format&fit=crop https://images.unsplash.com/photo-1685489807290-199befdb1f13?w=900&q=70&auto=format&fit=crop https://images.unsplash.com/photo-1631832722475-dd2ecfc47257?w=900&q=70&auto=format&fit=crop https://images.unsplash.com/photo-1611416457332-946853cc75d6?w=900&q=70&auto=format&fit=crop https://images.unsplash.com/photo-1639660680515-7c76c86b559b?w=900&q=70&auto=format&fit=crop
+
+[b]Poteri[/b]
+- Sfortuna: intorno a lei le cose si rompono, scivolano, cadono nel momento sbagliato. Agli altri, mai a lei. Al massimo: un avversario in scena ritira il suo dado migliore (1 stress). Limite: la sfortuna non sceglie: se un alleato le sta troppo vicino, il narratore può farla ricadere su di lui.
+- Acrobazie da gatta: cornicioni, grondaie, salti tra i tetti, atterraggi in piedi. Al massimo: +1 effetto a Muoversi in fuga o sopra la strada (1 stress). Limite: non vola. Un salto sbagliato resta un salto sbagliato, e da Midtown si cade per quaranta piani.
+
+[b]Abilità speciali[/b]
+- Bersaglio facile: cassaforti, serrature, tasche. Effetto: +1 effetto a Celarsi quando ruba qualcosa.
+- Charme: alla fine la perdonano sempre. Effetto: +1d a Convincere quando chiede scusa, mentendo.
+
+[b]Aspetto[/b]
+Capelli platino, occhi verdi da gatta, un sorriso che promette guai. Di giorno abiti firmati e occhiali scuri anche quando piove; di notte una tuta nera con il collo di pelliccia bianca, che non ha nessun senso pratico e che lei non cambierebbe per niente al mondo. Si muove sui cornicioni come su una passerella.
+
+[b]Carattere[/b]
+Affascinante, beffarda, imprevedibile. Ruba per il brivido più che per i soldi e ha un codice tutto suo: niente armi da fuoco, niente case di chi lavora, niente promesse che non può mantenere. Si annoia in fretta, e la noia le fa fare cose stupide. Le piacciono quelli che le stanno dietro, letteralmente: sui tetti, alle tre di notte.
+
+[b]Storia[/b]
+Figlia di Walter Hardy, il più grande scassinatore che New York abbia mai arrestato. Quando il padre è finito in prigione lei aveva quindici anni e una domanda: chi era davvero. Per capirlo ha imparato il suo mestiere, con metodo: palestra, arti marziali, serrature, allarmi, la pazienza di chi aspetta sei ore su un tetto per trenta secondi di lavoro.
+Durante il Blackout di ottobre, mentre la città cercava le candele, Black Cat ha svuotato tre caveau a Midtown e restituito il contenuto di uno, quello di una cooperativa di tassisti, con un biglietto: «Questo no». Il Bugle l'ha chiamata la ladra gentile per una settimana, poi è tornato a chiamarla ladra e basta. Adesso che i caveau hanno le telecamere di The Pulse, il gioco è diventato più interessante.
+
+[b]Vita privata[/b]
+Il padre ha un'udienza per la libertà vigilata: [orologio 2/4 Walter Hardy esce sulla parola]. La Cat's Eye ha un cliente troppo ricco per essere onesto: [orologio 1/6 Il contratto con la Fisk Renewal].
+
+[b]Legami[/b]
+- Peter Parker: il ragno che la insegue sui tetti, e che lei lascia avvicinare, +2
+- Walter Hardy: il padre in prigione, il motivo per cui ha cominciato, +1
+- Lydia Hardy: la madre, che non fa domande e lascia la luce accesa, +1
+- Daredevil: si sono incrociati sui tetti durante il Blackout; lei gli ha rubato il bastone, lui se l'è ripreso, 0
+- Wilson Fisk: le deve una collana, lei gli deve un favore, −2
