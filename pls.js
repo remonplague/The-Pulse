@@ -646,7 +646,7 @@
   /* le pagine del compendio (discussioni nel Manuale) */
   I.COMP = I.COMP || {};
   var COMPS = [["archetipi", "Gli archetipi", "mask"], ["poteri", "Poteri e limiti", "bolt"], ["fazioni", "Fazioni di New York", "tower"], ["ricercati", "I Dodici del Raft", "target"], ["risorse", "Tecnologia e risorse", "gear"]];
-  function compHref(k) { return I.COMP[k] ? "/?t=" + I.COMP[k] : "/?f=" + S.manuale; }
+  function compHref(k) { return "/?pag=compendio#" + k; }
   I.compHref = compHref;
 
   /* ---------- tema: Notte (lo schermo dell'app) e Giorno (la carta del Bugle) ---------- */
@@ -828,7 +828,7 @@
       '<a class="pls-logo" href="/" aria-label="The Pulse, home">' + ECG + "<span><b>The Pulse</b><small>Daily Bugle · NYC</small></span></a>" +
       '<div class="pls-nav-l">' + L("/", "Live", home) +
       '<div class="pls-dd pls-dd-map"><button type="button" aria-expanded="false"><span>Mappa</span>' + ico("chev", 10) + '</button><div class="pls-dd-panel pls-mm">' + map + "</div></div>" +
-      L("/?f=" + S.bachecaMissioni, "Minacce", f === S.bachecaMissioni) + L("/?f=" + S.schedario, "Dossier", [S.schedario, S.approvate, S.revisione].indexOf(f) > -1) + L("/?f=" + S.manuale, "Manuale", f === S.manuale) +
+      L("/?f=" + S.bachecaMissioni, "Minacce", f === S.bachecaMissioni) + L("/?f=" + S.schedario, "Dossier", [S.schedario, S.approvate, S.revisione].indexOf(f) > -1) + L("/?pag=manuale", "Manuale", f === S.manuale || param("pag") === "manuale") +
       '<div class="pls-dd"><button type="button" aria-expanded="false"><span>Compendio</span>' + ico("chev", 10) + '</button><div class="pls-dd-panel pls-comp-menu">' + comp + "</div></div></div>" +
       '<div class="pls-nav-r">' + (mini ? "" : '<div class="pls-fbar" data-pls-fbar></div>') + '<span class="pls-nyc"><span class="pls-wx">NYC <b data-pls-wx0>--</b></span><span class="pls-clk"><b data-pls-clock>--:--</b> EST</span></span><span class="pls-live"><i></i>Live</span>' +
       themeBtn() + "</div></nav>";
@@ -890,7 +890,7 @@
     var f = el("footer", "pls-colophon",
       '<div class="pls-col-big" aria-hidden="true">The <span>·</span> Pulse</div>' +
       '<div class="pls-col-r"><span>The Pulse · GDR play-by-forum Marvel · New York, oggi · sistema Doppia Vita (hack di <i>Forged in the Dark</i>)</span>' +
-      '<span><a href="/?f=' + S.manuale + '">Il Manuale</a> · <a href="/?f=' + S.bacheca + '">Redazione</a> · codice di Skylark · foto Unsplash · meteo Open-Meteo</span>' +
+      '<span><a href="/?pag=manuale">Il Manuale</a> · <a href="/?f=' + S.bacheca + '">Redazione</a> · codice di Skylark · foto Unsplash · meteo Open-Meteo</span>' +
       "<span>GDR amatoriale e non ufficiale. Marvel e i suoi personaggi appartengono ai rispettivi proprietari. <i>Blades in the Dark</i> è di John Harper, licenza CC BY 3.0.</span></div>");
     var foot = q("body > .footer") || q(".footer");
     if (foot) foot.parentNode.insertBefore(f, foot);
@@ -1525,7 +1525,7 @@
         "<h4>Per livello</h4>" + bars([1, 2, 3, 4, 5].map(function (x) { return [LV[x], live.filter(function (c) { return lvOf(c) === x; }).length, LVC[x]]; })) +
         "<h4>Per zona</h4>" + bars(Object.keys(zones).map(function (b) { return [b, zones[b], ""]; })) +
         (newest.length ? '<h4>Ultimi fascicoli</h4><ul class="pls-ov-new">' + newest.map(function (c) { return '<li><a href="/?t=' + c.t + '">' + (c.ritratto ? photo(c.ritratto, "pls-ph-portrait", c.nome) : "") + "<span><b>" + esc(c.nome) + "</b><small>" + esc(subOf(c)) + "</small></span></a></li>"; }).join("") + "</ul>" : "") +
-        '<div class="pls-ov-links"><a href="/?f=' + S.prestavolti + '">' + ico("mask", 15) + "Personaggi occupati</a>" + (I.MODELLO ? '<a href="/?t=' + I.MODELLO + '">' + ico("scroll", 15) + "Modello di scheda</a>" : "") + '<a href="/?act=Post&CODE=00&f=' + S.revisione + '">' + ico("plus", 15) + "Consegna un fascicolo</a></div>";
+        '<div class="pls-ov-links"><a href="/?f=' + S.prestavolti + '">' + ico("mask", 15) + "Personaggi occupati</a>" + '<a href="/?pag=manuale#cap-4">' + ico("scroll", 15) + "Modello di scheda</a>" + '<a href="/?act=Post&CODE=00&f=' + S.revisione + '">' + ico("plus", 15) + "Consegna un fascicolo</a></div>";
     });
     return o;
   }
@@ -1674,7 +1674,7 @@
       if (anchor) anchor.parentNode.insertBefore(sg, anchor);
       var subs = q(".container > ul.board.List");
       if (subs) scol.appendChild(subs);
-      var howto = el("div", "pls-rev", '<header class="pls-sec-h"><small class="pls-kicker">Come si apre un fascicolo</small><h2>Consegnare una scheda</h2><p>Prenota il personaggio in <a href="/?f=' + S.prestavolti + '">Personaggi occupati</a>, copia il ' + (I.MODELLO ? '<a href="/?t=' + I.MODELLO + '">modello</a>' : "modello") + ' dal Manuale e apri una discussione in <a href="/?f=' + S.revisione + '">Schede in revisione</a>. Lo staff risponde, timbra e sposta il fascicolo tra gli approvati.</p></header>');
+      var howto = el("div", "pls-rev", '<header class="pls-sec-h"><small class="pls-kicker">Come si apre un fascicolo</small><h2>Consegnare una scheda</h2><p>Prenota il personaggio in <a href="/?f=' + S.prestavolti + '">Personaggi occupati</a>, copia il ' + '<a href="/?pag=manuale#cap-4">modello</a>' + ' dal Manuale e apri una discussione in <a href="/?f=' + S.revisione + '">Schede in revisione</a>. Lo staff risponde, timbra e sposta il fascicolo tra gli approvati.</p></header>');
       scol.appendChild(howto);
       if (main && q("ol.big_list > li", main)) [q(".navsub.top"), main, q(".navsub.bottom")].forEach(function (x) { if (x) howto.appendChild(x); });
       registry(scol);
@@ -2123,7 +2123,7 @@
     while (cell.firstChild) intro.appendChild(cell.firstChild);
     var edit = "";
     if (isStaff()) { var post = cell.closest("li.post"), ed = post && q('a[href*="CODE=08"]', post); if (ed) edit = '<a class="pls-cp-edit" href="' + esc(ed.getAttribute("href")) + '">' + ico("quill", 13) + " Modifica la pagina</a>"; }
-    var nav = '<div class="pls-cp-crumbs"><nav class="pls-crumbs"><a href="/?f=' + S.manuale + '">Il Manuale</a><i class="pls-cr-sep">/</i>Compendio</nav>' + edit + "</div>" +
+    var nav = '<div class="pls-cp-crumbs"><nav class="pls-crumbs"><a href="/?pag=manuale">Il Manuale</a><i class="pls-cr-sep">/</i>Compendio</nav>' + edit + "</div>" +
       '<nav class="pls-cp-tabs" aria-label="Compendio">' + COMPS.map(function (c) { return '<a href="' + compHref(c[0]) + '"' + (c[0] === kind ? ' class="on" aria-current="page"' : "") + ">" + ico(c[2], 15) + c[1] + "</a>"; }).join("") + "</nav>";
     wrap.innerHTML = nav + '<header class="pls-cp-h">' + ico(icon, 40, "pls-cp-ico") + '<small class="pls-kicker">' + esc(kick || "Dal Manuale") + "</small><h2>" + esc(title) + "</h2></header>";
     wrap.appendChild(intro);
@@ -2869,6 +2869,11 @@
     });
     qa(".code_top", cell).forEach(function (x) { x.parentNode.removeChild(x); });
     var raw = unHtml(cell.innerHTML.replace(/<(\/?)(?:b|strong)>/gi, "[$1b]").replace(/<(\/?)(?:i|em)>/gi, "[$1i]")).replace(/#capitolo/gi, "");
+    var secs = chapParse(raw);
+    renderChap(cell, post, secs);
+  }
+  /* il testo di un capitolo diventa sezioni: titoli in grassetto, elenchi, definizioni, note, codice, strumenti {{...}} */
+  function chapParse(raw) {
     var blocks = raw.replace(/\r/g, "").split("\n"), secs = [], cur = { id: "intro", t: "", html: [] }, buf = [], defs = [];
     function flushP() { if (buf.length) { cur.html.push("<p>" + bb(buf.join("\n")) + "</p>"); buf = []; } }
     function flushD() { if (defs.length) { cur.html.push('<div class="pls-defs">' + defs.join("") + "</div>"); defs = []; } }
@@ -2896,6 +2901,10 @@
     });
     flushP(); flushD();
     if (cur.t || cur.html.length) secs.push(cur);
+    return secs;
+  }
+  I.chapParse = chapParse;
+  function renderChap(cell, post, secs) {
     var desc = txt(q(".topic .mback .mdesc") || q(".topic .mback_center .desc")), no = chapNo(desc);
     var sub = desc.replace(/^\s*capitolo\s+[ivxlc\d]+\s*[·:.\-–—]?\s*/i, "");
     var titled = secs.filter(function (s) { return s.t; });
@@ -2907,7 +2916,7 @@
     var edit = "";
     if (isStaff() && post) { var ed = q('a[href*="CODE=08"]', post); if (ed) edit = '<a class="pls-cp-edit" href="' + esc(ed.getAttribute("href")) + '">' + ico("quill", 13) + " Modifica il capitolo</a>"; }
     cell.innerHTML = "";
-    if (edit) cell.insertAdjacentHTML("beforeend", '<div class="pls-cp-crumbs"><nav class="pls-crumbs"><a href="/?f=' + S.manuale + '">Il Manuale</a></nav>' + edit + "</div>");
+    if (edit) cell.insertAdjacentHTML("beforeend", '<div class="pls-cp-crumbs"><nav class="pls-crumbs"><a href="/?pag=manuale">Il Manuale</a></nav>' + edit + "</div>");
     cell.appendChild(art);
     d.body.classList.add("pls-chap-page");
     chapters().then(function (l) {
@@ -2917,7 +2926,7 @@
       if (i < 0 || !nav) return;
       var p = l[i - 1], n = l[i + 1];
       nav.innerHTML = (p ? '<a class="is-prev" href="/?t=' + p.t + '"><small>' + ico("arrow", 13) + " Capitolo " + roman(p.no) + "</small><b>" + esc(p.title) + "</b></a>" : "<span></span>") +
-        '<a class="is-up" href="/?f=' + S.manuale + '">' + ico("book", 16) + "Tutti i capitoli</a>" +
+        '<a class="is-up" href="/?pag=manuale">' + ico("book", 16) + "Tutti i capitoli</a>" +
         (n ? '<a class="is-next" href="/?t=' + n.t + '"><small>Capitolo ' + roman(n.no) + " " + ico("arrow", 13) + "</small><b>" + esc(n.title) + "</b></a>" : "<span></span>");
     });
   }
@@ -3222,10 +3231,11 @@
   ];
   function offCard(o, i) {
     var f = o[0], info = secInfo(f), li = q(".board li#f" + f), subs = li ? qa(".subs dd a", li) : [], off = OFF[f] || [], u = srcOf(off[0], 700);
-    var name = NAMES[f] || (li ? txt(q("h3 a", li)) : "");
-    return '<article class="pls-oc is-' + o[2] + (info.unread ? " is-new" : "") + '"><a class="pls-oc-ph" href="/?f=' + f + '" tabindex="-1">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=0">' : "") +
+    var name = NAMES[f] || (li ? txt(q("h3 a", li)) : ""), href = f === S.manuale ? "/?pag=manuale" : "/?f=" + f;
+    if (f === S.manuale) subs = [];
+    return '<article class="pls-oc is-' + o[2] + (info.unread ? " is-new" : "") + '"><a class="pls-oc-ph" href="' + href + '" tabindex="-1">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=0">' : "") +
       '<span class="pls-oc-n">' + String(i + 1).padStart(2, "0") + '</span><span class="pls-oc-tag">' + esc(o[1]) + "</span>" + (info.unread ? '<span class="pls-oc-new">Novità</span>' : "") + "</a>" +
-      '<div class="pls-oc-b"><h3><a href="/?f=' + f + '">' + esc(name) + "</a></h3><p>" + esc(o[3]) + "</p>" +
+      '<div class="pls-oc-b"><h3><a href="' + href + '">' + esc(name) + "</a></h3><p>" + esc(o[3]) + "</p>" +
       (subs.length ? '<div class="pls-oc-subs">' + subs.map(function (a) { return '<a href="' + esc(a.getAttribute("href")) + '">' + esc(txt(a)) + "</a>"; }).join("") + "</div>" : "") +
       '<footer><span class="pls-oc-cnt"><b>' + nInt(info.tp) + "</b> disc. · <b>" + nInt(info.rp) + "</b> risp.</span>" +
       (info.where ? '<a class="pls-oc-last" href="' + esc(info.href) + '"><b>' + esc(info.where) + "</b><small>" + esc([info.who, info.when].filter(Boolean).join(" · ")) + "</small></a>" : '<span class="pls-oc-last is-empty"><small>Ancora vuota: la prima la apri tu.</small></span>') +
@@ -3365,10 +3375,10 @@
     var out = qa("a", b).map(function (a, i) {
       var t = fold(txt(a)), lab = /rispond/.test(t) ? "Rispondi" : /sondagg/.test(t) ? "Sondaggio" : /nuov/.test(t) ? (isGame(fid()) ? "Apri una scena" : "Nuova discussione") : txt(a);
       var icn = /rispond/.test(t) ? "quill" : /sondagg/.test(t) ? "target" : "plus";
-      return '<a class="pls-act' + (i === 0 ? " is-main" : "") + '" href="' + esc(a.getAttribute("href") || "#") + '"' + (a.getAttribute("onclick") ? ' data-pls-proxy="' + i + '"' : "") + ">" + ico(icn, 13) + "<span>" + esc(lab) + "</span></a>";
+      return '<a class="pls-ab' + (i === 0 ? " is-main" : "") + '" href="' + esc(a.getAttribute("href") || "#") + '"' + (a.getAttribute("onclick") ? ' data-pls-proxy="' + i + '"' : "") + ">" + ico(icn, 13) + "<span>" + esc(lab) + "</span></a>";
     }).join("");
     d.body.classList.add("pls-acts-moved");
-    return out ? '<div class="pls-acts">' + out + "</div>" : "";
+    return out ? '<div class="pls-abar">' + out + "</div>" : "";
   }
   d.addEventListener("click", function (e) {
     var a = e.target.closest("[data-pls-proxy]");
@@ -3395,6 +3405,7 @@
     if (q(".pls-zstrip")) { if (acts) q(".pls-zstrip").insertAdjacentHTML("beforeend", acts); }
     else if (head) head.insertAdjacentHTML("afterend", stripHtml([[game ? "Scene" : "Discussioni", rows.length], ["Risposte", rp], ["Ultima attività", last ? esc(ago(last)) : "—"], PARENT[f] ? ["Dentro", '<a href="/?f=' + PARENT[f] + '">' + esc(NAMES[PARENT[f]] || "") + "</a>"] : null], acts));
     var main = q(".forum");
+    if (f === S.manuale && main) main.parentNode.insertBefore(el("a", "pls-moved", ico("book", 22) + '<span><small>Il Manuale ha traslocato</small><b>Ora si legge come un libro, capitolo per capitolo</b></span><i>Apri il Manuale →</i>'), main).setAttribute("href", "/?pag=manuale");
     if (!main || q(".pls-gal-host") || f === S.schedario) return;
     var list = q("ol.big_list", main);
     var hh = el("div", "pls-tl-h", "<h2>" + (game ? "Scene in corso" : f === S.bacheca ? "Comunicati" : "Discussioni") + "</h2><span>" + rows.length + (game ? (rows.length === 1 ? " scena" : " scene") : (rows.length === 1 ? " discussione" : " discussioni")) + " · " + rp + " risposte</span>");
@@ -3405,15 +3416,217 @@
       if (nb) e2.insertAdjacentHTML("beforeend", '<a class="pls-bt is-red" href="' + esc(nb.getAttribute("href")) + '">' + (game ? "Apri una scena" : "Nuova discussione") + " <i>→</i></a>");
       main.parentNode.insertBefore(e2, main);
       main.classList.add("pls-tl-none");
-    } else if (list && game) {
+    }
+    if (rows.length) v2Rows();
+    v2Subs();
+    if (list && game && rows.length) {
       var nb2 = q(".navsub.top .buttons a");
       if (nb2) main.insertAdjacentHTML("afterend", '<div class="pls-tl-cta"><p>Una nuova storia comincia con un post. Scegli il luogo, il livello e chi può entrare.</p><a class="pls-bt is-red" href="' + esc(nb2.getAttribute("href")) + '">Apri una scena <i>→</i></a></div>');
     }
   }
 
+  /* ---------- le righe delle discussioni, come le "scene in corso" del prototipo ---------- */
+  function initials(n) { return String(n || "?").replace(/[^\wÀ-ÿ ]/g, "").split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase() || "?"; }
+  function v2Rows() {
+    var f = fid(), main = q(".forum"), list = main && q("ol.big_list", main);
+    if (!list || q(".pls-scenes") || q(".pls-gal-host") || f === S.schedario || CERCASI.indexOf(f) > -1) return;
+    var game = isGame(f), z = ZONES[f], lvZ = z ? z.lv : 0;
+    var lis = qa(":scope > li", list).filter(function (li) { return q("h3 a", li); });
+    if (!lis.length) return;
+    var box = el("div", "pls-scenes");
+    lis.forEach(function (li) {
+      var a = q(".bb h3 a", li), ds = q(".bb .desc", li), au = q(".xx a", li), w = q(".zz .when a", li) || q(".zz .when", li), who = q(".zz .who a", li);
+      var rp = nInt(txt(q(".yy .replies em", li))), vw = nInt(txt(q(".yy .views em", li)));
+      var tid = ((li.className.match(/(?:^|\s)t(\d+)/) || [])[1]) || "", pin = /(^|\s)importante(\s|$)/.test(li.className) || /pin/i.test((q(".aa img", li) || {}).alt || "");
+      var isNew = /(^|\s)on(\s|$)/.test(li.className), closed = /closed|chius/i.test(li.className + " " + ((q(".aa img", li) || {}).alt || ""));
+      var t = w ? parseWhen(txt(w)) : 0;
+      var r = el("article", "pls-sc" + (pin ? " is-pin" : "") + (isNew ? " is-new" : "") + (closed ? " is-closed" : ""));
+      if (lvZ) r.style.setProperty("--lv", LVC[lvZ]);
+      r.setAttribute("data-t", tid);
+      r.innerHTML = '<i class="pls-sc-bar"></i><div class="pls-sc-m"><div class="pls-sc-tags">' +
+        (pin ? '<span class="pls-tag is-pin">' + ico("pin", 11) + "In evidenza</span>" : "") + (isNew ? '<span class="pls-tag is-new">Nuovi messaggi</span>' : "") + (closed ? '<span class="pls-tag">' + ico("lock", 11) + "Chiusa</span>" : "") +
+        '<span class="pls-sc-lv"></span></div>' +
+        '<h3><a href="' + esc(a.getAttribute("href")) + '">' + esc(txt(a)) + "</a></h3>" + (ds && txt(ds) ? "<p>" + esc(txt(ds)) + "</p>" : "") +
+        '<div class="pls-sc-who"></div>' +
+        '<small class="pls-sc-by">' + (au ? "Aperta da <b>" + esc(txt(au)) + "</b>" : "") + (who && rp ? " · ultimo messaggio di <b>" + esc(txt(who)) + "</b>" : "") + "</small></div>" +
+        '<a class="pls-sc-rt" href="' + esc(w && w.getAttribute && w.getAttribute("href") ? w.getAttribute("href") : a.getAttribute("href")) + '" title="Vai all\'ultimo messaggio"><b>' + rp + "</b>" + (rp === 1 ? "risposta" : "risposte") + "<br>" + vw + " visite · " + esc(t ? ago(t) : txt(w)) + "</a>";
+      var cb = q(".zz input[type=checkbox]", li);
+      if (cb) { var cw = el("label", "pls-sc-mod"); cw.title = "Seleziona per la moderazione"; cw.appendChild(cb); r.appendChild(cw); }
+      box.appendChild(r);
+      if (game && tid) sceneInfo(tid, rp).then(function (inf) { fillScene(r, inf, au ? txt(au) : ""); });
+      else if (au) q(".pls-sc-who", r).innerHTML = '<i class="is-me" title="' + esc(txt(au)) + '">' + esc(initials(txt(au))) + "</i>";
+    });
+    main.parentNode.insertBefore(box, main);
+    main.classList.add("pls-folded");
+  }
+  /* chi c'e' in una scena e con che livello e' aperta: dal primo post e dai codici [pg:N] */
+  function sceneInfo(tid, rp) {
+    var key = "sc-" + tid + "-" + rp, c = null;
+    try { c = JSON.parse(sessionStorage.getItem("pls-" + key) || "null"); } catch (e) {}
+    if (c) return Promise.resolve(c);
+    return api("/api.php?t=" + tid).then(function (j) {
+      var ms = j.messages || [], first = ms[0] ? unHtml(ms[0].content || "") : "";
+      var lv = (first.match(/livello\s+(strada|città|citta|nazione|mondo|cosmo)/i) || [])[1] || "";
+      var acc = /su invito/i.test(first) ? "Su invito" : /aperta a tutti/i.test(first) ? "Aperta a tutti" : "";
+      var kind = (first.match(/^\s*(?:\[b\])?\s*(allerta|what if|flashback|crossover|universo alternativo|scena del narratore|caso concluso)/im) || [])[1] || "";
+      var who = [], seen = {};
+      ms.forEach(function (m) {
+        var tx = unHtml(m.content || ""), pg = (tx.match(/\[pg[:=](\d+)\]/i) || [])[1] || "", nick = m.user ? unHtml(m.user.nickname || "") : "";
+        var k = pg ? "pg" + pg : "u" + nick;
+        if (seen[k]) return;
+        seen[k] = 1;
+        who.push({ pg: pg, nick: nick });
+      });
+      var out = { lv: lv, acc: acc, kind: kind, who: who.slice(0, 8) };
+      try { sessionStorage.setItem("pls-" + key, JSON.stringify(out)); } catch (e) {}
+      return out;
+    }).catch(function () { return { lv: "", acc: "", kind: "", who: [] }; });
+  }
+  function fillScene(r, inf, au) {
+    var tags = q(".pls-sc-lv", r), lvN = { strada: 1, "città": 2, citta: 2, nazione: 3, mondo: 4, cosmo: 5 }[fold(inf.lv)] || 0;
+    if (lvN) r.style.setProperty("--lv", LVC[lvN]);
+    tags.outerHTML = (inf.kind && !/^allerta$/i.test(inf.kind) ? '<span class="pls-tag">' + esc(inf.kind) + "</span>" : /^allerta$/i.test(inf.kind) ? '<span class="pls-tag is-al">' + ico("target", 11) + "Allerta</span>" : "") +
+      (lvN ? '<span class="pls-tag is-lv">Livello ' + LV[lvN] + "</span>" : "") + (inf.acc ? '<span class="pls-tag">' + esc(inf.acc) + "</span>" : "");
+    I.d.chars().then(function (l) {
+      var byT = {};
+      l.forEach(function (c) { byT[c.t] = c; });
+      q(".pls-sc-who", r).innerHTML = inf.who.map(function (w, i) {
+        var c = w.pg ? byT[w.pg] : null, name = c ? c.nome : w.nick;
+        return '<i class="' + (i === 0 ? "is-me" : "") + (c && c.ritratto ? " has-ph" : "") + '" title="' + esc(name + (c ? " · " + w.nick : "")) + '">' + (c && c.ritratto ? photo(c.ritratto, "", name) : esc(initials(name))) + "</i>";
+      }).join("");
+    });
+  }
+  /* sottosezioni: riquadri con la foto, come le zone in fondo alla vista del prototipo */
+  function v2Subs() {
+    var f = fid(), ul = q(".container > ul.board.List");
+    if (!ul || f === S.schedario || q(".pls-subs2")) return;
+    var lis = qa("ol.big_list > li, ul.big_list > li", ul).filter(function (li) { return q("h3 a", li); });
+    if (!lis.length) return;
+    var g = el("section", "pls-subs2");
+    g.innerHTML = '<header class="pls-subs2-h"><small class="pls-kicker">Dentro ' + esc(NAMES[f] || "questa sezione") + "</small></header>" + '<div class="pls-subs2-g">' + lis.map(function (li) {
+      var a = q("h3 a", li), id = (li.id || "").replace(/^f/, ""), pl = PLACES[id], off = OFF[id], img = pl ? pl[1] : off ? off[0] : "";
+      var ds = q(".desc", li), tp = nInt(txt(q(".yy .topics em", li))), rp = nInt(txt(q(".yy .replies em", li))), last = q(".zz .when", li);
+      var z = ZONES[id], lv = z ? z.lv : 0;
+      return '<a class="pls-sub2" href="' + esc(a.getAttribute("href")) + '"' + (lv ? ' style="--lv:' + LVC[lv] + '"' : "") + ">" + (img ? '<img src="' + esc(PH(img, 900)) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=0">' : "") +
+        "<span class=\"pls-sub2-k\">" + (lv ? LV[lv] + " · " : "") + tp + (tp === 1 ? " discussione" : " discussioni") + " · " + rp + " risposte</span><b>" + esc(txt(a)) + "</b>" + (ds && txt(ds) ? "<small>" + esc(txt(ds)) + "</small>" : "") +
+        (last && txt(last) ? '<em>Ultimo: ' + esc(txt(last)) + "</em>" : "") + ico("arrow", 18) + "</a>";
+    }).join("") + "</div>";
+    ul.parentNode.insertBefore(g, ul);
+    ul.classList.add("pls-gone");
+  }
+  /* il menu Mappa non deve uscire dallo schermo */
+  function ddClamp() {
+    qa(".pls-dd.on .pls-dd-panel").forEach(function (p) {
+      p.style.left = ""; p.style.transform = "";
+      var r = p.getBoundingClientRect(), vw = d.documentElement.clientWidth, dx = 0;
+      if (r.left < 16) dx = 16 - r.left; else if (r.right > vw - 16) dx = vw - 16 - r.right;
+      if (dx) p.style.marginLeft = (parseFloat(p.style.marginLeft) || 0) + dx + "px";
+    });
+  }
+  d.addEventListener("click", function (e) { if (e.target.closest(".pls-dd > button")) setTimeout(ddClamp, 0); });
+  window.addEventListener("resize", function () { if (q(".pls-dd.on")) ddClamp(); });
+
+  /* ---------- il Manuale come pagina personalizzata (?pag=manuale): un libro con capitoli ---------- */
+  function pageWrap(node) {
+    var w = node;
+    while (w.parentNode && w.parentNode !== d.body && !(w.parentNode.classList && w.parentNode.classList.contains("container"))) w = w.parentNode;
+    return w;
+  }
+  function splitTitle(t) {
+    var w = String(t).split(/\s+/), k = Math.max(1, Math.ceil(w.length / 2));
+    if (w.length > 2 && /^(a|e|il|lo|la|i|gli|le|di|del|della|dei|delle|da|in|con|per|un|una)$/i.test(w[k - 1])) k--;
+    return [w.slice(0, k).join(" "), w.slice(k).join(" ")];
+  }
+  function manualPage() {
+    var src = q(".pls-man-src");
+    if (!src || q(".pls-book")) return;
+    var CH = qa(".pls-man-ch", src).map(function (pre) {
+      var raw = unHtml(pre.innerHTML.replace(/<(\/?)(?:b|strong)>/gi, "[$1b]").replace(/<(\/?)(?:i|em)>/gi, "[$1i]")).replace(/[ \t]+\n/g, "\n");
+      return { n: +pre.getAttribute("data-n"), t: pre.getAttribute("data-t") || "", s: pre.getAttribute("data-s") || "", secs: I.chapParse(raw) };
+    }).sort(function (a, b) { return a.n - b.n; });
+    if (!CH.length) return;
+    var wrap = pageWrap(src);
+    var book = el("section", "pls-book");
+    var mins = Math.round(CH.reduce(function (a, c) { return a + c.secs.reduce(function (x, s2) { return x + s2.html.join(" ").replace(/<[^>]+>/g, " ").split(/\s+/).length; }, 0); }, 0) / 200);
+    book.innerHTML = '<header class="pls-book-hero">' + I.ECG + '<small class="pls-kicker">Il manuale di The Pulse · sistema Doppia Vita</small><h1>Il<br><span>Manuale</span></h1>' +
+      "<p>Tutto quello che serve prima del primo post: la città, le regole, il fascicolo, i dadi. Otto capitoli brevi, da leggere in ordine, e il compendio quando serve.</p>" +
+      '<div class="pls-book-meta"><span><b>' + CH.length + "</b> capitoli</span><span><b>" + COMPS.length + '</b> schede del compendio</span><span><b>' + mins + "</b> minuti di lettura</span></div></header>" +
+      '<nav class="pls-book-strip" aria-label="Capitoli">' + CH.map(function (c) { return '<a href="#cap-' + c.n + '" data-n="' + c.n + '"><i>' + roman(c.n) + "</i><b>" + esc(c.t) + "</b><small>" + esc(c.s) + "</small></a>"; }).join("") +
+      '<a class="is-comp" href="/?pag=compendio"><i>' + ico("book", 16) + "</i><b>Il Compendio</b><small>Archetipi, poteri, fazioni, ricercati, risorse</small></a></nav>" +
+      '<div class="pls-book-g"><aside class="pls-book-toc"></aside><article class="pls-book-ch"></article></div>';
+    wrap.parentNode.insertBefore(book, wrap);
+    wrap.classList.add("pls-gone");
+    d.body.classList.add("pls-book-page");
+    var toc = q(".pls-book-toc", book), art = q(".pls-book-ch", book);
+    function show(n, scroll) {
+      var i = 0;
+      CH.forEach(function (c, k) { if (c.n === n) i = k; });
+      var c = CH[i], prev = CH[i - 1], next = CH[i + 1], tt = splitTitle(c.t), titled = c.secs.filter(function (s2) { return s2.t; });
+      qa(".pls-book-strip a[data-n]", book).forEach(function (a) { a.classList.toggle("on", +a.getAttribute("data-n") === c.n); });
+      toc.innerHTML = '<small class="pls-kicker">Capitolo ' + roman(c.n) + " di " + roman(CH.length) + "</small><b>" + esc(c.t) + "</b>" +
+        (titled.length ? "<ol>" + titled.map(function (s2, k) { return '<li><a href="#cp-' + s2.id + '" data-sec="' + s2.id + '"><i>' + String(k + 1).padStart(2, "0") + "</i>" + esc(s2.t) + "</a></li>"; }).join("") + "</ol>" : "") +
+        '<div class="pls-book-prog"><i></i></div><a class="pls-book-top" href="#cap-' + c.n + '">' + ico("arrow", 13) + " Torna all’inizio del capitolo</a>";
+      art.innerHTML = '<header class="pls-book-ch-h"><span class="pls-book-no">' + String(c.n).padStart(2, "0") + '</span><small class="pls-kicker">Capitolo ' + roman(c.n) + "</small><h2>" + esc(tt[0]) + (tt[1] ? "<br><span>" + esc(tt[1]) + "</span>" : "") + "</h2>" + (c.s ? "<p>" + esc(c.s) + "</p>" : "") + "</header>" +
+        '<div class="pls-chap-body">' + c.secs.map(function (s2, k) { return '<section class="pls-chap-s" id="cp-' + s2.id + '">' + (s2.t ? '<h3><i>' + String(titled.indexOf(s2) + 1).padStart(2, "0") + "</i>" + esc(s2.t) + "</h3>" : "") + s2.html.join("") + "</section>"; }).join("") + "</div>" +
+        '<nav class="pls-book-nav">' + (prev ? '<a class="is-prev" href="#cap-' + prev.n + '"><small>' + ico("arrow", 13) + " Capitolo " + roman(prev.n) + "</small><b>" + esc(prev.t) + "</b></a>" : "<span></span>") +
+        (next ? '<a class="is-next" href="#cap-' + next.n + '"><small>Capitolo ' + roman(next.n) + " " + ico("arrow", 13) + "</small><b>" + esc(next.t) + "</b></a>" : '<a class="is-next" href="/?pag=compendio"><small>Poi ' + ico("arrow", 13) + "</small><b>Il Compendio</b></a>") + "</nav>";
+      if (q("[data-pls-clocks]", art) && I.fillClocks) I.fillClocks(art);
+      if (scroll) { var y = book.querySelector(".pls-book-g").getBoundingClientRect().top + window.pageYOffset - barH() - 20; window.scrollTo({ top: y, behavior: "smooth" }); }
+      prog();
+    }
+    function prog() {
+      var r = art.getBoundingClientRect(), vh = window.innerHeight, p = Math.max(0, Math.min(1, (vh * .35 - r.top) / Math.max(1, r.height - vh * .5)));
+      var bar = q(".pls-book-prog i", toc);
+      if (bar) bar.style.width = Math.round(p * 100) + "%";
+      var on = null;
+      qa(".pls-chap-s[id]", art).forEach(function (s2) { if (s2.getBoundingClientRect().top < barH() + 140) on = s2.id; });
+      qa("a[data-sec]", toc).forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-sec") === on); });
+    }
+    window.addEventListener("scroll", prog, { passive: true });
+    function route(scroll) {
+      var m = location.hash.match(/^#cap-(\d+)/);
+      if (m) show(+m[1], scroll);
+      else if (!/^#cp-/.test(location.hash)) show(CH[0].n, false);
+    }
+    window.addEventListener("hashchange", function () { route(true); });
+    book.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#cp-"]');
+      if (!a) return;
+      e.preventDefault();
+      var t = q(a.getAttribute("href"), art);
+      if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - barH() - 24, behavior: "smooth" });
+    });
+    route(!!location.hash);
+  }
+  /* il Compendio come pagina (?pag=compendio#archetipi) */
+  function compPage() {
+    var host = q(".pls-cpage");
+    if (!host || q(".pls-cpage-in")) return;
+    var wrap = pageWrap(host), box = el("section", "pls-cpage-in");
+    wrap.parentNode.insertBefore(box, wrap);
+    wrap.classList.add("pls-gone");
+    d.body.classList.add("pls-book-page", "pls-comp-page");
+    function go() {
+      var k = (location.hash.match(/^#([a-z]+)/) || [])[1];
+      if (!COMPS.some(function (c) { return c[0] === k; })) k = COMPS[0][0];
+      box.innerHTML = "";
+      var cell = el("div", "pls-cpage-cell", "<p>" + esc(host.getAttribute("data-intro") || "") + "</p>");
+      box.appendChild(cell);
+      I.comp.render(k, cell);
+    }
+    window.addEventListener("hashchange", go);
+    go();
+  }
+
   /* ---------- discussioni: testata con i numeri, pulsanti piccoli ---------- */
   function v2Topic() {
     if (d.body.id !== "topic") return;
+    if (fid() === S.manuale && q(".pls-chap, .pls-cp") && !q(".pls-moved")) {
+      var host0 = q(".pls-chap, .pls-cp"), no0 = (txt(q(".pls-chap-h .pls-kicker")).match(/capitolo\s+([ivxlc]+)/i) || [])[1];
+      var mv = el("a", "pls-moved", ico("book", 22) + '<span><small>Questa è la vecchia copia</small><b>Il Manuale ora vive nella sua pagina</b></span><i>Leggilo lì →</i>');
+      mv.setAttribute("href", q(".pls-cp") ? "/?pag=compendio" : "/?pag=manuale" + (no0 ? "#cap-" + romanVal(no0) : ""));
+      host0.parentNode.insertBefore(mv, host0);
+    }
     var f = fid(), th = q(".pls-th"), first = q(".topic li.post"), sheetPage = !!SHEETS[f] && /(^|\s)first(\s|$)/.test(d.body.className) && first && q(".pls-ds, .pls-dossier, .pls-sheet", first);
     if (!th) return;
     if (sheetPage) {
@@ -3422,7 +3635,7 @@
       if (top) {
         var crumbs0 = '<a href="/?f=' + S.schedario + '">Registro</a><i>/</i><a href="/?f=' + f + '">' + esc(NAMES[f] || "") + "</a>";
         top.insertAdjacentHTML("afterbegin", '<span class="pls-dos-cr">' + crumbs0 + "</span>");
-        top.insertAdjacentHTML("beforeend", '<span class="pls-dos-acts">' + (ed ? '<a class="pls-act" href="' + esc(ed.getAttribute("href")) + '">' + ico("pen", 13) + "<span>Modifica</span></a>" : "") + acts0.replace(/^<div class="pls-acts">|<\/div>$/g, "") + "</span>");
+        top.insertAdjacentHTML("beforeend", '<span class="pls-dos-acts">' + (ed ? '<a class="pls-ab" href="' + esc(ed.getAttribute("href")) + '">' + ico("pen", 13) + "<span>Modifica</span></a>" : "") + acts0.replace(/^<div class="pls-abar">|<\/div>$/g, "") + "</span>");
       }
       var nv = q(".topic .title.top");
       if (nv) nv.classList.add("pls-gone");
@@ -3514,7 +3727,7 @@
     var av = q(".left .avatar img", pr), mpA = q(".profile-mp dd a", pr), postsA = q("a.member_posts", pr);
     var mine = myId() && String(myId()) === mid;
     var SKIP = /profile-(title|www|location|interests|credits)/;
-    function btn(href, ic, t) { return href ? '<a class="pls-act" href="' + esc(href) + '">' + ico(ic, 13) + "<span>" + t + "</span></a>" : ""; }
+    function btn(href, ic, t) { return href ? '<a class="pls-ab" href="' + esc(href) + '">' + ico(ic, 13) + "<span>" + t + "</span></a>" : ""; }
     function facts(list) {
       var box = el("div", "pls-pf-facts");
       list.forEach(function (dl) {
@@ -3650,6 +3863,8 @@
     safe(v2Pages, "pagine v2");
     safe(v2Profile, "profilo v2");
     safe(quickAs, "risposta rapida");
+    safe(manualPage, "manuale");
+    safe(compPage, "compendio");
     safe(v2ChapClocks, "orologi");
     safe(diaryFill, "diario");
   }
