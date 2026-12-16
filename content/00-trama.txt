@@ -1,0 +1,33 @@
+La trama|Dopo il Blackout · che cosa succede a New York, e che cosa potete cambiare
+#capitolo
+Questa è la storia che New York sta vivendo adesso. Non è un copione da seguire: è quello che succede intorno ai personaggi mentre vivono le loro vite. Ogni scena che la tocca la può spostare, e lo staff la aggiorna ogni lunedì.
+
+[b]Com’è cominciata[/b]
+- [b]17 ottobre 2026, mezzanotte[/b]: si spegne tutto. Cinque distretti al buio per settantadue ore, metropolitana ferma, telefoni muti. Ufficialmente è un guasto a cascata nella rete Con Ed. Nessuno ci crede.
+- [b]Le porte del Raft si aprono da sole[/b]: dodici detenuti potenziati escono dal carcere sull’East River. Tre sono stati ripresi, nove sono ancora in città.
+- [b]Gli Avengers non ci sono[/b]: fuori dal pianeta per una missione di cui non si può parlare. Tornano il quarto giorno, a luci già accese, e trovano una città che ha imparato a fare senza di loro.
+- [b]Nasce The Pulse[/b]: l’app del Daily Bugle per segnalare gli avvistamenti in tempo reale. Due milioni di download in tre giorni. È l’interfaccia di questo forum.
+
+[b]Dove siamo adesso[/b]
+È dicembre. La città ha riacceso le luci, ma non ha smesso di guardarsi le spalle. Tre forze la tirano in direzioni diverse.
+- [b]L’Ordinanza 77[/b]: dal 1° gennaio 2027 chi usa poteri o opera in costume deve registrarsi presso l’Unità 77, con nome vero e recapito. Chi non lo fa commette un reato, e il Bugle promette di stamparne il nome in prima pagina.
+- [b]La Fisk Renewal[/b]: Wilson Fisk ricostruisce, compra isolati e ringrazia i fotografi. Ha finanziato la campagna per l’Ordinanza e metà del consiglio comunale.
+- [b]I nove del Raft[/b]: Damage Control paga le taglie, l’Unità 77 vuole i meriti, e qualcuno degli evasi ha già trovato un datore di lavoro.
+
+[b]Le minacce aperte[/b]
+Ogni minaccia è un orologio di città. Quando si riempie succede quello che c’è scritto, e la mappa cambia. Questi sono gli orologi di adesso, ognuno con i tre modi che la città conosce per fermarlo.
+{{orologi}}
+
+[b]Come si muovono gli orologi[/b]
+- [b]Ogni lunedì[/b] lo staff fa avanzare di un segmento ogni orologio che nessuno ha toccato durante la settimana. Anche il silenzio ha un prezzo.
+- [b]Una scena che va male[/b] (un 1–3 sul tiro che conta, o una conseguenza accettata) può far avanzare un orologio subito.
+- [b]Una scena che va bene[/b] lo fa scendere. I tre modi elencati non sono gli unici: sono solo quelli di cui la città parla.
+- [b]Quando un orologio è pieno[/b] la minaccia ha vinto. Lo staff apre un’Allerta con le conseguenze, e indietro non si torna.
+
+[b]Il calendario[/b]
+- [b]1° gennaio 2027[/b]: l’Ordinanza 77 entra in vigore. Da quel giorno ogni personaggio è registrato oppure fuorilegge.
+- [b]Ogni lunedì[/b]: i turni di città in Redazione, gli orologi avanzano, il Bugle esce con l’editoriale nuovo.
+- [b]Quando capita[/b]: le Allerte. Le apre lo staff quando un orologio si riempie o un evaso del Raft si fa vedere.
+
+[b]Come entrarci[/b]
+Non serve chiedere il permesso. Aprite una scena in una zona toccata da una minaccia e scrivetelo nella descrizione della discussione: lo staff la segue e alla fine dice di quanto si è mosso l’orologio. Le Allerte invece sono su invito oppure aperte a tutti, e lo dice il titolo.
