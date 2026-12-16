@@ -2803,7 +2803,7 @@
     var sub = desc.replace(/^\s*capitolo\s+[ivxlc\d]+\s*[·:.\-–—]?\s*/i, "");
     var titled = secs.filter(function (s) { return s.t; });
     var art = el("article", "pls-chap");
-    art.innerHTML = '<header class="pls-chap-h">' + I.ECG + '<small class="pls-kicker">' + (no ? "Capitolo " + roman(no) : "Il Manuale") + "</small><h2>" + esc(topicTitle()) + "</h2>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + stole("pls-chap-stole") + "</header>" +
+    art.innerHTML = '<header class="pls-chap-h">' + I.ECG + '<small class="pls-kicker">' + (no ? "Capitolo " + roman(no) : fid() === S.bachecaMissioni ? "Bacheca delle Allerte" : "Il Manuale") + "</small><h2>" + esc(topicTitle()) + "</h2>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + stole("pls-chap-stole") + "</header>" +
       '<div class="pls-chap-g">' + (titled.length > 1 ? '<nav class="pls-chap-toc" aria-label="In questo capitolo"><small class="pls-kicker">In questo capitolo</small>' + titled.map(function (s, i) { return '<a href="#cp-' + s.id + '"><i>' + (i + 1) + "</i>" + esc(s.t) + "</a>"; }).join("") + "</nav>" : "") +
       '<div class="pls-chap-body">' + secs.map(function (s) { return '<section class="pls-chap-s" id="cp-' + s.id + '">' + (s.t ? "<h3>" + esc(s.t) + "</h3>" : "") + s.html.join("") + "</section>"; }).join("") + "</div></div>" +
       '<nav class="pls-chap-nav" data-pls-chapnav></nav>';
