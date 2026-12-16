@@ -1493,7 +1493,7 @@
   }
   /* la testata di una zona di New York: fotogramma, dati, voci di strada */
   function zoneHead(f, name) {
-    var z = ZONES[f], pl = PLACES[f], A = AREAS[pl[0]], info = { tp: txt(q(".big_list")) ? qa("ol.big_list > li").length : 0 };
+    var z = ZONES[f], pl = PLACES[f], A = AREAS[pl[0]], info = { tp: qa("ol.big_list > li").filter(function (li) { return !!q("h3 a", li); }).length };
     var top = z.ctl[0];
     var h = el("header", "pls-zh");
     h.style.setProperty("--lv", LVC[z.lv]);
@@ -3286,7 +3286,8 @@
   /* ---------- sezioni: testata, numeri, pulsanti, elenco ---------- */
   function v2Sec() {
     if (d.body.id !== "forum") return;
-    var f = fid(), game = isGame(f), rows = qa(".forum ol.big_list > li"), rp = 0, last = 0, lastTxt = "";
+    var f = fid(), game = isGame(f), rp = 0, last = 0, lastTxt = "";
+    var rows = qa(".forum ol.big_list > li").filter(function (li) { if (q("h3 a", li)) return true; li.classList.add("pls-gone"); return false; });
     rows.forEach(function (li) {
       rp += nInt(txt(q(".yy .replies em", li)) || txt(q(".yy em", li)));
       var w = q(".zz .when", li), t = w ? parseWhen(txt(w)) : 0;
