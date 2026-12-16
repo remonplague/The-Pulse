@@ -2082,11 +2082,11 @@
 
   /* ---------- la barra (al posto del menu di ForumFree) ---------- */
   var XBAR = [
-    [/^messenger/i, "stamp", "Posta"],
+    [/^messenger/i, "mail", "Posta"],
     [/^discussioni/i, "chat", "Discussioni"],
     [/^notifiche/i, "bell", "Avvisi"],
-    [/^amministrazione/i, "crown", "Pannello"],
-    [/^moderazione/i, "key", "Moderazione"]
+    [/^amministrazione/i, "gear", "Pannello"],
+    [/^moderazione/i, "shield", "Moderazione"]
   ];
   var XM = [
     [/invia nuovo messaggio/i, "quill", "Scrivi una lettera"], [/visualizza messaggi/i, "mail", "La tua posta"], [/modifica cartelle/i, "book", "Cartelle"], [/archiviazione/i, "scroll", "Archivio delle lettere"], [/rubrica/i, "users", "Rubrica"], [/blocco note/i, "note", "Appunti"],
