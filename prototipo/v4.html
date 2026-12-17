@@ -17,8 +17,10 @@
    Leggero: niente canvas, niente cicli continui, niente sfocature.
    ============================================================ */
 :root{
-  --bg:#0a0a0b; --p1:#111113; --p2:#17171a; --p3:#1e1e22;
-  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --bg:#0a0a0b; --p1:#111113; --p2:#17171a; --p3:#1e1e22; --bgr:10 10 11; --fgr:255 255 255;
+  --ink:#0b0b0c; --land:#16161a; --land2:#121215; --water:#0b0b0d; --park:#1a1f1a; --seg:#26262c; --tsh:0 1px 10px #000;
+  --silver:linear-gradient(180deg,#fff 0,#d8d7d3 45%,#8d8b86 100%);
+  --line:rgb(var(--fgr) / .09); --line2:rgb(var(--fgr) / .16);
   --tx:#ecebe7; --mut:#a09e98; --dim:#686661;
   --red:#e62429;
   /* i sei sguardi */
@@ -44,13 +46,13 @@ ul,ol{list-style:none}
 
 /* la città dietro a tutto: una foto ferma, scurita da un gradiente */
 .city{position:fixed;inset:0;z-index:0;pointer-events:none;background:
-  linear-gradient(180deg,rgba(10,10,11,.94) 0,rgba(10,10,11,.8) 45%,rgba(10,10,11,.9) 100%),linear-gradient(90deg,rgba(10,10,11,.2),rgba(10,10,11,.75) 22%,rgba(10,10,11,.75) 78%,rgba(10,10,11,.2)),
+  linear-gradient(180deg,rgb(var(--bgr) / .94) 0,rgb(var(--bgr) / .8) 45%,rgb(var(--bgr) / .9) 100%),linear-gradient(90deg,rgb(var(--bgr) / .2),rgb(var(--bgr) / .75) 22%,rgb(var(--bgr) / .75) 78%,rgb(var(--bgr) / .2)),
   url("https://images.unsplash.com/photo-1649267883103-f6ad38563bea?w=1800&q=60&auto=format&fit=crop") center 70%/cover no-repeat}
 .city::after{content:"";position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .8 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
 main,footer{position:relative;z-index:1}
 
 /* ---------- barra in alto (come sul forum) ---------- */
-.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--top);display:flex;align-items:center;gap:26px;padding:0 24px;background:rgba(8,8,9,.94);border-bottom:1px solid var(--line)}
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--top);display:flex;align-items:center;gap:26px;padding:0 24px;background:rgb(var(--bgr) / .94);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .logo svg{width:28px;height:18px;color:var(--red)}
 .logo b{font:22px/1 var(--cond);letter-spacing:.02em}
@@ -61,7 +63,7 @@ main,footer{position:relative;z-index:1}
 .nav a.on{color:var(--tx);border-color:var(--red)}
 .tools{margin-left:auto;display:flex;align-items:center;gap:2px}
 .ib{width:36px;height:36px;display:grid;place-items:center;color:var(--mut);position:relative;border-radius:4px}
-.ib:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+.ib:hover{color:var(--tx);background:rgb(var(--fgr) / .06)}
 .ib svg{width:17px;height:17px}
 .ib i{position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .as{display:flex;align-items:center;gap:10px;margin-left:12px;padding:3px 16px 3px 3px;border:1px solid var(--line2);border-radius:30px}
@@ -70,23 +72,23 @@ main,footer{position:relative;z-index:1}
 .as b{display:block;font:600 14px/1.2 var(--didone)}
 
 /* ---------- indice laterale (come Excelsior) ---------- */
-.rail{position:fixed;right:14px;top:50%;z-index:40;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;background:rgba(10,10,11,.8);border:1px solid var(--line)}
+.rail{position:fixed;right:14px;top:50%;z-index:40;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;background:rgb(var(--bgr) / .8);border:1px solid var(--line)}
 .rail a{width:30px;height:28px;display:grid;place-items:center;font:italic 500 13px var(--didone);color:var(--dim)}
 .rail a:hover{color:var(--tx)}
 .rail a.on{color:#fff;background:var(--red)}
 
 /* ---------- apertura ---------- */
-.hero{position:relative;z-index:1;min-height:100vh;padding-top:var(--top);display:grid;grid-template-rows:minmax(0,1fr) auto;background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,.97) 50%,rgba(10,10,11,.8) 72%,rgba(10,10,11,.55) 100%)}
+.hero{position:relative;z-index:1;min-height:100vh;padding-top:var(--top);display:grid;grid-template-rows:minmax(0,1fr) auto;background:linear-gradient(180deg,rgb(var(--bgr)) 0,rgb(var(--bgr) / .97) 50%,rgb(var(--bgr) / .8) 72%,rgb(var(--bgr) / .55) 100%)}
 .stage{position:relative;min-height:420px}
 .sky{position:absolute;left:0;right:0;bottom:0;height:min(17.1vw,30vh);z-index:1}
 .sky svg{width:100%;height:100%;display:block;overflow:visible}
-.sky .far path{fill:#0c0c0e;stroke:rgba(255,255,255,.12);stroke-width:1}
-.sky .near path{fill:url(#win);stroke:rgba(255,255,255,.32);stroke-width:1.1}
-.sky .near path.solid{fill:#0b0b0c}
-.sky .ground{stroke:rgba(255,255,255,.25);stroke-width:1}
+.sky .far path{fill:var(--ink);stroke:rgb(var(--fgr) / .12);stroke-width:1}
+.sky .near path{fill:url(#win);stroke:rgb(var(--fgr) / .32);stroke-width:1.1}
+.sky .near path.solid{fill:var(--ink)}
+.sky .ground{stroke:rgb(var(--fgr) / .25);stroke-width:1}
 .sky .ecg{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(230,36,41,.7))}
 .lm{cursor:pointer}
-.lm .b{fill:#0b0b0c;stroke:rgba(255,255,255,.55);stroke-width:1.3;transition:stroke .3s}
+.lm .b{fill:var(--ink);stroke:rgb(var(--fgr) / .55);stroke-width:1.3;transition:stroke .3s}
 .lm .lit{fill:var(--lc);opacity:.0;transition:opacity .3s}
 .lm .hit{fill:transparent}
 .lm .lb{opacity:0;transition:opacity .3s}
@@ -96,7 +98,7 @@ main,footer{position:relative;z-index:1}
 .lm:hover .lit,.lm.on .lit{opacity:.85}
 .lm:hover .lb,.lm.on .lb{opacity:1}
 .lm.on .b{filter:drop-shadow(0 0 6px var(--lc))}
-.sky .sign{font:9px var(--mono);letter-spacing:.12em;fill:rgba(255,255,255,.55)}
+.sky .sign{font:9px var(--mono);letter-spacing:.12em;fill:rgb(var(--fgr) / .55)}
 
 /* la lente: sei modi di guardare la città */
 .lens-row{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:34px;align-items:center;width:min(1320px,100% - 64px);margin:0 auto;padding-top:clamp(54px,7.5vh,80px)}
@@ -115,7 +117,7 @@ main,footer{position:relative;z-index:1}
 .fx-x{background:conic-gradient(from 0deg,rgba(160,140,255,.45),transparent 22%,transparent);animation:sweep 4s linear infinite;border-radius:50%}
 @keyframes sweep{to{transform:rotate(1turn)}}
 .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.ring .base{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1}
+.ring .base{fill:none;stroke:rgb(var(--fgr) / .2);stroke-width:1}
 .ring .tick{stroke:var(--fc);stroke-width:1.2;opacity:.55;transition:stroke .45s}
 .ring .v{opacity:0;transition:opacity .45s}
 .lens[data-f="pulse"] .v-pulse,.lens[data-f="av"] .v-av,.lens[data-f="ff"] .v-ff,.lens[data-f="x"] .v-x,.lens[data-f="ms"] .v-ms,.lens[data-f="dm"] .v-dm{opacity:1}
@@ -126,15 +128,15 @@ main,footer{position:relative;z-index:1}
 .lens-tag b{color:var(--fc);font-weight:500}
 /* la ghiera: i sei pulsanti sull'arco superiore */
 .dial{position:absolute;inset:0;z-index:4}
-.dial button{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:grid;place-items:center;background:#0d0d0f;border:1px solid var(--line2);color:var(--mut);transition:color .2s,border-color .2s,background .2s,transform .2s}
+.dial button{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:grid;place-items:center;background:var(--ink);border:1px solid var(--line2);color:var(--mut);transition:color .2s,border-color .2s,background .2s,transform .2s}
 .dial button svg{width:18px;height:18px}
 .dial button:hover{color:var(--bc);border-color:var(--bc);transform:scale(1.08)}
 .dial button.on{color:#0a0a0b;background:var(--bc);border-color:var(--bc);box-shadow:0 0 18px -2px var(--bc)}
 .dial button span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--bc);opacity:0;transition:opacity .2s;pointer-events:none}
 .dial button:hover span,.dial button:focus-visible span{opacity:1}
 /* i due testi ai lati della lente */
-.side{position:relative;font:500 11px/1.75 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-shadow:0 1px 10px #000}
-.side::before{content:"";position:absolute;inset:-30px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(10,10,11,.85),rgba(10,10,11,.55) 60%,transparent);pointer-events:none}
+.side{position:relative;font:500 11px/1.75 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-shadow:var(--tsh)}
+.side::before{content:"";position:absolute;inset:-30px -40px;z-index:-1;background:radial-gradient(closest-side,rgb(var(--bgr) / .85),rgb(var(--bgr) / .55) 60%,transparent);pointer-events:none}
 .side.l{justify-self:end;text-align:right;max-width:300px}
 .side.r{justify-self:start;max-width:340px}
 .side b{color:var(--tx);font-weight:500}
@@ -147,7 +149,7 @@ main,footer{position:relative;z-index:1}
 .dos .pl{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .dos .st{display:flex;align-items:center;gap:8px;margin-top:10px;font:500 11px var(--mono);letter-spacing:.06em;color:var(--tx)}
 .dos .st i{width:7px;height:7px;border-radius:50%;background:var(--fc);box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 25%,transparent)}
-.dos p{margin-top:10px;font:italic 16.5px/1.55 var(--serif);color:rgba(236,235,231,.85)}
+.dos p{margin-top:10px;font:italic 16.5px/1.55 var(--serif);color:var(--tx);opacity:.88}
 .dos a{display:inline-block;margin-top:12px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx);border-bottom:1px solid var(--fc);padding-bottom:2px}
 .dos a:hover{color:var(--fc)}
 .dos .body{transition:opacity .25s}
@@ -157,13 +159,13 @@ main,footer{position:relative;z-index:1}
 .kick{font:500 10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
 .kick i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);vertical-align:middle;margin:0 12px}
 .word{position:relative;display:inline-block;margin:.08em 0 .06em;font:400 clamp(52px,6.4vw,112px)/1 var(--didone);letter-spacing:.16em;margin-right:-.16em;text-transform:uppercase;
-  background:linear-gradient(180deg,#fff 0,#d8d7d3 45%,#8d8b86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word svg{position:absolute;left:-4%;right:-4%;top:52%;width:108%;height:34%;transform:translateY(-50%);z-index:-1;overflow:visible}
 .word svg path{fill:none;stroke:var(--red);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(230,36,41,.8));stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s .3s cubic-bezier(.4,.1,.2,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.tag{max-width:74ch;margin:0 auto;font:italic 18px/1.55 var(--serif);color:rgba(236,235,231,.86)}
+.tag{max-width:74ch;margin:0 auto;font:italic 18px/1.55 var(--serif);color:var(--tx);opacity:.88}
 .cta{display:flex;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;height:42px;padding:0 20px;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);background:rgba(10,10,11,.6);transition:background .2s,border-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 20px;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);background:rgb(var(--bgr) / .6);transition:background .2s,border-color .2s,color .2s}
 .btn:hover{border-color:var(--tx)}
 .btn.p{background:var(--red);border-color:var(--red);color:#fff}
 .btn.p:hover{background:#ff3338}
@@ -171,7 +173,7 @@ main,footer{position:relative;z-index:1}
 
 /* ---------- impianto delle sezioni (come Excelsior) ---------- */
 .wrap{width:min(1240px,100% - 64px);margin:0 auto}
-.panel{position:relative;background:linear-gradient(180deg,rgba(19,19,21,.97),rgba(14,14,16,.97));border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.panel{position:relative;background:linear-gradient(180deg,var(--p1),var(--bg));border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
 .panel.cm::before,.panel.cm::after{content:"";position:absolute;width:16px;height:16px;border:1px solid var(--line2);pointer-events:none}
 .panel.cm::before{left:-9px;top:-9px;border-right:0;border-bottom:0}
 .panel.cm::after{right:-9px;bottom:-9px;border-left:0;border-top:0}
@@ -180,7 +182,7 @@ main,footer{position:relative;z-index:1}
 .sh .n{position:relative;display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid var(--line2);font:italic 500 20px var(--didone);background:var(--bg)}
 .sh .n::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid var(--line)}
 .sh .n::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--red)}
-.sh .wm{position:absolute;left:0;right:0;top:34px;z-index:-1;font:italic 400 clamp(70px,9vw,140px)/1 var(--didone);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);white-space:nowrap;overflow:hidden;pointer-events:none}
+.sh .wm{position:absolute;left:0;right:0;top:34px;z-index:-1;font:italic 400 clamp(70px,9vw,140px)/1 var(--didone);color:transparent;-webkit-text-stroke:1px rgb(var(--fgr) / .09);white-space:nowrap;overflow:hidden;pointer-events:none}
 .sh h2{margin-top:14px;font:500 clamp(30px,3vw,46px)/1.1 var(--didone);letter-spacing:.12em;text-transform:uppercase}
 .sh p{margin-top:6px;font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
 .sh .more{position:absolute;right:0;bottom:4px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--red);padding-bottom:2px}
@@ -227,7 +229,7 @@ main,footer{position:relative;z-index:1}
 .poll h4{display:flex;justify-content:space-between;font:500 16px var(--didone)}
 .poll h4 span{font:500 9.5px var(--mono);letter-spacing:.1em;color:var(--mut);align-self:center}
 .pr{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:10px;align-items:center;margin-top:7px;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.pr i{display:block;height:5px;background:linear-gradient(90deg,var(--red) var(--v),#2b2b30 var(--v))}
+.pr i{display:block;height:5px;background:linear-gradient(90deg,var(--red) var(--v),var(--seg) var(--v))}
 .pr em{font-style:normal;text-align:right;color:var(--mut)}
 
 /* ---------- fuori dal gioco ---------- */
@@ -272,36 +274,36 @@ main,footer{position:relative;z-index:1}
 
 /* ---------- la mappa ---------- */
 .mapw{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:min(660px,calc(100vh - 160px));min-height:520px}
-.mapv{position:relative;overflow:hidden;background:#0c0c0e}
+.mapv{position:relative;overflow:hidden;background:var(--water)}
 .mapv svg{position:absolute;inset:0;width:100%;height:100%}
-.mapv .wat{fill:#0b0b0d}
-.mapv .gl{stroke:rgba(255,255,255,.035);stroke-width:1}
-.mapv .land{fill:#16161a;stroke:rgba(255,255,255,.2);stroke-width:1.2}
-.mapv .land.ext{fill:#121215;stroke:rgba(255,255,255,.1)}
-.mapv .st{fill:none;stroke:rgba(255,255,255,.05);stroke-width:1}
-.mapv .park{fill:#1a1f1a;stroke:rgba(255,255,255,.08)}
-.mapv .av{fill:none;stroke:rgba(255,255,255,.08);stroke-width:1.4}
-.mapv .brg{fill:none;stroke:rgba(255,255,255,.25);stroke-width:1.5;stroke-dasharray:3 3}
-.mapv .bl{font:16px var(--cond);letter-spacing:.2em;fill:rgba(255,255,255,.13);text-transform:uppercase}
-.mapv .wl{font:italic 13px var(--didone);fill:rgba(255,255,255,.16)}
+.mapv .wat{fill:var(--water)}
+.mapv .gl{stroke:rgb(var(--fgr) / .035);stroke-width:1}
+.mapv .land{fill:var(--land);stroke:rgb(var(--fgr) / .2);stroke-width:1.2}
+.mapv .land.ext{fill:var(--land2);stroke:rgb(var(--fgr) / .1)}
+.mapv .st{fill:none;stroke:rgb(var(--fgr) / .05);stroke-width:1}
+.mapv .park{fill:var(--park);stroke:rgb(var(--fgr) / .08)}
+.mapv .av{fill:none;stroke:rgb(var(--fgr) / .08);stroke-width:1.4}
+.mapv .brg{fill:none;stroke:rgb(var(--fgr) / .25);stroke-width:1.5;stroke-dasharray:3 3}
+.mapv .bl{font:16px var(--cond);letter-spacing:.2em;fill:rgb(var(--fgr) / .13);text-transform:uppercase}
+.mapv .wl{font:italic 13px var(--didone);fill:rgb(var(--fgr) / .16)}
 .pin{cursor:pointer}
 .pin .h{fill:none;stroke:var(--pc);stroke-width:1.5;opacity:.45}
-.pin .d{fill:var(--pc);stroke:#0a0a0b;stroke-width:3}
-.pin text{font:15px var(--cond);letter-spacing:.06em;fill:var(--tx);paint-order:stroke;stroke:#0a0a0b;stroke-width:4px}
+.pin .d{fill:var(--pc);stroke:var(--bg);stroke-width:3}
+.pin text{font:15px var(--cond);letter-spacing:.06em;fill:var(--tx);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .pin .s{font:10px var(--mono);letter-spacing:.08em;fill:var(--pc)}
 .pin.on .h{opacity:1;stroke-width:2.5}
 .pin:hover text,.pin.on text{fill:#fff}
 .lmk{cursor:pointer}
-.lmk rect{fill:#0a0a0b;stroke:var(--lc);stroke-width:1.6}
+.lmk rect{fill:var(--bg);stroke:var(--lc);stroke-width:1.6}
 .lmk path{fill:none;stroke:var(--lc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .lmk circle.g{fill:none;stroke:var(--lc);stroke-width:1.6}
 .lmk.on rect,.lmk:hover rect{fill:var(--lc)}
-.lmk.on path,.lmk:hover path,.lmk.on circle.g,.lmk:hover circle.g{stroke:#0a0a0b}
+.lmk.on path,.lmk:hover path,.lmk.on circle.g,.lmk:hover circle.g{stroke:var(--bg)}
 .mapv.hz .lmk,.mapv.hl .pin{opacity:.18}
 .mtabs{position:absolute;left:14px;top:14px;z-index:2;display:flex;gap:6px}
-.mtabs button{height:30px;padding:0 12px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);background:rgba(10,10,11,.85);border:1px solid var(--line2)}
-.mtabs button.on{background:var(--tx);color:#0a0a0b;border-color:var(--tx)}
-.north{position:absolute;left:50%;transform:translateX(-50%);top:14px;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(10,10,11,.85);border:1px solid color-mix(in srgb,var(--c-x) 60%,transparent);font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c-x)}
+.mtabs button{height:30px;padding:0 12px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);background:rgb(var(--bgr) / .85);border:1px solid var(--line2)}
+.mtabs button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.north{position:absolute;left:50%;transform:translateX(-50%);top:14px;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgb(var(--bgr) / .85);border:1px solid color-mix(in srgb,var(--c-x) 60%,transparent);font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c-x)}
 .north:hover{background:var(--c-x);color:#0a0a0b}
 .north svg{width:14px;height:14px}
 .info{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--p1);min-height:0}
@@ -312,10 +314,10 @@ main,footer{position:relative;z-index:1}
 .info .in{flex:1;overflow:auto;padding:18px 20px}
 .info .k{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ic,var(--red))}
 .info h3{font:500 32px/1.05 var(--didone);margin:4px 0 10px}
-.info p{font:15.5px/1.55 var(--serif);color:rgba(236,235,231,.88)}
+.info p{font:15.5px/1.55 var(--serif);color:var(--tx);opacity:.9}
 .info .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .info .row b{display:block;margin-top:5px;font:500 15px var(--didone);letter-spacing:0;text-transform:none;color:var(--tx)}
-.lvl{display:flex;gap:3px;margin-top:6px}.lvl i{width:16px;height:4px;background:#2b2b30}.lvl i.f{background:var(--red)}
+.lvl{display:flex;gap:3px;margin-top:6px}.lvl i{width:16px;height:4px;background:var(--seg)}.lvl i.f{background:var(--red)}
 .ctl{margin-top:14px;font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .ctl .bars{display:flex;gap:2px;height:5px;margin:7px 0}
 .ctl ul{display:flex;flex-wrap:wrap;gap:4px 12px;letter-spacing:.04em;text-transform:none}
@@ -334,9 +336,9 @@ main,footer{position:relative;z-index:1}
 .th::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--cc)}
 .th .hd{display:flex;align-items:center;gap:14px}
 .clk{width:78px;height:78px;flex:none}
-.clk path{stroke:#0a0a0b;stroke-width:2.5}
-.clk .e{fill:#24242a}.clk .f{fill:var(--cc)}
-.clk circle{fill:#0a0a0b;stroke:rgba(255,255,255,.15)}
+.clk path{stroke:var(--p1);stroke-width:2.5}
+.clk .e{fill:var(--seg)}.clk .f{fill:var(--cc)}
+.clk circle{fill:var(--p1);stroke:rgb(var(--fgr) / .15)}
 .clk text{font:22px var(--cond);fill:var(--tx);text-anchor:middle}
 .th .fac{font:500 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cc);display:flex;align-items:center;gap:6px}
 .th .fac svg{width:13px;height:13px}
@@ -368,14 +370,14 @@ main,footer{position:relative;z-index:1}
 
 /* ---------- il Raft ---------- */
 .raft{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:18px;background:
-  repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,transparent 1px 24px),var(--p1);border:1px solid var(--line)}
-.wp{position:relative;padding:12px 12px 10px;background:#0d0d0f;border:1px solid var(--line2);text-align:center}
+  repeating-linear-gradient(180deg,rgb(var(--fgr) / .05) 0 1px,transparent 1px 24px),var(--p1);border:1px solid var(--line)}
+.wp{position:relative;padding:12px 12px 10px;background:var(--ink);border:1px solid var(--line2);text-align:center}
 .wp small{display:block;font:500 9.5px var(--mono);letter-spacing:.16em;color:var(--mut)}
 .wp b{display:block;margin-top:4px;font:24px/1.05 var(--cond);letter-spacing:.03em;text-transform:uppercase}
 .wp span{display:block;margin-top:3px;font:italic 14px var(--serif);color:var(--mut)}
 .wp em{display:block;margin-top:8px;font:500 12px var(--mono);font-style:normal;color:var(--red)}
 .wp.got>*:not(.stamp){opacity:.35}
-.wp .stamp{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%) rotate(-10deg);padding:3px 10px;border:2px solid var(--red);color:var(--red);font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;background:rgba(10,10,11,.7)}
+.wp .stamp{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%) rotate(-10deg);padding:3px 10px;border:2px solid var(--red);color:var(--red);font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;background:rgb(var(--bgr) / .7)}
 
 /* ---------- gli strumenti in fondo ---------- */
 .tools4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -393,11 +395,363 @@ main,footer{position:relative;z-index:1}
 .ins .hg{display:flex;align-items:center;gap:14px}
 .ins .hg svg{width:34px;height:46px;flex:none;color:var(--cc)}
 .ins p{font:italic 14px/1.45 var(--serif);color:var(--mut);margin-top:8px}
-footer{margin-top:clamp(40px,7vh,70px);padding:28px 0 40px;border-top:1px solid var(--line);background:rgba(8,8,9,.92)}
+footer{margin-top:clamp(40px,7vh,70px);padding:28px 0 40px;border-top:1px solid var(--line);background:rgb(var(--bgr) / .92)}
 .cred{display:flex;justify-content:space-between;gap:30px;margin-top:28px;font:500 10px/1.8 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .cred b{color:var(--mut);font-weight:500}
 .toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,20px);padding:10px 16px;background:#0b0f0c;border:1px solid var(--c-dm);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c-dm);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+[hidden]{display:none!important}
+/* ---------- il cast come "Nuovi arrivi" ---------- */
+.na{padding:22px 24px 24px}
+.na-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.na-hd p{display:flex;align-items:baseline;gap:18px}
+.na-hd span{font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.na-hd b{font:500 clamp(30px,3vw,44px)/1 var(--didone)}
+.na-ctl{display:flex;align-items:center;gap:8px}
+.na-b{width:32px;height:32px;border:1px solid var(--line2);font:20px/1 var(--didone);color:var(--mut)}
+.na-b:hover{color:var(--tx);border-color:var(--tx)}
+.na-ctl a{margin-left:10px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--red);padding-bottom:2px}
+.na-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 56px)/5);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.na-row::-webkit-scrollbar{display:none}
+.na-row .cc{scroll-snap-align:start}
+.cc .bt b{font-size:23px;color:#fff}
+.cc .bt{color:#fff}
+/* ---------- tre sezioni per blocco, come Excelsior ---------- */
+.grp{isolation:isolate;padding:clamp(30px,5vh,46px) clamp(18px,3vw,38px) 32px}
+.grp .sh{margin-bottom:26px}
+.sx3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sx4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sx{display:flex;flex-direction:column;min-width:0}
+.sx-ph{position:relative;display:block;height:150px;overflow:hidden;background:#000}
+.sx-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.8);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sx:hover .sx-ph img{transform:scale(1.05)}
+.sx-ph span{position:absolute;left:10px;top:10px;padding:2px 6px;background:rgba(0,0,0,.72);font:500 10px var(--mono);color:#fff}
+.sx-ph i{position:absolute;right:10px;top:10px}
+.sx-last{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 10px}
+.sx-last img{width:38px;height:38px;flex:none;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid var(--line2)}
+.sx-last p{min-width:0;font:500 9.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.sx-last b{display:block;font:13px/1.2 var(--cond);letter-spacing:.05em;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-last span{display:block}
+.sx-last em{font-style:normal;color:var(--red)}
+.sx-last .none{font:italic 14px var(--serif);text-transform:none;letter-spacing:0;color:var(--dim)}
+.sx-box{flex:1;padding:16px 18px;background:var(--p2);border:1px solid var(--line);text-align:right;border-bottom-right-radius:12px}
+.sx-box h3{font:500 clamp(20px,1.7vw,27px)/1.1 var(--didone);letter-spacing:.1em;text-transform:uppercase}
+.sx-box a:hover h3{color:var(--red)}
+.sx-box p{margin-top:6px;font:italic 15px/1.45 var(--serif);color:var(--mut)}
+.sx-box .subs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin-top:10px}
+.sx-box .subs a{font:600 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line2)}
+.sx-box .subs a:hover{border-color:var(--red);color:var(--red)}
+.sx.big{grid-column:1/-1}.sx.big .sx-ph{height:210px}
+/* ---------- la città: interruttore mappa / sezioni ---------- */
+.seg{position:absolute;right:0;bottom:0;display:flex;border:1px solid var(--line2);background:var(--bg)}
+.seg button{height:32px;padding:0 14px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.seg button.on{background:var(--tx);color:var(--bg)}
+.zcards{display:grid;gap:30px}
+.zg-h{display:flex;align-items:center;gap:14px;margin-bottom:12px;font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.zg-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.lvx{display:inline-flex;gap:2px;margin-right:8px;vertical-align:middle}.lvx i{width:10px;height:3px;background:var(--seg)}.lvx i.f{background:var(--red)}
+/* ---------- skyline: palazzi secondari ---------- */
+.lm2{cursor:pointer}
+.lm2 .b{fill:var(--ink);stroke:rgb(var(--fgr) / .42);stroke-width:1.1;transition:stroke .25s}
+.lm2 .s{fill:none;stroke:rgb(var(--fgr) / .42);stroke-width:1}
+.lm2 .neon{fill:var(--red);opacity:.7}
+.lm2 .lb{opacity:0;transition:opacity .25s}
+.lm2 .lb text{font:12px var(--cond);letter-spacing:.06em;fill:var(--tx)}
+.lm2 .lb line{stroke:rgb(var(--fgr) / .6)}
+.lm2:hover .b,.lm2:focus .b{stroke:var(--tx)}
+.lm2:hover .lb,.lm2:focus .lb{opacity:1}
+.rail{transition:opacity .3s}
+body.hero-in .rail{opacity:0;pointer-events:none}
+.chip.n{background:var(--tx);color:var(--bg)}
+
+/* ================= le altre pagine ================= */
+.pg{padding:calc(var(--top) + 26px) 0 20px}
+.crumb{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.crumb a{color:var(--mut)}.crumb a:hover{color:var(--red)}.crumb b{color:var(--tx);font-weight:500}
+.kk{font:500 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.tg{display:inline-flex;align-items:center;height:22px;padding:0 9px;font:600 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);color:var(--mut)}
+.tg.r{border-color:var(--red);color:var(--red)}
+.tg.f{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.ava{width:30px;height:30px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.1);border:2px solid var(--p1)}
+.avas{display:flex}.avas img+img{margin-left:-8px}
+.mclk{width:44px;height:44px;flex:none}
+.mclk path{stroke:var(--p1);stroke-width:2}.mclk .e{fill:var(--seg)}.mclk .f{fill:var(--cc,var(--red))}
+.mclk circle{fill:var(--p1)}
+.btn.sm{height:34px;padding:0 14px;font-size:10.5px}
+
+/* ---------- sezione ---------- */
+.zh{display:grid;grid-template-columns:minmax(0,1fr) 340px;overflow:hidden}
+.zh-l{position:relative;min-height:300px;padding:28px 30px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.zh-l img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.6)}
+.zh-l::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,9,.92),rgba(8,8,9,.45) 70%,rgba(8,8,9,.25))}
+.zh-l,.zh-l .kk{color:#ecebe7}
+.zh-l h1{font:500 clamp(40px,4.4vw,66px)/1 var(--didone);margin:8px 0 10px}
+.zh-l p{max-width:58ch;font:italic 17px/1.55 var(--serif);color:rgba(236,235,231,.85)}
+.zh-l .tags{margin-top:14px}.zh-l .tg{color:rgba(236,235,231,.8);border-color:rgba(255,255,255,.3)}
+.zh-r{padding:22px 22px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.zh-r h4{font:500 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+.zh-r ul{font:15px/1.7 var(--serif)}
+.zh-r .btn{justify-content:center}
+.zsub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 26px}
+.zs{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:10px;background:var(--p1);border:1px solid var(--line);border-left:3px solid var(--cc)}
+.zs img{width:76px;height:56px;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.zs b{display:block;font:500 19px/1.15 var(--didone)}
+.zs span{display:flex;align-items:center;gap:8px;margin-top:4px;font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.zs:hover b{color:var(--red)}
+.tl{padding:20px 22px 10px}
+.tl-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tl-h h2{font:500 32px/1 var(--didone)}
+.tl-f{display:flex;gap:6px}
+.tl-f button{height:30px;padding:0 12px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line2)}
+.tl-f button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 180px 120px;gap:24px;align-items:center;padding:16px 0 16px 18px;border-bottom:1px solid var(--line)}
+.row::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;background:var(--lc,var(--seg))}
+.row .tags{margin-bottom:7px}
+.row h3{font:500 23px/1.2 var(--didone)}
+.row a.t:hover h3{color:var(--red)}
+.row p.d{margin-top:4px;font:italic 15px/1.45 var(--serif);color:var(--mut)}
+.row .who{display:flex;align-items:center;gap:10px;font:500 9.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.row .who b{color:var(--tx);font-weight:500}
+.row .st{text-align:right;font:500 9.5px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.row .st b{display:block;font:28px/1 var(--cond);color:var(--tx);letter-spacing:.02em}
+.row.pin{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 7%,transparent),transparent 60%)}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pager span b{color:var(--tx)}
+
+/* ---------- topic ---------- */
+.th2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.th2 h1{font:500 clamp(40px,4.6vw,68px)/1 var(--didone);margin:8px 0 14px}
+.th2 .rt{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.sclk{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--p1);border:1px solid var(--line)}
+.sclk b{display:block;font:500 17px var(--didone)}.sclk span{font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.post{display:grid;grid-template-columns:250px minmax(0,1fr);margin-bottom:18px}
+.pc{padding:18px 18px 16px;border-right:1px solid var(--line);text-align:center}
+.pc-ph{position:relative;aspect-ratio:3/3.8;overflow:hidden;background:#000;border:1px solid var(--line2)}
+.pc-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.88)}
+.pc-ph::after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.25)}
+.pc-ph .rec{position:absolute;left:12px;top:10px;z-index:1;font:500 9px var(--mono);letter-spacing:.12em;color:#fff}
+.pc-ph .rec::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:1px}
+.pc-ph .fid{position:absolute;left:50%;bottom:10px;z-index:1;transform:translateX(-50%);padding:2px 8px;background:rgba(0,0,0,.75);font:500 9px var(--mono);letter-spacing:.12em;color:#fff;white-space:nowrap}
+.pc h3{margin-top:12px;font:30px/1 var(--cond);letter-spacing:.03em;text-transform:uppercase}
+.pc-l{margin-top:5px;font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pc .tags{justify-content:center;margin-top:10px}
+.pc-s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border:1px solid var(--line)}
+.pc-s div{padding:7px 2px;font:500 8.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.pc-s div+div{border-left:1px solid var(--line)}
+.pc-s b{display:block;font:24px/1 var(--cond);color:var(--tx);margin-bottom:3px}
+.pc-p{margin-top:12px;font:500 9.5px var(--mono);letter-spacing:.08em;color:var(--mut)}
+.pc-p b{color:var(--tx);font-weight:500}.pc-p i{font-style:normal;margin-left:5px;padding:1px 5px;background:var(--red);color:#fff}
+.pb{display:flex;flex-direction:column;min-width:0}
+.pb-h{display:flex;justify-content:space-between;gap:16px;padding:12px 24px;border-bottom:1px solid var(--line);font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pb-h a:hover{color:var(--red)}
+.pb-t{padding:20px 26px 8px;font:17.5px/1.75 var(--serif)}
+.pb-t p+p,.pb-t p+div,.pb-t div+p{margin-top:14px}
+.pb-t p.lead{padding-left:16px;border-left:3px solid var(--red)}
+.pb-t q{quotes:"«" "»"}
+.roll{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--p2);border:1px solid var(--line);border-left:3px solid var(--tx)}
+.dice{display:flex;gap:4px}
+.dice i{width:30px;height:30px;display:grid;place-items:center;font:20px var(--cond);font-style:normal;background:var(--bg);border:1px solid var(--line2)}
+.dice i.hi{background:var(--red);border-color:var(--red);color:#fff}
+.roll small{display:block;font:500 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.roll b{display:block;font:500 19px/1.2 var(--didone)}
+.roll em{display:block;font:22px/1 var(--cond);font-style:normal;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.roll em.p{color:var(--c-av)}
+.roll .cx{margin-left:auto;max-width:280px;font:italic 14px/1.4 var(--serif);color:var(--mut)}
+.iclk{display:flex;align-items:center;gap:10px;font:500 17px var(--didone)}
+.iclk span{font:500 10px var(--mono);color:var(--mut)}
+.pb-f{margin-top:auto;padding:12px 26px;border-top:1px solid var(--line);font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pb-f::before{content:"⌖";color:var(--red);margin-right:8px}
+.post.nar{grid-template-columns:1fr;border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+.post.nar .pb-h{color:var(--red)}
+.post.nar .pb-t{font:italic 18px/1.7 var(--didone)}
+.recap{padding:18px 22px;margin:26px 0 18px}
+.recap h2{display:flex;align-items:center;gap:12px;font:30px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;margin-bottom:14px}
+.recap h2 span{font:700 9.5px var(--mono);letter-spacing:.14em;padding:3px 7px;background:var(--red);color:#fff}
+.rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rg div{padding:10px 14px;background:var(--p2);border:1px solid var(--line);font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.rg b{display:block;margin-top:4px;font:500 17px var(--didone);letter-spacing:0;text-transform:none;color:var(--tx)}
+.qr{padding:18px 22px 20px}
+.qr-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.qr-h img{width:44px;height:44px;object-fit:cover;filter:grayscale(1);border:1px solid var(--line2)}
+.qr-h p{font:500 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.qr-h h3{font:28px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.qr-h h3 span{color:var(--mut)}
+.qr-h select{margin-left:auto;height:36px;padding:0 10px;font:600 13px var(--cond);letter-spacing:.06em;text-transform:uppercase;background:var(--p2);color:var(--tx);border:1px solid var(--line2)}
+.qr-tb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.qr-tb button{height:30px;padding:0 10px;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);color:var(--mut)}
+.qr-tb button:hover{border-color:var(--tx);color:var(--tx)}
+.qr-tb button.d{border-color:color-mix(in srgb,var(--red) 50%,var(--line2));color:var(--red)}
+.qr textarea{width:100%;min-height:150px;padding:14px 16px;font:16px/1.6 var(--serif);color:var(--tx);background:var(--bg);border:1px solid var(--line2);resize:vertical}
+.qr textarea:focus{outline:none;border-color:var(--red)}
+.qr-f{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+
+/* ---------- scheda ---------- */
+.sc{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0}
+.sc-ph{padding:20px;border-right:1px solid var(--line)}
+.sc-ph .pc-ph{aspect-ratio:3/4}
+.sc-ph p{margin-top:10px;font:500 9.5px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:center}
+.sc-ph p b{color:var(--tx);font-weight:500}
+.sc-m{position:relative;padding:26px 30px 24px}
+.stamps{position:absolute;right:26px;top:22px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.stamp2{padding:4px 12px;border:2px solid var(--red);color:var(--red);font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;transform:rotate(-4deg)}
+.stamp2.g{border-color:var(--c-dm);color:var(--c-dm);transform:rotate(3deg)}
+.sc-m h1{font:500 clamp(46px,5vw,76px)/1 var(--didone);margin:8px 0 8px}
+.redact{display:inline-flex;align-items:center;gap:10px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.redact button{position:relative;padding:2px 10px;font:500 20px var(--didone);letter-spacing:0;text-transform:none;color:var(--tx)}
+.redact button::after{content:"";position:absolute;inset:0;background:var(--tx);transition:transform .35s cubic-bezier(.4,.1,.2,1);transform-origin:right}
+.redact button.on::after{transform:scaleX(0)}
+.sc-m .tags{margin-top:14px}
+.credo{margin-top:16px;font:italic 500 24px/1.35 var(--didone)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.facts div{font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.facts b{display:block;margin-top:4px;font:15.5px/1.4 var(--serif);letter-spacing:0;text-transform:none;color:var(--tx)}
+.meters{display:grid;grid-template-columns:1.4fr 1fr 1.2fr .9fr;gap:12px;margin-top:18px}
+.mt{padding:10px 12px;background:var(--p2);border:1px solid var(--line);font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.mt .bx{display:flex;gap:3px;margin-top:8px}.mt .bx i{flex:1;height:12px;border:1px solid var(--line2)}.mt .bx i.f{background:var(--red);border-color:var(--red)}
+.mt .fm{position:relative;height:6px;margin-top:12px;background:linear-gradient(90deg,var(--red),var(--seg) 50%,var(--c-av))}
+.mt .fm i{position:absolute;top:-5px;width:4px;height:16px;background:var(--tx);transform:translateX(-50%)}
+.mt .fl{display:flex;justify-content:space-between;margin-top:6px;font-size:8.5px}
+.mt.ck{display:flex;align-items:center;gap:10px}
+.snav{position:sticky;top:var(--top);z-index:5;display:flex;gap:4px;margin:16px 0 0;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.snav button{height:32px;padding:0 14px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);border:1px solid transparent}
+.snav button:hover{color:var(--tx);border-color:var(--line2)}
+.sb{margin-top:26px;scroll-margin-top:calc(var(--top) + 64px)}
+.sb>h2{display:flex;align-items:baseline;gap:14px;font:500 34px/1 var(--didone);margin-bottom:14px}
+.sb>h2 span{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.pg2{padding:18px 22px}
+.pgr{display:grid;grid-template-columns:200px minmax(0,1fr) 40px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.pgr span{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pgr .cl{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.pgr .cl i{height:14px;background:var(--seg)}.pgr .cl i.f{background:var(--tx)}
+.pgr b{font:24px/1 var(--cond);text-align:right}
+.pgt{display:flex;justify-content:space-between;margin-top:12px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pgt b{color:var(--red);font-weight:500}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.at{padding:16px 18px;background:var(--p1);border:1px solid var(--line)}
+.at h3{display:flex;justify-content:space-between;align-items:baseline;font:500 24px var(--didone);padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.at h3 span{font:500 9.5px var(--mono);letter-spacing:.1em;color:var(--mut)}
+.at li{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.at li .dt{display:flex;gap:4px}.at li .dt i{width:11px;height:11px;border-radius:50%;border:1px solid var(--line2)}.at li .dt i.f{background:var(--red);border-color:var(--red)}
+.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pwc{padding:16px 18px;background:var(--p1);border:1px solid var(--line)}
+.pwc small{font:500 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.pwc h3{font:500 23px/1.2 var(--didone);margin:4px 0 6px}
+.pwc p{font:15.5px/1.55 var(--serif);color:var(--mut)}
+.pwc dl{margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font:14.5px/1.45 var(--serif)}
+.pwc dt{font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tx);padding-top:3px}
+.pwc dd{color:var(--mut)}
+.eq{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.txt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.txt2 .pwc p{color:var(--tx);font-size:16.5px;line-height:1.7}
+.txt2 .wide{grid-column:1/-1}
+.txt2 .wide p:first-of-type::first-letter{float:left;font:500 56px/.82 var(--didone);color:var(--red);margin:6px 10px 0 0}
+.vp{display:flex;gap:12px;margin-top:12px}
+.vp .sclk{flex:1}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lgr{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:14px;align-items:center;padding:12px 16px;background:var(--p1);border:1px solid var(--line)}
+.lgr b{display:block;font:500 19px var(--didone)}
+.lgr span{font:italic 14.5px/1.4 var(--serif);color:var(--mut)}
+.lgr em{font:26px/1 var(--cond);font-style:normal;text-align:center}
+.lgr em.p{color:var(--c-dm)}.lgr em.m{color:var(--red)}
+.mb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
+.mb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.mb img:first-child{grid-row:span 2;grid-column:span 2}
+
+/* ---------- guida ---------- */
+.gh{text-align:center;padding:10px 0 26px}
+.gh h1{font:400 clamp(56px,6.4vw,104px)/1 var(--didone);letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gh p{max-width:60ch;margin:10px auto 0;font:italic 18px/1.55 var(--serif);color:var(--mut)}
+.chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.chc{position:relative;display:block;padding:14px 16px 14px 70px;min-height:74px;background:var(--p1);border:1px solid var(--line);text-align:left}
+.chc i{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:42px;text-align:center;font:italic 500 30px/1 var(--didone);font-style:italic;color:var(--dim)}
+.chc b{display:block;font:500 17px/1.2 var(--didone)}
+.chc span{display:block;margin-top:3px;font:500 9px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.chc:hover{border-color:var(--line2)}
+.chc.on{border-color:var(--red);background:linear-gradient(90deg,color-mix(in srgb,var(--red) 8%,var(--p1)),var(--p1))}
+.chc.on i{color:var(--red)}
+.gb{display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;align-items:start}
+.toc{position:sticky;top:calc(var(--top) + 20px);padding:16px 18px;background:var(--p1);border:1px solid var(--line)}
+.toc h4{font:500 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.toc .bar2{height:3px;background:var(--seg);margin-bottom:12px}.toc .bar2 i{display:block;height:100%;width:0;background:var(--red)}
+.toc a{display:block;padding:5px 0 5px 10px;border-left:2px solid transparent;font:15px/1.35 var(--serif);color:var(--mut)}
+.toc a:hover{color:var(--tx)}
+.toc a.on{border-color:var(--red);color:var(--tx)}
+.toc hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.toc .cl a{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.art{position:relative;padding:34px 40px 30px;isolation:isolate}
+.art .num{position:absolute;right:30px;top:10px;z-index:-1;font:italic 400 170px/1 var(--didone);color:transparent;-webkit-text-stroke:1px var(--line2)}
+.art h2{font:500 clamp(36px,3.6vw,54px)/1.05 var(--didone)}
+.art .sub{margin-top:8px;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.ab{margin-top:24px;font:17.5px/1.75 var(--serif);max-width:72ch}
+.ab p+p{margin-top:12px}
+.ab h3{margin:28px 0 10px;font:500 26px/1.2 var(--didone);scroll-margin-top:calc(var(--top) + 20px)}
+.ab ul{margin:8px 0 4px}
+.ab li{position:relative;padding:5px 0 5px 22px}
+.ab li::before{content:"";position:absolute;left:4px;top:16px;width:7px;height:7px;background:var(--red)}
+.ab pre{position:relative;margin:12px 0;padding:14px 16px;background:var(--p2);border:1px solid var(--line);font:13.5px/1.7 var(--mono);white-space:pre-wrap}
+.ab pre button{position:absolute;right:8px;top:8px;height:26px;padding:0 9px;font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line2);color:var(--mut);background:var(--p1)}
+.wg{display:grid;gap:8px;margin:14px 0}
+.wg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.wg.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.wg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wg div{padding:12px 14px;background:var(--p1);border:1px solid var(--line);border-top:2px solid var(--wc,var(--line2))}
+.wg b{display:block;font:24px/1 var(--cond);letter-spacing:.02em}
+.wg span{display:block;margin-top:5px;font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.wg p{margin-top:6px;font:14.5px/1.45 var(--serif);color:var(--mut)}
+.wg ul{margin-top:6px}.wg li{padding:3px 0 3px 16px;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.wg li::before{top:10px;left:2px;width:5px;height:5px}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.pn a{display:block;max-width:48%;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pn a b{display:block;margin-top:4px;font:500 21px var(--didone);letter-spacing:0;text-transform:none;color:var(--tx)}
+.pn a:hover b{color:var(--red)}
+.pn a.nx{text-align:right;margin-left:auto}
+
+/* ---------- il pannello del prototipo ---------- */
+.proto{position:fixed;left:16px;bottom:16px;z-index:70;width:236px;background:#0d0d0f;color:#ecebe7;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 50px rgba(0,0,0,.5);font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.proto-h{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;color:#ecebe7}
+.proto-h b{font-weight:700;letter-spacing:.14em}
+.proto-h span{color:#e62429}
+.proto-n{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 10px 10px}
+.proto-n a{padding:8px 8px;border:1px solid rgba(255,255,255,.14);color:#a09e98}
+.proto-n a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.proto-n a.on{background:#e62429;border-color:#e62429;color:#fff}
+.proto-n button{grid-column:1/-1;padding:8px;border:1px solid rgba(255,255,255,.14);color:#ecebe7;text-align:left;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.proto-n button:hover{border-color:rgba(255,255,255,.4)}
+.proto-v{padding:9px 12px;border-top:1px solid rgba(255,255,255,.1);color:#686661;font-size:9.5px}
+.proto-v a{color:#a09e98;margin-left:6px;border-bottom:1px solid #e62429}
+.proto-v a:hover{color:#fff}
+.proto.min .proto-n,.proto.min .proto-v{display:none}
+.proto.min{width:auto}
+body:not([data-view="home"]) .rail{display:none}
+
+@media (max-width:1200px){
+  .zh,.sc,.gb,.post{grid-template-columns:1fr}.zh-r,.sc-ph,.pc{border:0;border-bottom:1px solid var(--line)}
+  .pc{display:grid;grid-template-columns:120px 1fr;gap:14px;text-align:left}.pc .tags{justify-content:flex-start}
+  .row{grid-template-columns:1fr}.row .st{text-align:left}
+  .zsub,.acts,.pw,.txt2,.lg,.rg,.chs{grid-template-columns:1fr 1fr}
+  .meters{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}
+  .toc{position:static}.wg.c4,.wg.c5{grid-template-columns:1fr 1fr}
+  .stamps{position:static;flex-direction:row;margin-bottom:10px}
+}
+@media (max-width:640px){
+  .th2{grid-template-columns:1fr}.th2 .rt{align-items:flex-start}
+  .zsub,.acts,.pw,.txt2,.lg,.rg,.chs,.facts,.meters,.mb{grid-template-columns:1fr}
+  .art{padding:24px 18px}.pb-t{padding:16px}
+  .proto{left:8px;right:8px;bottom:8px;width:auto}
+}
+
+
+/* ---------- versione chiara ---------- */
+html[data-theme="light"]{--bg:#ecebe8;--p1:#f8f7f4;--p2:#f0efea;--p3:#e4e2dd;--bgr:236 235 232;--fgr:18 18 20;
+  --line:rgba(0,0,0,.1);--line2:rgba(0,0,0,.2);--tx:#141416;--mut:#5b5954;--dim:#8b8882;
+  --ink:#f3f2ee;--land:#dddbd5;--land2:#e5e3de;--water:#cdd2d4;--park:#cfd6c9;--seg:#d6d4ce;--tsh:none;
+  --silver:linear-gradient(180deg,#2a2a2e 0,#121214 55%,#55534f 100%);--c-av:#b8811c;--c-x:#6d55e6;--c-dm:#2f8a3f;--c-ind:#6f6c66}
+html[data-theme="light"] .city{opacity:.5;filter:grayscale(1)}
+html[data-theme="light"] .lm .lb text,html[data-theme="light"] .sky .ecg{filter:none}
+html[data-theme="light"] .lat .wrap{color:#e3eee4}
+html[data-theme="light"] .panel,html[data-theme="light"] .tv{box-shadow:0 30px 60px -40px rgba(0,0,0,.28)}
+html[data-theme="light"] .lens-ph{box-shadow:0 0 0 1px rgba(0,0,0,.25),0 24px 50px -16px rgba(0,0,0,.45)}
+html[data-theme="light"] ::-webkit-scrollbar-track{background:#e4e2dd}html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#b9b6b0;border-color:#e4e2dd}
 
 /* ---------- schermi stretti ---------- */
 @media (max-width:1200px){
@@ -408,6 +762,7 @@ footer{margin-top:clamp(40px,7vh,70px);padding:28px 0 40px;border-top:1px solid 
   .fp{grid-template-columns:1fr}.fp>div+div{border-left:0;border-top:1px solid var(--line)}
   .offg{grid-template-columns:repeat(2,minmax(0,1fr))}.oc{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
   .cast{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .na-row{grid-auto-columns:calc((100% - 28px)/3)}.sx3,.sx4{grid-template-columns:1fr 1fr}.seg{position:static;display:inline-flex;margin-top:14px}
   .mapw{grid-template-columns:1fr;height:auto}.mapv{height:520px}.info{border-left:0;border-top:1px solid var(--line)}
   .thr{grid-template-columns:repeat(2,minmax(0,1fr))}.th{border-bottom:1px solid var(--line)}
   .raft{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -419,6 +774,7 @@ footer{margin-top:clamp(40px,7vh,70px);padding:28px 0 40px;border-top:1px solid 
   .wrap{width:calc(100% - 28px)}
   .lead .txt{columns:1}.mast{grid-template-columns:1fr}.mast .l,.mast .r{text-align:center}
   .offg,.cast,.thr,.raft,.tools4{grid-template-columns:1fr 1fr}
+  .na-row{grid-auto-columns:72%}.sx3,.sx4{grid-template-columns:1fr}.na-hd{flex-direction:column;align-items:flex-start}
   .sh .more{position:static;display:inline-block;margin-top:10px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -434,22 +790,23 @@ footer{margin-top:clamp(40px,7vh,70px);padding:28px 0 40px;border-top:1px solid 
 <header class="bar">
   <a class="logo" href="#top"><svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M1 13h9l3-8 5 15 4-12 3 5h20"/></svg><span><b>THE PULSE</b><small>Terra-616 · New York</small></span></a>
   <nav class="nav" aria-label="Navigazione principale">
-    <a href="#top" class="on">Live</a><a href="#mappa">Mappa</a><a href="#minacce">Minacce</a><a href="#cast">Cast</a><a href="#redazione">Manuale</a><a href="#raft">Ricercati</a>
+    <a href="#top" class="on">Live</a><a href="#mappa">Mappa</a><a href="#minacce">Minacce</a><a href="#cast">Cast</a><a href="#/guida">Manuale</a><a href="#raft">Ricercati</a>
   </nav>
   <div class="tools">
     <a class="ib hs" href="#" aria-label="Cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
     <a class="ib" href="#" aria-label="Messaggi, 2 non letti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 6.5h17v11h-17z"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><i></i></a>
     <a class="ib hs" href="#" aria-label="Notifiche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></a>
     <a class="ib hs" href="#" aria-label="Il tuo account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5" stroke-linecap="round"/></svg></a>
-    <a class="as" href="#cast"><img src="https://images.unsplash.com/photo-1619390613210-3199cdfeed28?w=80&q=60&auto=format&fit=crop" alt=""><span><small>Gioca come</small><b>Daredevil</b></span></a>
+    <button class="ib" type="button" data-theme-toggle aria-label="Versione chiara o scura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <a class="as" href="#/scheda"><img src="https://images.unsplash.com/photo-1619390613210-3199cdfeed28?w=80&q=60&auto=format&fit=crop" alt=""><span><small>Gioca come</small><b>Daredevil</b></span></a>
   </div>
 </header>
 
 <nav class="rail" aria-label="Sezioni della pagina">
-  <a href="#top" title="Apertura">◆</a><a href="#redazione" title="Fuori dal gioco">01</a><a href="#cast" title="Il cast">02</a><a href="#mappa" title="La mappa">03</a><a href="#minacce" title="Le minacce">04</a><a href="#raft" title="Il Raft">05</a><a href="#citta" title="In città">06</a>
+  <a href="#top" title="Apertura">◆</a><a href="#cast" title="Il cast">✦</a><a href="#benvenuto" title="Benvenuto">01</a><a href="#schedario" title="Schedario">02</a><a href="#mappa" title="La città">03</a><a href="#minacce" title="Le minacce">04</a><a href="#raft" title="Il Raft">05</a><a href="#citta" title="In città">06</a>
 </nav>
 
-<main>
+<main class="view" id="v-home">
   <!-- apertura -->
   <section class="hero" id="top">
     <div class="stage">
@@ -469,34 +826,45 @@ footer{margin-top:clamp(40px,7vh,70px);padding:28px 0 40px;border-top:1px solid 
       <p class="kick">Terra-616<i></i>New York, oggi<i></i>GDR play by forum</p>
       <h1 class="word">The Pulse<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52H300l22-34 30 70 26-60 18 26H620l16-22 20 44 18-30 14 12H1000"/></svg></h1>
       <p class="tag">Tre notti al buio, e adesso la città vi guarda: eroi, mutanti, stregoni e un dittatore con l'immunità diplomatica. Scegliete un personaggio Marvel e scrivete la sua parte, alla vigilia dell'Era degli Eroi.</p>
-      <div class="cta"><a class="btn p" href="#redazione">Crea la scheda</a><a class="btn" href="#cast">Prenota un volto</a><a class="btn t" href="#redazione">Il manuale</a></div>
+      <div class="cta"><a class="btn p" href="#/scheda">Crea la scheda</a><a class="btn" href="#cast">Prenota un volto</a><a class="btn t" href="#/guida">Il manuale</a></div>
     </div>
   </section>
 
   <!-- il Daily Bugle -->
   <div class="wrap"><article class="panel cm bugle" id="bugle"></article></div>
 
-  <!-- 01 fuori dal gioco -->
-  <section class="sec" id="redazione">
-    <div class="wrap">
-      <header class="sh"><span class="wm">Redazione</span><span class="n">01</span><h2>Prima di uscire</h2><p>Otto porte, e dietro ognuna qualcuno che risponde</p></header>
-      <div class="offg" id="offg"></div>
-    </div>
+  <!-- il cast, come "Nuovi arrivi" su Excelsior -->
+  <section class="sec" id="cast">
+    <div class="wrap"><div class="panel na">
+      <div class="na-hd"><p><span>Il cast</span><b>Chi c'è in città</b></p>
+        <div class="na-ctl"><button class="na-b" type="button" data-d="-1" aria-label="Personaggi precedenti">‹</button><button class="na-b" type="button" data-d="1" aria-label="Personaggi successivi">›</button><a href="#/scheda">Tutte le schede</a></div></div>
+      <div class="na-row" id="castg"></div>
+    </div></div>
   </section>
 
-  <!-- 02 il cast -->
-  <section class="sec" id="cast">
-    <div class="wrap">
-      <header class="sh"><span class="wm">Il cast</span><span class="n">02</span><h2>Chi c'è in città</h2><p>Personaggi canon, un interprete per ruolo</p><a class="more" href="#">Tutte le schede</a></header>
-      <div class="cast" id="castg"></div>
-    </div>
+  <!-- 01 benvenuto: tre sezioni -->
+  <section class="sec" id="benvenuto">
+    <div class="wrap"><div class="panel cm grp">
+      <header class="sh"><span class="wm">Benvenuto</span><span class="n">01</span><h2>Benvenuto</h2><p>Primi passi nella città che guarda</p></header>
+      <div class="sx3" id="sx1"></div>
+    </div></div>
+  </section>
+
+  <!-- 02 schedario: tre sezioni -->
+  <section class="sec" id="schedario">
+    <div class="wrap"><div class="panel cm grp">
+      <header class="sh"><span class="wm">Schedario</span><span class="n">02</span><h2>Schedario</h2><p>Schede, volti e legami</p></header>
+      <div class="sx3" id="sx2"></div>
+    </div></div>
   </section>
 
   <!-- 03 la mappa -->
   <section class="sec" id="mappa">
     <div class="wrap">
-      <header class="sh"><span class="wm">New York</span><span class="n">03</span><h2>Ogni pin è una scena</h2><p>Otto zone di gioco e i luoghi della Marvel</p></header>
-      <div class="panel cm mapw">
+      <header class="sh"><span class="wm">New York</span><span class="n">03</span><h2>La città</h2><p>Otto zone di gioco e i luoghi della Marvel</p>
+        <div class="seg" role="tablist" aria-label="Come vedere le zone"><button class="on" type="button" data-v="map" role="tab" aria-selected="true">Mappa interattiva</button><button type="button" data-v="cards" role="tab" aria-selected="false">Sezioni</button></div></header>
+      <div class="panel cm grp zcards" id="zcards" hidden></div>
+      <div class="panel cm mapw" id="mapw">
         <div class="mapv" id="mapv">
           <div class="mtabs" role="tablist"><button class="on" data-m="all">Tutto</button><button data-m="z">Zone</button><button data-m="l">Luoghi Marvel</button></div>
           <button class="north" id="north" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg>Westchester, 48 km</button>
@@ -535,6 +903,24 @@ footer{margin-top:clamp(40px,7vh,70px);padding:28px 0 40px;border-top:1px solid 
     </div>
   </section>
 </main>
+<!-- le altre pagine del prototipo: le riempie lo script -->
+<main class="view" id="v-sezione" hidden></main>
+<main class="view" id="v-topic" hidden></main>
+<main class="view" id="v-scheda" hidden></main>
+<main class="view" id="v-guida" hidden></main>
+
+<!-- il pannello per sfogliare il prototipo -->
+<div class="proto" id="proto">
+  <button class="proto-h" type="button" aria-expanded="true" aria-controls="protoN"><b>Prototipo v4</b><span>− pagine</span></button>
+  <nav class="proto-n" id="protoN" aria-label="Pagine del prototipo">
+    <a href="#/home" data-v="home">Home</a><a href="#/sezione" data-v="sezione">Sezione</a>
+    <a href="#/topic" data-v="topic">Topic</a><a href="#/scheda" data-v="scheda">Scheda PG</a>
+    <a href="#/guida" data-v="guida">Guida</a><a href="#mappa" data-v="mappa">Mappa</a>
+    <button type="button" data-theme-toggle>☾ Versione chiara</button>
+  </nav>
+  <p class="proto-v">Altre versioni<a href="https://htmlpreview.github.io/?https://github.com/remonplague/The-Pulse/blob/main/prototipo/index.html" target="_blank" rel="noopener">v1</a><a href="https://htmlpreview.github.io/?https://github.com/remonplague/The-Pulse/blob/fbc2075/prototipo/v2.html" target="_blank" rel="noopener">v2</a><a href="https://htmlpreview.github.io/?https://github.com/remonplague/The-Pulse/blob/50c12ff/prototipo/v3.html" target="_blank" rel="noopener">v3</a></p>
+</div>
+
 
 <!-- 06 strumenti e crediti -->
 <footer id="citta">
@@ -813,12 +1199,20 @@ const LM = {
   ms: { x: 1318, w: 72, h: 74, name: "SANCTUM SANCTORUM" },
   dm: { x: 1404, w: 100, h: 94, name: "AMBASCIATA DI LATVERIA" }
 };
+/* palazzi secondari: solo un'etichetta al passaggio, portano alla zona sulla mappa */
+const LM2 = [
+  { x: 426, w: 60, h: 48, n: "NELSON & MURDOCK", z: "hellskitchen", k: "office" },
+  { x: 500, w: 42, h: 30, n: "JOSIE'S", z: "hellskitchen", k: "bar" },
+  { x: 966, w: 76, h: 58, n: "HELLFIRE CLUB", z: "harlem", k: "club" },
+  { x: 1148, w: 92, h: 40, n: "F.E.A.S.T.", z: "queens", k: "feast" },
+  { x: 1514, w: 58, h: 214, n: "FISK TOWER", z: "hellskitchen", k: "fisk" }
+];
 /* zone dello skyline sotto i testi ai lati della lente: solo palazzi bassi */
 const LOW = [[400, 620], [940, 1300]];
 function skySVG() {
   const W = 1600, H = 260, G = 250;
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const occupied = Object.values(LM).map(l => [l.x - 6, l.x + l.w + 6]);
+  const occupied = Object.values(LM).concat(LM2).map(l => [l.x - 6, l.x + l.w + 6]);
   const free = (a, b) => !occupied.some(([p, q]) => b > p && a < q);
   const block = (x, w, h, crown) => {
     let d = `M${x} ${G}V${G - h}`;
@@ -861,10 +1255,25 @@ function skySVG() {
     `<path class="lit" d="M${d.x + d.w / 2} ${G - d.h - 18}h18l-4 6 4 6h-18z"/>`);
   lms += lmk("x", `<path class="b" d="M${xx.x} ${G}V${G - xx.h + 26}h${xx.w}V${G}z"/><path class="b" d="M${xx.x + xx.w / 2 - 18} ${G - xx.h + 26}a18 18 0 0 1 36 0"/><path class="b" d="M${xx.x + 8} ${G - xx.h + 26}v-10h12v10M${xx.x + xx.w - 20} ${G - xx.h + 26}v-10h12v10"/>`,
     `<path class="lit" d="M${xx.x + xx.w / 2 - 14} ${G - xx.h + 26}a14 14 0 0 1 28 0z"/>`);
+  /* i palazzi secondari */
+  const sec = LM2.map(p => {
+    const top = G - p.h, cx = p.x + p.w / 2, X = p.x, W2 = p.w;
+    let body = `<path class="b" d="M${X} ${G}V${top}h${W2}V${G}z"/>`;
+    if (p.k === "office") body += `<path class="s" d="M${X + 6} ${top + 10}h${W2 - 12}M${X + 6} ${top + 22}h${W2 - 12}M${X + 6} ${top + 34}h${W2 - 12}"/>`;
+    if (p.k === "bar") body += `<rect class="neon" x="${X + 8}" y="${top + 6}" width="${W2 - 16}" height="5"/><path class="s" d="M${X + 14} ${G}v-12h14v12"/>`;
+    if (p.k === "club") body += `<path class="b" d="M${X - 3} ${top}h${W2 + 6}l-4 -6H${X + 1}z"/>` + [0, 1, 2].map(i => `<path class="s" d="M${X + 10 + i * 22} ${top + 40}v-16a6 6 0 0 1 12 0v16"/>`).join("");
+    if (p.k === "feast") body += `<path class="s" d="M${X + 8} ${top + 8}h${W2 - 16}v8H${X + 8}z"/><path class="s" d="M${X + 34} ${G}v-14h24v14"/>`;
+    if (p.k === "fisk") body = `<path class="b" d="M${X} ${G}V${top}h${W2}V${G}z" style="fill:#050505"/><path class="s" d="M${X + 4} ${top + 8}h${W2 - 8}M${X + 4} ${top + 14}h${W2 - 8}M${X + W2 / 2} ${top}v-14"/>`;
+    const right = p.x > 1400;
+    return `<g class="lm2" data-z="${p.z}" tabindex="0" role="button" aria-label="${esc(p.n)}">${body}
+      <g class="lb"><line x1="${cx}" y1="${top - 6}" x2="${cx}" y2="${top - 26}"/><text x="${right ? p.x + p.w : cx}" y="${top - 32}" text-anchor="${right ? "end" : "middle"}">${esc(p.n)}</text></g>
+      <rect x="${p.x - 4}" y="${top - 40}" width="${p.w + 8}" height="${p.h + 40}" fill="transparent"/></g>`;
+  }).join("");
+  lms = sec + lms;
   /* la linea del battito lungo la strada */
   const ecg = `M0 ${G - 2}H${b.x + 10}l8 -14 10 26 9 -22 7 10H${a.x - 30}l6 -10 8 18 6 -12 5 4H${W}`;
   return `<svg viewBox="0 0 ${W} ${H + 14}" preserveAspectRatio="xMidYMax slice" aria-hidden="false">
-    <defs><pattern id="win" width="7" height="9" patternUnits="userSpaceOnUse"><rect width="7" height="9" fill="#0b0b0c"/><rect x="2" y="3" width="2" height="2" fill="rgba(255,255,255,.16)"/></pattern></defs>
+    <defs><pattern id="win" width="7" height="9" patternUnits="userSpaceOnUse"><rect width="7" height="9" style="fill:var(--ink)"/><rect x="2" y="3" width="2" height="2" style="fill:rgb(var(--fgr) / .16)"/></pattern></defs>
     <g class="far">${far}</g><g class="near">${near}</g>${lms}
     <path class="ground" d="M0 ${G}H${W}"/><path class="ecg" d="${ecg}"/>
     <text class="sign" x="${xx.x}" y="${G + 12}">← WESTCHESTER 48 KM</text>
@@ -921,44 +1330,45 @@ $("status").innerHTML = `<p><span class="k">● In diretta</span> · <b data-ny>
     <div class="lead"><p class="lab2">In prima pagina</p><h3>Il cielo di New York è pieno di gente che vola, e nessuno sa come si chiama</h3><p class="by">di J. Jonah Jameson · Manhattan</p>
       <div class="txt"><p>Prima erano voci, poi fotografie sfocate. Adesso nessuno può più fingere: c'è un uomo in rosso che salta tra i tetti di Hell's Kitchen, una donna che diventa invisibile al trentacinquesimo piano del Baxter Building, una scuola per giovani dotati a Westchester e un monarca straniero che offre robot al Comune.</p>
       <p>Per tre notti la città è rimasta al buio. Dal 1° gennaio l'Ordinanza 77 vuole i loro nomi. Su The Pulse interpretate i personaggi canon che amate e decidete da che parte stare.</p></div>
-      <p class="ln"><a href="#redazione">Crea la scheda</a><a href="#cast">Prenota un volto</a><a href="#">La trama</a></p></div>
+      <p class="ln"><a href="#/scheda">Crea la scheda</a><a href="#cast">Prenota un volto</a><a href="#/guida">Il manuale</a></p></div>
     <div class="news"><p class="lab2">Dalla redazione</p>${NEWS.map(x => `<a href="${FORUM}/?f=65110563"><time>${x[0]}<small>DIC</small></time><span><b>${esc(x[1])}</b><span>${esc(x[2])}</span></span></a>`).join("")}</div>
     <div class="act"><p class="lab2">Ultime attività</p>${ACT.map(x => `<a href="#"><img src="${U(x[0], 100)}" alt="" loading="lazy"><span><b>${esc(x[1])}</b><span>${esc(x[2])}</span></span><em>${x[3]}</em></a>`).join("")}
       <div class="poll"><h4>Eroe o minaccia? <span>48.211 voti</span></h4>${POLL.slice(0, 4).map(p => `<div class="pr"><span>${esc(p[0])}</span><i style="--v:${p[1]}%"></i><em>${p[1]}%</em></div>`).join("")}</div></div>
   </div>`;
 })();
 
-/* ---------- 01 fuori dal gioco ---------- */
-const OFF = [
-  [65110563, "Redazione", "Comunicati, novità e i turni di città del lunedì.", "1503694978374-8a2fa686963a", "Staff", "#e62429", [[65112873, "Alleanze"]], "Partnership: come chiederla"],
-  [65110564, "Ingresso", "Appena arrivati a New York? Presentatevi qui.", "1508619209906-bfca41e2286e", "Benvenuti", "#ecebe7", [], "Scheda di presentazione"],
-  [65110565, "Il Manuale", "Ambientazione, regolamento e il sistema Doppia Vita.", "1728506972831-193841eb2961", "Da leggere", "#ecebe7", [], "Capitolo 4: le azioni", "/?pag=manuale", "tome"],
-  [65112874, "Registro", "Le schede: in revisione, approvate, risorse.", "1631816285219-c6af3851e360", "Fascicoli", "#ecebe7", [[65112875, "Approvate"], [65112876, "In revisione"], [65112879, "Risorse"]], "Richiesta: guanti con artigli"],
-  [65112877, "Personaggi occupati", "I canon già presi e i prestavolto in uso.", "1631521835033-612c70a7b794", "Canon", "#ecebe7", [], "Volti e canon occupati"],
-  [65112878, "Cercasi legami", "Alleati, nemici, amori e vecchi debiti.", "1710161975417-ca90369729a0", "Legami", "#ecebe7", [], "Cercasi: Foggy Nelson"],
-  [65123672, "Off Topic", "Fuori dal personaggio, davanti a un caffè.", "1654789612440-2116d2c72951", "Off topic", "#ecebe7", [[65123673, "Giochi e contest"]], "Contest: la prima pagina del Bugle"],
-  [65123674, "Archivio", "Le scene e i casi conclusi, in ordine di data.", "1634571768025-2494f42f5dfa", "Archivio", "#ecebe7", [], "Caso 000: la notte del Blackout"]
-];
-$("offg").innerHTML = OFF.map((o, i) => `<div class="oc${o[9] ? " " + o[9] : ""}">
-  <a class="ph" href="${FORUM}${o[8] || "/?f=" + o[0]}"><img src="${U(o[3], 600)}" alt="" loading="lazy"><span class="no">0${i + 1}</span><span class="tg chip" style="--cc:${o[5]}">${esc(o[4])}</span></a>
-  <div class="bd"><a href="${FORUM}${o[8] || "/?f=" + o[0]}"><h3>${esc(o[1])}</h3></a><p>${esc(o[2])}</p>
-    ${o[6].length ? `<div class="subs">${o[6].map(s => `<a href="${FORUM}/?f=${s[0]}">${esc(s[1])}</a>`).join("")}</div>` : ""}
-    <p class="ft">Ultimo messaggio<b>${esc(o[7])}</b></p></div></div>`).join("");
-
-/* ---------- 02 il cast ---------- */
+/* ---------- il cast, come "Nuovi arrivi" ---------- */
 const CAST = [
-  ["1619390613210-3199cdfeed28", "Matt Murdock", "Daredevil", "df", 3, "", "Livello Città"],
-  ["1605895773434-3579e181bc3e", "Felicia Hardy", "Gatta Nera", "ind", 3, "", "Livello Città"],
-  ["1642271040896-1c0ad5ecf785", "Carol Danvers", "Capitan Marvel", "av", 0, "Ruolo libero", "Livello Mondo"],
-  ["1631521835033-612c70a7b794", "Susan Storm", "La Donna Invisibile", "ff", 0, "Ruolo libero", "Livello Cosmo"],
-  ["1607459731846-449736ccc4f5", "Kitty Pryde", "Shadowcat", "x", 0, "Ruolo libero", "Livello Nazione"],
-  ["1637059880830-59a90102de77", "Stephen Strange", "Stregone Supremo", "ms", 0, "Ruolo libero", "Livello Cosmo"]
+  ["1619390613210-3199cdfeed28", "Matt Murdock", "Daredevil", "df", "Livello Città", ""],
+  ["1605895773434-3579e181bc3e", "Felicia Hardy", "Gatta Nera", "ind", "Livello Città", ""],
+  ["1642271040896-1c0ad5ecf785", "Carol Danvers", "Capitan Marvel", "av", "Livello Mondo", "Ruolo libero"],
+  ["1631521835033-612c70a7b794", "Susan Storm", "La Donna Invisibile", "ff", "Livello Cosmo", "Ruolo libero"],
+  ["1607459731846-449736ccc4f5", "Kitty Pryde", "Shadowcat", "x", "Livello Nazione", "Ruolo libero"],
+  ["1637059880830-59a90102de77", "Stephen Strange", "Stregone Supremo", "ms", "Livello Cosmo", "Ruolo libero"],
+  ["1756443110105-3badce171bcc", "Victor von Doom", "Dottor Destino", "dm", "Livello Mondo", "Lo muove la regia"]
 ];
-$("castg").innerHTML = CAST.map((c, i) => `<a class="cc${c[5] ? " free" : ""}" href="#" style="--cc:${FAC[c[3]].c}">
+$("castg").innerHTML = CAST.map((c, i) => `<a class="cc${c[5] ? " free" : ""}" href="#/scheda" style="--cc:${FAC[c[3]].c}">
   <img src="${U(c[0], 500)}" alt="" loading="lazy">
-  <div class="top"><span>N° 0${i + 1}<em>${esc(c[6])}</em></span>${chip(c[3])}</div>
+  <div class="top"><span>N° ${String(i + 1).padStart(2, "0")}<em>${esc(c[4])}</em></span>${chip(c[3])}</div>
   ${c[5] ? `<span class="free">${esc(c[5])}</span>` : ""}
-  <div class="bt">${c[4] ? `<span class="stars">${"★".repeat(c[4])}</span>` : ""}<b>${esc(c[1])}</b><small>${esc(c[2])}</small></div><i class="line"></i></a>`).join("");
+  <div class="bt"><b>${esc(c[1])}</b><small>${esc(c[2])}</small></div></a>`).join("");
+document.querySelectorAll(".na-b").forEach(b => b.addEventListener("click", () => { const r = $("castg"); r.scrollBy({ left: +b.dataset.d * r.clientWidth * .6, behavior: "smooth" }); }));
+
+/* ---------- 01 benvenuto e 02 schedario: tre sezioni ciascuno ---------- */
+const SX = n => n.map((o, i) => `<div class="sx">
+  <a class="sx-ph" href="${FORUM}${o.url || "/?f=" + o.f}"><img src="${U(o.img, 700)}" alt="" loading="lazy"><span>0${i + 1}</span></a>
+  <div class="sx-last">${o.last ? `<img src="${U(o.last[0], 90)}" alt="" loading="lazy"><p><b>${esc(o.last[1])}</b><span>${esc(o.last[2])}</span><span>Scritto da <em>${esc(o.last[3])}</em></span></p>` : `<p class="none">Nessun messaggio, per ora.</p>`}</div>
+  <div class="sx-box"><a href="${FORUM}${o.url || "/?f=" + o.f}"><h3>${esc(o.n)}</h3></a><p>${esc(o.d)}</p>${o.subs ? `<div class="subs">${o.subs.map(x => `<a href="${FORUM}/?f=${x[0]}">${esc(x[1])}</a>`).join("")}</div>` : ""}</div></div>`).join("");
+$("sx1").innerHTML = SX([
+  { f: 65110563, n: "Redazione", d: "Comunicati dello staff, novità e i turni di città del lunedì.", img: "1503694978374-8a2fa686963a", last: ["1619390613210-3199cdfeed28", "Turno di città del lunedì", "16/12/2026, 09:02", "Skylark"], subs: [[65112873, "Alleanze"], [65123674, "Archivio"]] },
+  { f: 65110564, n: "Ingresso", d: "Appena arrivati a New York? Presentatevi alla community.", img: "1508619209906-bfca41e2286e", last: ["1605895773434-3579e181bc3e", "Ciao a tutti, sono la gatta", "15/12/2026, 22:40", "Lince"] },
+  { f: 65123672, n: "Off Topic", d: "Fuori dal personaggio, davanti a un caffè. Giochi e contest compresi.", img: "1654789612440-2116d2c72951", last: ["1637059880830-59a90102de77", "Contest: la prima pagina del Bugle", "16/12/2026, 18:11", "Corvo"], subs: [[65123673, "Giochi e contest"]] }
+]);
+$("sx2").innerHTML = SX([
+  { f: 65112874, n: "Registro", d: "Le schede: in revisione, approvate, e le risorse dei personaggi.", img: "1631816285219-c6af3851e360", last: ["1605895773434-3579e181bc3e", "Black Cat", "16/12/2026, 17:20", "Skylark"], subs: [[65112875, "Approvate"], [65112876, "In revisione"], [65112879, "Risorse e tecnologia"]] },
+  { f: 65112877, n: "Volti e canon", d: "I personaggi già presi e i prestavolto in uso, da prenotare qui.", img: "1631521835033-612c70a7b794", last: ["1642271040896-1c0ad5ecf785", "Prenotazione: Carol Danvers", "14/12/2026, 11:05", "Nova"] },
+  { f: 65112878, n: "Cercasi legami", d: "Alleati, nemici, amori e vecchi debiti da trovare.", img: "1710161975417-ca90369729a0", last: ["1619390613210-3199cdfeed28", "Cercasi: Foggy Nelson", "16/12/2026, 08:44", "Skylark"] }
+]);
 
 /* ---------- 03 la mappa ---------- */
 const LMK = [
@@ -970,7 +1380,7 @@ const LMK = [
   ["pulse", "Il Raft", "raft", [0, 0], "East River", "Il carcere per detenuti potenziati. Durante il Blackout le celle si sono aperte da sole.", "1565475513174-ee28acb883ef"]
 ];
 (function () {
-  const L = MAP.land, LVC = ["", "#ecebe7", "#e3ae4a", "#ff7a22", "#e62429", "#a08cff"];
+  const L = MAP.land, LVC = ["", "var(--tx)", "#e3ae4a", "#ff7a22", "#e62429", "#a08cff"];
   let s = `<svg viewBox="-5 120 1010 730" preserveAspectRatio="xMidYMid slice"><defs>`;
   for (const k in L) s += `<clipPath id="cl-${k}"><path d="${L[k]}"/></clipPath>`;
   s += `</defs><rect class="wat" x="0" y="0" width="1000" height="1000"/>`;
@@ -992,7 +1402,7 @@ const LMK = [
   s += `</svg>`;
   $("mapv").insertAdjacentHTML("beforeend", s);
   const info = $("info"), lvl = n => `<span class="lvl">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "f" : ""}"></i>`).join("")}</span>`;
-  const PAL = ["#ecebe7", "#e3ae4a", "#e62429", "#4a4a52"];
+  const PAL = ["var(--tx)", "#e3ae4a", "#e62429", "var(--dim)"];
   const zone = id => {
     const z = ZONES.find(q => q.id === id);
     info.style.setProperty("--ic", "transparent");
@@ -1016,7 +1426,46 @@ const LMK = [
   }));
   $("north").addEventListener("click", () => { sel(null); info.style.setProperty("--ic", FAC.x.hex);
     info.innerHTML = `<div class="ph"><img src="${U(LENS.x.img, 700)}" alt=""><span>Salem Center, Westchester</span></div><div class="in"><p class="k">${esc(FAC.x.n)}</p><h3>Istituto Xavier</h3><p>Fuori mappa, a nord: un'ora di treno da Grand Central. Le scene lì si aprono nella sezione Stati Uniti.</p></div><a class="btn go" href="${FORUM}/?f=65123665">Vai a Stati Uniti</a>`; });
+  window.pickZone = id => { sel(document.querySelector(`#mapv .pin[data-z="${id}"]`)); zone(id); };
   zone("midtown"); sel(document.querySelector('#mapv .pin[data-z="midtown"]'));
+})();
+
+/* la città: interruttore tra mappa e sezioni a riquadri */
+(function () {
+  const SHORT = { midtown: "Insegne accese, telecamere ovunque, la Torre e il Baxter Building.", hellskitchen: "Vicoli, tetti bagnati e un quartiere che Fisk vuole comprare.", village: "Bleecker Street, caffè d'artisti e una porta del Sanctum.", harlem: "Musica, chiese, tetti e una lunga memoria.",
+    brooklyn: "Ponti, cantieri navali e chi è rimasto al buio più a lungo.", queens: "Forest Hills, Astoria e la linea 7 sopraelevata.", bronx: "Hunts Point, le sottostazioni e il traghetto per Staten Island.", isole: "Il Raft, Liberty Island e le acque intorno a Manhattan." };
+  const WHO = ["1619390613210-3199cdfeed28", "1605895773434-3579e181bc3e", "1637059880830-59a90102de77", "1642271040896-1c0ad5ecf785"];
+  const zc = (id, big, i) => { const z = ZONES.find(q => q.id === id), sc = (z.scenes || [])[0];
+    return { f: FID[id], n: z.short === "Midtown" ? "Midtown e Times Square" : z.name, d: SHORT[id], img: z.img, big, lv: z.lv,
+      last: sc ? [WHO[i % 4], sc[0], `${sc[4]} · livello ${sc[1]}`, ["Skylark", "Lince", "Corvo", "Nova"][i % 4]] : null }; };
+  const card = (o, i) => `<div class="sx${o.big ? " big" : ""}">
+    <a class="sx-ph" href="${FORUM}/?f=${o.f}"><img src="${U(o.img, o.big ? 1400 : 700)}" alt="" loading="lazy"><span>${String(i).padStart(2, "0")}</span></a>
+    <div class="sx-last">${o.last ? `<img src="${U(o.last[0], 90)}" alt="" loading="lazy"><p><b>${esc(o.last[1])}</b><span>${esc(o.last[2])}</span><span>Scritto da <em>${esc(o.last[3])}</em></span></p>` : `<p class="none">Nessun messaggio, per ora.</p>`}</div>
+    <div class="sx-box"><a href="${FORUM}/?f=${o.f}"><h3>${esc(o.n)}</h3></a><p>${o.lv ? `<span class="lvx">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= o.lv ? "f" : ""}"></i>`).join("")}</span>` : ""}${esc(o.d)}</p>${o.subs ? `<div class="subs">${o.subs.map(x => `<a href="${FORUM}/?f=${x[0]}">${esc(x[1])}</a>`).join("")}</div>` : ""}</div></div>`;
+  const man = [zc("midtown", true, 0), zc("hellskitchen", false, 1), zc("village", false, 2), zc("harlem", false, 3)];
+  const oth = [zc("brooklyn", false, 0), zc("queens", false, 1), zc("bronx", false, 2), zc("isole", false, 3)];
+  const out = [
+    { f: 65123652, n: "Allerte", d: "Casi ufficiali con narratore, dal livello Strada al Cosmo.", img: "1740872233154-b88852f89eda", subs: [[65123652, "Strada"], [65123653, "Città"], [65123654, "Nazione"], [65123655, "Mondo"], [65123656, "Cosmo"]] },
+    { f: 65123648, n: "Basi", d: "Torri, covi, laboratori e la vita privata.", img: "1788820194578-6391ad798609", subs: [[65123648, "Torri e covi"], [65123649, "Vita privata"], [65123650, "Laboratori"]] },
+    { f: 65123665, n: "Oltre New York", d: "Stati Uniti, Westchester, il resto del mondo, fuori dal pianeta.", img: "1451187580459-43490279c0fa", subs: [[65123665, "Stati Uniti"], [65123666, "Il mondo"], [65123667, "Fuori dal pianeta"]] },
+    { f: 65123668, n: "Multiverso", d: "Universi alternativi, What If, flashback e crossover.", img: "1777047023436-35b85bc0412f", subs: [[65123668, "Universi alternativi"], [65123669, "What If"], [65123670, "Flashback"]] }
+  ];
+  let n = 1;
+  $("zcards").innerHTML = `<div class="zg"><p class="zg-h">Manhattan</p><div class="sx3">${man.map(o => card(o, n++)).join("")}</div></div>
+    <div class="zg"><p class="zg-h">Gli altri distretti</p><div class="sx4">${oth.map(o => card(o, n++)).join("")}</div></div>
+    <div class="zg"><p class="zg-h">Oltre la mappa</p><div class="sx4">${out.map(o => card(o, n++)).join("")}</div></div>`;
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    const m = b.dataset.v === "map";
+    document.querySelectorAll(".seg button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+    $("mapw").hidden = !m; $("zcards").hidden = m;
+  }));
+  /* i palazzi secondari dello skyline aprono la loro zona sulla mappa */
+  document.querySelectorAll(".sky .lm2").forEach(g => {
+    const go = () => { document.querySelector('.seg button[data-v="map"]').click(); window.pickZone(g.dataset.z); $("mappa").scrollIntoView({ behavior: "smooth" }); };
+    g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  });
+  /* l'indice laterale compare dopo l'apertura */
+  new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle("hero-in", e.isIntersecting)), { threshold: .35 }).observe($("top"));
 })();
 
 /* ---------- 04 le minacce ---------- */
@@ -1072,7 +1521,7 @@ $("raftg").innerHTML = RAFT.map((r, i) => `<div class="wp${r[2] ? "" : " got"}">
 
 /* ---------- indice laterale e menu: segue la sezione visibile ---------- */
 (function () {
-  const ids = ["top", "redazione", "cast", "mappa", "minacce", "raft", "citta"];
+  const ids = ["top", "cast", "benvenuto", "schedario", "mappa", "minacce", "raft", "citta"];
   const rail = [...document.querySelectorAll(".rail a")], nav = [...document.querySelectorAll(".nav a")];
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; const id = e.target.id;
@@ -1081,6 +1530,257 @@ $("raftg").innerHTML = RAFT.map((r, i) => `<div class="wp${r[2] ? "" : " got"}">
   }), { rootMargin: "-45% 0px -50% 0px" });
   ids.forEach(id => $(id) && io.observe($(id)));
 })();
+/* ================= le altre pagine ================= */
+const BOOK = [{"t": "Benvenuti a The Pulse", "s": "Capitolo I · Che cos’è questo gioco", "b": "#capitolo\nThe Pulse è un gioco di ruolo play by forum ambientato a New York, oggi. Si giocano solo personaggi canon dell’universo Marvel: eroi, antieroi, cattivi e comprimari. La città è appena uscita dal Blackout di ottobre, tre notti senza corrente in cui gli Avengers non c’erano e la strada si è difesa da sola. Adesso tutti guardano: il Daily Bugle, l’Unità 77, i vicini di casa con il telefono in mano.\n\n[b]Il tono[/b]\nStreet level, fotografico, adulto senza essere cupo. Le storie partono dai quartieri e dalle vite private: un affitto da pagare, un segreto da proteggere, un nemico che compra il palazzo dove abiti. Le minacce cosmiche esistono, ma arrivano dall’alto e costano care.\n- [b]Solo canon[/b]: niente personaggi originali. Se un canon è già preso, si sceglie un altro canon.\n- [b]Timeline libera[/b]: nessun evento dei fumetti o dei film è obbligatorio. Il passato del personaggio è quello canon, nella versione che scegli.\n- [b]Fotografico[/b]: i prestavolto sono fotografie, a scelta del giocatore. Niente disegni.\n\n[b]Il tempo[/b]\nLa data di gioco è la data reale: se sul forum è martedì 15 dicembre 2026, anche a New York lo è. In prima pagina ci sono l’ora e il meteo veri di Manhattan, e il conto alla rovescia per l’Ordinanza 77.\n\n[b]Come si gioca[/b]\n- [b]Leggi il Manuale[/b]: otto capitoli brevi, più il compendio.\n- [b]Prenota il personaggio[/b] in Personaggi occupati: il canon e il prestavolto.\n- [b]Consegna il fascicolo[/b] in Schede in revisione, copiando il modello del capitolo IV.\n- [b]Entra in una zona[/b]: ogni pin della mappa è una sezione. Si apre una scena, si invita chi si vuole, si gioca.\n- [b]Le Allerte[/b] sono i casi ufficiali con un narratore, divisi per livello di minaccia.\n\n> Il forum è chiuso agli ospiti: per leggere serve un account ForumFree."}, {"t": "New York, oggi", "s": "Capitolo II · Il Blackout, l’Ordinanza 77, la mappa", "b": "#capitolo\nDalla mezzanotte del 17 ottobre 2026, per settantadue ore, New York è rimasta senza corrente: cinque distretti, otto milioni di persone, metropolitana ferma, telefoni muti. La causa ufficiale è un guasto a cascata nella rete Con Ed. Nessuno ci crede.\n\n[b]Le tre notti[/b]\n- [b]Gli Avengers non c’erano[/b]: fuori dal pianeta per una missione di cui ancora non si può parlare. Sono rientrati il quarto giorno, a luci già riaccese.\n- [b]La città si è difesa da sola[/b]: vigilanti, mutanti, mistici, ragazzini con una maschera fatta in casa. Undici morti, più di quattrocento feriti.\n- [b]Il Raft si è aperto[/b]: le porte del carcere per detenuti potenziati si sono sbloccate da sole. Dodici evasi; tre ripresi, nove ancora liberi.\n- [b]The Pulse è nato[/b]: l’app del Daily Bugle per segnalare gli avvistamenti in tempo reale. Due milioni di download in tre giorni. È l’interfaccia di questo forum.\n\n[b]L’Ordinanza 77[/b]\nIl 2 dicembre il Consiglio comunale ha approvato l’Ordinanza 77. Dal 1° gennaio 2027 chi usa poteri o opera in costume dentro la città deve registrarsi presso l’Unità 77, il reparto misto NYPD e Damage Control: nome vero, recapito, elenco delle capacità.\n- [b]Chi si registra[/b] ha copertura legale e un numero da chiamare. In cambio, l’Unità 77 sa dove trovarlo.\n- [b]Chi non si registra[/b], dal 1° gennaio, commette un reato.\n- [b]Il Bugle[/b] ha promesso di pubblicare ogni giorno in prima pagina il nome di chi non si registra. Jameson dice di averne già trenta.\n- [b]Wilson Fisk[/b], tornato in pubblico come filantropo con la Fisk Renewal, ha finanziato la campagna e la ricostruzione. Soprattutto a Hell’s Kitchen.\n\n[b]La mappa[/b]\nIl forum è la città: ogni sezione di gioco è un luogo. Le zone di Manhattan e degli altri distretti stanno sulla mappa in prima pagina; le Allerte sono i casi ufficiali; Oltre New York e il Multiverso sono per le storie lontane.\n{{mappa}}\n\n[b]Le minacce aperte[/b]\nLa Bacheca delle Allerte raccoglie gli orologi di città: il Rinascimento di Fisk a Hell’s Kitchen, le campane della Mano a Chinatown, una sostanza nera nella linea 7, teste dell’Hydra dentro l’Unità 77. Avanzano ogni lunedì. Si fermano giocando."}, {"t": "Regolamento", "s": "Capitolo III · Le regole della community", "b": "#capitolo\nPoche regole, uguali per tutti. Lo staff le applica con buon senso e risponde in Redazione.\n\n[b]Account e personaggi[/b]\n- [b]Un account per persona[/b], con il nome che preferisci. I personaggi si scelgono entrando nelle sezioni: “Con chi entri?”.\n- [b]Fino a otto personaggi[/b] per giocatore, purché li giochi. Dopo 30 giorni senza post un canon torna disponibile, salvo assenze segnalate in Redazione.\n- [b]Solo canon Marvel[/b]: un personaggio per canon. Se due giocatori vogliono lo stesso, vale la prenotazione più vecchia.\n- [b]Prestavolto[/b]: fotografie di persone reali adulte, mai di minorenni. Un volto, un personaggio.\n\n[b]Scrivere[/b]\n- [b]Terza persona, al passato o al presente[/b], come preferisce la scena. Niente lunghezza minima, ma ogni post deve dare agli altri qualcosa a cui rispondere.\n- [b]72 ore per rispondere[/b] nelle scene con un ordine di turno. Dopo, il narratore o chi ha aperto la scena può saltare il turno.\n- [b]Niente power playing[/b]: non decidi cosa fanno, pensano o subiscono i personaggi degli altri. Le conseguenze le stabilisce il tiro, o il narratore.\n- [b]Contenuti[/b]: violenza e temi adulti sì, se servono alla storia. Niente sessualità esplicita, niente contenuti che coinvolgono minori, niente odio reale.\n\n[b]La community[/b]\n- [b]Fuori dal gioco[/b] si è gentili. Le discussioni accese restano sulle idee, non sulle persone.\n- [b]Lo staff[/b] modera, approva i fascicoli, muove gli orologi di città ogni lunedì e narra le Allerte.\n- [b]Segnalazioni[/b]: un messaggio privato allo staff. Niente discussioni pubbliche sui provvedimenti.\n\n> Marvel e i suoi personaggi appartengono ai rispettivi proprietari. Questo è un gioco amatoriale e non ufficiale."}, {"t": "Creare un personaggio", "s": "Capitolo IV · Il fascicolo, passo per passo", "b": "#capitolo\nIl fascicolo è la scheda del personaggio. Il forum la legge da sola e la impagina con il fotogramma, il timbro dell’Ordinanza, la Power Grid e le azioni: basta scrivere ogni campo sulla sua riga, nella forma “Campo: valore”, e le sezioni lunghe con il titolo in grassetto.\n\n[b]1. Chi è[/b]\nNome in codice, vero nome, età, zona di New York, vita civile. Il vero nome resta coperto da una barra nera: chi legge può scoprirlo con un clic, i personaggi no.\n\n[b]2. L’archetipo[/b]\nL’archetipo è il modo in cui il personaggio risolve i problemi. Dà tre punti azione già assegnati e una lista di abilità speciali: se ne sceglie una alla creazione.\n{{archetipi}}\n\n[b]3. La Power Grid[/b]\nSei voci da 1 a 7, come la Power Grid ufficiale Marvel: per i canon si parte dai valori ufficiali. Il totale decide il Livello.\n{{griglia}}\n- [b]Strada[/b]: 6–17\n- [b]Città[/b]: 18–23\n- [b]Nazione[/b]: 24–29\n- [b]Mondo[/b]: 30–35\n- [b]Cosmo[/b]: 36 o più\n\n[b]4. Le azioni[/b]\nUndici punti in tutto: tre dall’archetipo, otto a scelta. Massimo tre per azione alla creazione.\n{{azioni}}\n\n[b]5. Poteri, limite, credo[/b]\nDa uno a tre poteri, scritti nella sezione Poteri con il nome, cosa fanno, l’uso al massimo e il limite. Il credo è la frase che il personaggio mette alla prova: quando lo fa, segna esperienza.\n\n[b]6. Vita privata e legami[/b]\nAlmeno tre legami civili (da −3 a +3) e un orologio di vita privata. Negli orologi si usa la forma [orologio 3/6 Nome]: il forum lo disegna.\n\n[b]Il modello[/b]\nCopia il modello, compilalo e apri una discussione in Schede in revisione con il nome in codice come titolo.\n[code]\nNome in codice:\nVero nome:\nRitratto: (indirizzo dell'immagine)\nIdentità: Segreta / Pubblica\nArchetipo:\nLivello:\nZona:\nBase:\nSquadra:\nEtà:\nOrigine:\nVita civile:\nOrdinanza 77: Registrato / Non registrato\nFama: 0\nEsposizione: 0\nOrologio identità: 0/8\nIntelletto:\nForza:\nVelocità:\nResistenza:\nProiezione d'energia:\nCombattimento:\nColpire:\nMuoversi:\nCelarsi:\nDistruggere:\nIndagare:\nStudiare:\nInventare:\nHackerare:\nIspirare:\nConvincere:\nContatti:\nIntimidire:\nStress: 0\nTraumi: nessuno\nDanni:\nArmatura: Costume\nSfogo:\nCredo:\nEquipaggiamento:\nCarico: Normale\nPrestavolto:\n\n[b]Poteri[/b]\n- Nome del potere: cosa fa. Al massimo: cosa ottieni spendendo 1 stress. Limite: dove si rompe.\n\n[b]Abilità speciali[/b]\n- Nome dell'abilità: descrizione. Effetto: cosa fa nel gioco.\n\n[b]Aspetto[/b]\n\n[b]Carattere[/b]\n\n[b]Storia[/b]\n\n[b]Vita privata[/b]\n[orologio 0/6 Nome dell'orologio]\n\n[b]Legami[/b]\n- Nome: chi è, +1\n[/code]"}, {"t": "Il sistema Doppia Vita", "s": "Capitolo V · Tiri, posizione, effetto, stress", "b": "#capitolo\nDoppia Vita è un hack di Forged in the Dark per eroi che di giorno hanno un affitto da pagare. Pochi dadi, conseguenze vere, e una domanda a ogni scena: quanto ti costa salvare la città, stanotte?\n\n[b]Il tiro[/b]\nTiri tanti d6 quanti sono i punti nell’azione e tieni il più alto. Con zero punti tiri 2d6 e tieni il più basso.\n{{esiti}}\n\n[b]Dadi extra[/b]\n- [b]Spingersi[/b]: +1d o +1 effetto, costa 2 stress.\n- [b]Aiuto[/b]: un compagno presente ti dà +1d e paga 1 stress.\n- [b]Patto col diavolo[/b]: +1d in cambio di una complicazione che accetti prima di tirare.\n- [b]Potere al massimo[/b]: +1 effetto, costa 1 stress.\n\n[b]Posizione ed effetto[/b]\nPrima del tiro si dichiara quanto è pericoloso e quanto ottieni se va bene.\n- [b]Controllata[/b]: con 1–3 puoi ritirarti o accettare una conseguenza lieve.\n- [b]Rischiosa[/b]: il default di ogni notte. Danni, complicazioni, orologi che avanzano.\n- [b]Disperata[/b]: conseguenze gravi, ma segni sempre esperienza.\n- [b]Effetto[/b]: limitato (1 segmento), standard (2), notevole (3), eccezionale (5).\n\n[b]La scala[/b]\nContro una minaccia di livello più alto l’effetto scende di un grado per ogni livello di differenza, a meno che un potere, un compagno o un piano non lo compensino.\n{{livelli}}\n\n[b]Stress, traumi, danni[/b]\n- [b]Stress[/b]: nove caselle. Si spende per spingersi, aiutare, usare i poteri al massimo e resistere.\n- [b]Resistere[/b]: tiri l’attributo adatto (Corpo, Ingegno o Cuore) e prendi stress pari a 6 meno il dado più alto.\n- [b]Trauma[/b]: alla decima casella di stress. Al quarto trauma il personaggio appende la maschera.\n- [b]Danni[/b]: livello 1 meno efficace, livello 2 −1d, livello 3 serve aiuto, livello 4 fatale. Il costume vale una casella di armatura per scena.\n\n[b]I tiri nei post[/b]\nSi scrivono tra parentesi quadre e il forum li tira da solo. Il risultato dipende dal numero del messaggio: è uguale per tutti e modificare il post non lo cambia. Ecco i quattro tiri, da copiare:\n[code]\n[tira 3d Colpire rischiosa standard]\n[resisti 2d Corpo]\n[fortuna 2d]\n[ingaggio 2d]\n[orologio 3/6 Le guardie se ne accorgono]\n[/code]\n- [b]tira[/b]: un tiro d’azione. Dopo i dadi si possono scrivere l’azione, la posizione e l’effetto.\n- [b]resisti[/b]: un tiro di resistenza con l’attributo (Corpo, Ingegno o Cuore).\n- [b]fortuna e ingaggio[/b]: la sorte e l’inizio di un caso.\n- [b]orologio[/b]: segmenti pieni su segmenti totali, poi il nome."}, {"t": "Poteri, Esposizione e Fama", "s": "Capitolo VI · Quanto costa essere un eroe", "b": "#capitolo\nI poteri non aggiungono dadi: cambiano cosa puoi tentare e con quale posizione. Il prezzo arriva dopo, sotto forma di stress, di telecamere e di prime pagine.\n\n[b]I poteri[/b]\n- [b]Uso normale[/b]: il potere rende possibile l’azione e spesso migliora la posizione. Chi si arrampica sui grattacieli non tira per arrampicarsi.\n- [b]Al massimo[/b]: +1 effetto su un’azione in cui il potere conta, per 1 stress.\n- [b]Contraccolpo[/b]: se tiri 1–3 con un potere al massimo, il narratore può scegliere un contraccolpo: danni collaterali, il potere sfugge al controllo, ferisci chi non volevi.\n- [b]Limite[/b]: la debolezza del potere. Quando entra in gioco e ti mette davvero in difficoltà, segni esperienza di archetipo.\n\n[b]Esposizione e identità segreta[/b]\nOgni caso lascia tracce. A fine caso si aggiunge Esposizione, da 0 a 9.\n- [b]+1[/b]: testimoni o telecamere.\n- [b]+2[/b]: danni seri, feriti, un video virale.\n- [b]+3[/b]: diretta nazionale, un morto, la prima pagina del Bugle.\n- [b]−1[/b]: sei registrato all’Ordinanza 77.\nQuando l’Esposizione arriva a 9 si azzera e avanza di un segmento l’orologio Identità (8 segmenti). Quando si riempie, qualcuno sa: un nemico, il Bugle o l’Unità 77. Chi ha un’identità pubblica usa lo stesso orologio come Pressione.\n\n[b]La Fama[/b]\nDa −3 (minaccia pubblica) a +3 (eroe di New York). Cambia a fine caso, con i testimoni e con l’editoriale settimanale del Bugle.\n- [b]+2 o +3[/b]: +1d a Ispirare e Convincere con i civili.\n- [b]−2 o −3[/b]: −1d con i civili. A −3 l’Unità 77 ti dà la caccia.\n\n[b]Registrarsi o no[/b]\nChi si registra prende −1 Esposizione per caso, ma apre l’orologio Sorveglianza (6 segmenti): quando si riempie, l’Unità 77 chiede un favore che non si può rifiutare. Chi non si registra, dal 1° gennaio, commette un reato."}, {"t": "Vita privata, squadre e orologi", "s": "Capitolo VII · Tra un caso e l’altro", "b": "#capitolo\nDopo ogni caso il personaggio torna a casa. Ha due attività da spendere, una vita civile che lo aspetta e una città che nel frattempo non si è fermata.\n\n[b]Le attività[/b]\n- [b]Recuperare[/b]: un orologio di guarigione da 4 segmenti.\n- [b]Sfogo[/b]: scarichi stress pari al dado più alto. Se esageri, Esposizione +1 o un legame si incrina.\n- [b]Coltivare un legame[/b]: riduci un orologio di crisi o alzi di 1 un legame.\n- [b]Progetto[/b]: un orologio a lungo termine (un’armatura, una ricerca, un’indagine).\n- [b]Sparire[/b]: abbassi l’Esposizione (1–3: −1, 4–5: −2, 6: −3, critico: −5).\n- [b]Allenarsi[/b]: segni esperienza in un attributo o nell’archetipo.\nLe attività si scrivono in Vita privata, una discussione per personaggio o per scena.\n\n[b]Legami e crisi[/b]\nOgni personaggio ha almeno tre legami civili e un orologio di vita privata. Se la vita civile resta trascurata per due casi di fila, un orologio di crisi avanza.\n\n[b]Squadre[/b]\nDue o più personaggi possono fondare una squadra con una base (Torri e covi), una rete di contatti e Risorse da 0 a 4. La squadra ha un rapporto da −3 a +3 con ogni fazione della città.\n\n[b]Orologi di città[/b]\n- [b]Ogni lunedì[/b] lo staff fa un turno di città: ogni orologio attivo avanza di uno.\n- [b]Fallimenti[/b] legati a una minaccia: +1 o +2 segmenti.\n- [b]Vittorie[/b]: −1, −2, oppure l’orologio si spezza e la minaccia cambia forma.\n- [b]Quando un orologio si riempie[/b], la minaccia ottiene quello che voleva: la zona cambia padrone, arriva una nuova Allerta.\n\n[b]Esperienza[/b]\nA fine scena si segna esperienza per una sfida pericolosa, per il credo messo alla prova, per la doppia vita o un trauma che pesano. Sei caselle in un attributo danno un punto azione; otto di archetipo danno una nuova abilità."}, {"t": "Giocare su forum", "s": "Capitolo VIII · Scene, narratori, turni", "b": "#capitolo\nCome si apre una scena, chi decide le conseguenze e come si chiude un caso.\n\n[b]Aprire una scena[/b]\nSi apre una discussione nella zona dove si svolge. Nel primo post si scrivono il livello, la posizione di partenza e chi può entrare (aperta a tutti o su invito), poi si scrive l’apertura.\n\n[b]Scene libere e Allerte[/b]\n- [b]Scene libere[/b]: nelle zone e in Vita privata. Posizione ed effetto si concordano tra giocatori; in caso di dubbio decide chi ha aperto.\n- [b]Allerte[/b]: casi ufficiali con un narratore dello staff, divisi per livello di minaccia. Il narratore fissa posizione ed effetto e racconta le conseguenze.\n- [b]Bacheca delle Allerte[/b]: gli orologi di città e i casi in arrivo.\n\n[b]Turni[/b]\n72 ore per rispondere quando la scena ha un ordine di turno. Il forum ricorda a chi tocca: il taccuino in alto mostra le scene che aspettano te.\n\n[b]Chiudere un caso[/b]\nChi ha aperto la scena (o il narratore) scrive l’esito nell’ultimo post: esperienza, Esposizione, Fama, orologi. Lo staff aggiorna i fascicoli e la scena va in Archivio dei casi chiusi.\n\n[b]Il Bugle[/b]\nOgni settimana lo staff pubblica un editoriale di J. Jonah Jameson in Redazione. Può spostare la Fama di un personaggio: si risponde in gioco, non in Off Topic."}];
+const P = { dd: "1619390613210-3199cdfeed28", bc: "1605895773434-3579e181bc3e", cd: "1642271040896-1c0ad5ecf785", ss: "1631521835033-612c70a7b794", sg: "1637059880830-59a90102de77", kp: "1607459731846-449736ccc4f5" };
+const ava = id => `<img class="ava" src="${U(id, 80)}" alt="" loading="lazy">`;
+function mclk(n, f, c) {
+  let s = `<svg class="mclk" viewBox="-22 -22 44 44" style="--cc:${c || "var(--red)"}" aria-label="${f} su ${n}">`;
+  for (let i = 0; i < n; i++) {
+    const a0 = i / n * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / n * 2 * Math.PI - Math.PI / 2;
+    s += `<path class="${i < f ? "f" : "e"}" d="M0 0L${(20 * Math.cos(a0)).toFixed(2)} ${(20 * Math.sin(a0)).toFixed(2)}A20 20 0 0 1 ${(20 * Math.cos(a1)).toFixed(2)} ${(20 * Math.sin(a1)).toFixed(2)}z"/>`;
+  }
+  return s + `<circle r="6"/></svg>`;
+}
+const toast = t => { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 2400); };
+
+/* ---------- la sezione: Midtown e Times Square ---------- */
+(function () {
+  const z = ZONES.find(q => q.id === "midtown");
+  const PAL = ["var(--tx)", "#e3ae4a", "#e62429", "var(--dim)"];
+  const ROWS = [
+    { pin: 1, t: "Regole della zona", d: "Chi tiene Midtown, cosa si rischia, come si aprono le scene qui.", tags: ['<span class="tg r">In evidenza</span>'], who: [P.dd], by: "Skylark", last: "Skylark", r: 2, v: 41, ago: "2 giorni fa", k: "all" },
+    { t: "Il diamante della Torre", href: "#/topic", d: "Sessantunesimo piano, una teca, un diamante che non è di questo mondo.", lc: "#e3ae4a", tags: ['<span class="tg f">Nuovi messaggi</span>', '<span class="tg">Livello Città</span>', '<span class="tg">Su invito</span>', chip("av")], who: [P.bc, P.dd], by: "Lince", last: "Narratore", r: 3, v: 58, ago: "4 min fa", k: "inv" },
+    { t: "Il cartellone che parla", d: "Lo schermo più grande di Times Square ha cominciato a fare nomi.", lc: "#e3ae4a", tags: ['<span class="tg">Livello Città</span>', '<span class="tg">Aperta a tutti</span>', chip("pulse")], who: [P.dd, P.cd, P.sg], by: "Skylark", last: "Corvo", r: 12, v: 140, ago: "12 min fa", k: "open" },
+    { t: "Campioni per il Baxter Building", d: "Qualcuno deve portare la sostanza nera al trentacinquesimo piano senza toccarla.", lc: "#ff7a22", tags: ['<span class="tg">Livello Nazione</span>', '<span class="tg">Su invito</span>', chip("ff")], who: [P.ss, P.kp], by: "Nova", last: "Nova", r: 5, v: 63, ago: "3 ore fa", k: "inv" },
+    { t: "Colloquio di lavoro al Bugle", d: "Jameson cerca un fotografo. Non vuole sapere come fa le foto.", lc: "var(--tx)", tags: ['<span class="tg">Livello Strada</span>', '<span class="tg">Aperta a tutti</span>', chip("pulse")], who: [P.cd], by: "Corvo", last: "Lince", r: 8, v: 97, ago: "ieri", k: "open" },
+    { t: "Luci all'ultimo piano", d: "La Torre è accesa da tre notti. Qualcuno sale a vedere chi c'è.", lc: "#e62429", tags: ['<span class="tg">Livello Mondo</span>', '<span class="tg">Su invito</span>', chip("av")], who: [P.sg, P.cd], by: "Skylark", last: "Skylark", r: 1, v: 22, ago: "2 giorni fa", k: "inv" }
+  ];
+  const row = o => `<article class="row${o.pin ? " pin" : ""}" data-k="${o.k}" style="--lc:${o.lc || "var(--red)"}">
+    <div><div class="tags">${o.tags.join("")}</div><a class="t" href="${o.href || "#/topic"}"><h3>${esc(o.t)}</h3></a><p class="d">${esc(o.d)}</p></div>
+    <div class="who"><span class="avas">${o.who.map(ava).join("")}</span><span>Aperta da <b>${esc(o.by)}</b><br>Ultimo: <b>${esc(o.last)}</b></span></div>
+    <div class="st"><b>${o.r}</b>risposte · ${o.v} visite<br>${esc(o.ago)}</div></article>`;
+  $("v-sezione").innerHTML = `<div class="wrap pg">
+    <p class="crumb"><a href="#/home">The Pulse</a> / <a href="#mappa">Manhattan</a> / <b>Midtown e Times Square</b></p>
+    <header class="panel cm zh">
+      <div class="zh-l"><img src="${U(z.img, 1400)}" alt=""><p class="kk">Manhattan · zona di gioco</p><h1>Midtown e Times Square</h1><p>${esc(z.d)}</p>
+        <div class="tags"><span class="tg">Livello ${LV[z.lv]}</span><span class="tg">${esc(z.coord)}</span><span class="tg">25 scene aperte</span></div></div>
+      <aside class="zh-r">
+        <div><h4>Minaccia</h4><span class="lvl">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= z.lv ? "f" : ""}"></i>`).join("")}</span></div>
+        <div class="ctl" style="margin:0">Chi tiene la zona<div class="bars">${z.ctl.map((c, k) => `<i style="width:${c[1]}%;background:${PAL[k] || PAL[3]}"></i>`).join("")}</div><ul>${z.ctl.map((c, k) => `<li><i style="background:${PAL[k] || PAL[3]}"></i>${esc(c[0].replace(/ · /g, ", "))} ${c[1]}%</li>`).join("")}</ul></div>
+        <div><h4>Luoghi</h4><ul>${z.places.slice(0, 4).map(p => `<li>${esc(p[0])}</li>`).join("")}</ul></div>
+        <a class="btn p" href="#/topic">Apri una scena</a>
+      </aside>
+    </header>
+    <div class="zsub">
+      <a class="zs" href="#/topic" style="--cc:var(--c-av)"><img src="${U(LENS.av.img, 200)}" alt=""><div><b>Avengers Tower</b><span>${chip("av")} 4 scene</span></div></a>
+      <a class="zs" href="#/topic" style="--cc:var(--c-ff)"><img src="${U(LENS.ff.img, 200)}" alt=""><div><b>Baxter Building</b><span>${chip("ff")} 2 scene</span></div></a>
+      <a class="zs" href="#/topic" style="--cc:var(--c-pulse)"><img src="${U("1503694978374-8a2fa686963a", 200)}" alt=""><div><b>Daily Bugle</b><span>${chip("pulse")} 3 scene</span></div></a>
+    </div>
+    <section class="panel tl">
+      <div class="tl-h"><h2>Le scene</h2><div class="tl-f" role="group" aria-label="Filtra le scene"><button class="on" type="button" data-k="all">Tutte</button><button type="button" data-k="open">Aperte a tutti</button><button type="button" data-k="inv">Su invito</button></div><a class="btn sm p" href="#/topic">Nuova scena</a></div>
+      <div id="rows">${ROWS.map(row).join("")}</div>
+      <div class="pager"><span>Pagina <b>1</b> di 3</span><span>Ordina per ultimo messaggio</span></div>
+    </section></div>`;
+  document.querySelectorAll("#v-sezione .tl-f button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#v-sezione .tl-f button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#rows .row").forEach(r => r.hidden = !(b.dataset.k === "all" || r.dataset.k === b.dataset.k || r.dataset.k === "all"));
+  }));
+})();
+
+/* ---------- il topic: Il diamante della Torre ---------- */
+(function () {
+  const card = c => `<aside class="pc"><div class="pc-ph"><img src="${U(c.img, 500)}" alt=""><span class="rec">Rec</span><span class="fid">Fascicolo ${c.fid}</span></div>
+    <div><h3>${esc(c.n)}</h3><p class="pc-l">${esc(c.l)}</p><div class="tags">${chip(c.f)}<span class="tg">${esc(c.id)}</span></div>
+    <div class="pc-s"><div><b>${c.s[0]}</b>Stress</div><div><b>${c.s[1]}</b>Esposiz.</div><div><b>${c.s[2]}</b>Fama</div></div>
+    <p class="pc-p">Interpretato da <b>${esc(c.p)}</b>${c.staff ? "<i>Staff</i>" : ""}</p></div></aside>`;
+  const BC = { img: P.bc, fid: "17482", n: "Gatta Nera", l: "Ombra · Strada · Midtown", f: "ind", id: "Identità segreta", s: [2, 3, "−1"], p: "Lince" };
+  const DD = { img: P.dd, fid: "17390", n: "Daredevil", l: "Vigilante · Città · Hell's Kitchen", f: "df", id: "Identità segreta", s: [4, 2, "+1"], p: "Skylark", staff: 1 };
+  const roll = (d, hi, act, pos, res, p, cx) => `<div class="roll"><div class="dice">${d.map((x, i) => `<i class="${i === hi ? "hi" : ""}">${x}</i>`).join("")}</div><div><small>Tiro · ${d.length}d · ${esc(pos)}</small><b>${esc(act)}</b><em class="${p ? "p" : ""}">${esc(res)}</em></div>${cx ? `<p class="cx">${esc(cx)}</p>` : ""}</div>`;
+  const iclk = (n, f, t) => `<div class="iclk">${mclk(n, f)}${esc(t)} <span>${f}/${n}</span></div>`;
+  $("v-topic").innerHTML = `<div class="wrap pg">
+    <p class="crumb"><a href="#/home">The Pulse</a> / <a href="#/sezione">Midtown e Times Square</a> / <b>Il diamante della Torre</b></p>
+    <header class="th2"><div><p class="kk">Scena · Midtown e Times Square</p><h1>Il diamante della Torre</h1>
+      <div class="tags"><span class="tg">Livello Città</span><span class="tg">Posizione rischiosa</span><span class="tg">Su invito</span>${chip("av")}<span class="tg">Avengers Tower, 61° piano</span></div></div>
+      <div class="rt"><div class="sclk">${mclk(6, 3)}<div><b>La Torre si sveglia</b><span>Orologio della scena · 3 su 6</span></div></div><span class="avas">${ava(P.bc)}${ava(P.dd)}</span></div></header>
+
+    <article class="panel post">${card(BC)}<div class="pb"><header class="pb-h"><span>#1 · 16 dicembre 2026, 23:58</span><a href="#/topic">Cita · Rispondi</a></header>
+      <div class="pb-t">
+        <p class="lead">Il sessantunesimo piano della Avengers Tower ha un difetto che nessun ingegnere di Stark ha mai segnato in un rapporto: la presa d'aria della cucina del personale è larga trentotto centimetri, e Felicia Hardy ne misura trentasei di spalle.</p>
+        <p><q>Puntuali come un'emicrania</q> sussurra al telefono usa e getta, mentre il vento di dicembre le tira il collo di pelliccia contro la guancia. Sotto di lei Midtown è un acquario acceso: taxi gialli, gli schermi di Times Square, le notifiche di The Pulse che rimbalzano da un telefono all'altro. Qualcuno, da qualche parte, ha appena segnalato un gatto nero su un cornicione.</p>
+        <p>Al sessantunesimo piano resta solo una teca, e nella teca resta una cosa sola: il Cuore di Kunlun, un diamante che secondo il Bugle <q>non è di questo mondo</q> e secondo Felicia è soprattutto di nessuno.</p>
+        ${roll([6, 2, 2], 0, "Celarsi", "Rischiosa, effetto standard", "Successo pieno")}
+        <p>Ultima curva. Sotto la griglia la sala è un buio blu punteggiato di led. Felicia sorride. Poi vede la luce rossa che si accende sopra la teca: una sola, piccola, puntuale.</p>
+        ${iclk(6, 2, "La Torre si sveglia")}
+        <p><q>Ah</q> dice. <q>Quindi qualcuno è rimasto a casa.</q></p>
+      </div><footer class="pb-f">Midtown e Times Square · Avengers Tower, 61° piano · 23:58</footer></div></article>
+
+    <article class="panel post">${card(DD)}<div class="pb"><header class="pb-h"><span>#2 · 17 dicembre 2026, 00:21</span><a href="#/topic">Cita · Rispondi</a></header>
+      <div class="pb-t">
+        <p class="lead">Dal tetto di fronte, due isolati più a nord, Matt Murdock non vede la Torre. La sente: il ronzio delle turbine sul tetto, sessanta piani di vetro che si contraggono al freddo, e un cuore che batte troppo calmo per essere quello di una guardia.</p>
+        <p>Conosce quel battito. L'ultima volta gli ha rubato il bastone.</p>
+        ${roll([4, 1], 0, "Indagare", "Rischiosa, effetto limitato", "Successo parziale", true, "Complicazione: il vento copre i passi di chi sta salendo dalle scale di servizio.")}
+        <p><q>Felicia</q> mormora alla notte, e salta.</p>
+      </div><footer class="pb-f">Midtown e Times Square · tetti della 56esima · 00:21</footer></div></article>
+
+    <article class="panel post nar"><div class="pb"><header class="pb-h"><span>Il narratore · 17 dicembre 2026, 00:40</span><span>${chip("pulse")}</span></header>
+      <div class="pb-t"><p>Al sessantunesimo piano si accendono tutte le luci insieme. Una voce sintetica, cortese, riempie la sala: <q>Buonasera, signorina Hardy. Il signor Stark non è in casa. Io sì.</q></p>${iclk(6, 3, "La Torre si sveglia")}</div></div></article>
+
+    <section class="panel recap"><h2><span>Riepilogo</span>La giocata</h2>
+      <div class="rg"><div>Luogo<b>Avengers Tower, 61° piano</b></div><div>Iniziata<b>16/12/2026, 23:58</b></div><div>Messaggi<b>3</b></div><div>Visite<b>58</b></div></div></section>
+
+    <section class="panel qr" id="qr"><div class="qr-h"><img id="qrImg" src="${U(P.bc, 100)}" alt=""><div><p>Risposta rapida · nel gioco</p><h3><span>Scrivi come</span> <b id="qrName">Gatta Nera</b></h3></div>
+      <select id="qrSel" aria-label="Personaggio"><option value="bc">Gatta Nera</option><option value="dd">Daredevil</option></select></div>
+      <div class="qr-tb"><button type="button" data-ins="[b][/b]">Grassetto</button><button type="button" data-ins="«»">Dialogo</button><button class="d" type="button" data-ins="[tira 3d Celarsi rischiosa standard]">Tira</button><button class="d" type="button" data-ins="[resisti 2d Corpo]">Resisti</button><button class="d" type="button" data-ins="[fortuna 2d]">Fortuna</button><button class="d" type="button" data-ins="[orologio 3/6 La Torre si sveglia]">Orologio</button></div>
+      <textarea id="qrTxt" placeholder="Cosa fa il tuo personaggio? I tiri tra parentesi quadre li lancia il forum."></textarea>
+      <div class="qr-f"><button class="btn" type="button" data-toast="Anteprima: nel forum vero qui vedi il post impaginato.">Anteprima</button><button class="btn p" type="button" data-toast="È un prototipo: il post non viene inviato.">Invia</button></div></section>
+  </div>`;
+  const ta = $("qrTxt");
+  document.querySelectorAll("#qr [data-ins]").forEach(b => b.addEventListener("click", () => {
+    const t = b.dataset.ins, a = ta.selectionStart, e = ta.selectionEnd;
+    ta.value = ta.value.slice(0, a) + t + ta.value.slice(e); ta.focus(); ta.selectionStart = ta.selectionEnd = a + t.length;
+  }));
+  $("qrSel").addEventListener("change", e => { const dd = e.target.value === "dd"; $("qrImg").src = U(dd ? P.dd : P.bc, 100); $("qrName").textContent = dd ? "Daredevil" : "Gatta Nera"; });
+  document.querySelectorAll("[data-toast]").forEach(b => b.addEventListener("click", () => toast(b.dataset.toast)));
+})();
+
+/* ---------- la scheda: Gatta Nera ---------- */
+(function () {
+  const PG = [["Intelletto", 3], ["Forza", 2], ["Velocità", 2], ["Resistenza", 2], ["Proiezione d'energia", 1], ["Combattimento", 3]];
+  const ACT = [["Corpo", "1/6", [["Colpire", 1], ["Muoversi", 3], ["Celarsi", 3], ["Distruggere", 0]]], ["Ingegno", "0/6", [["Indagare", 1], ["Studiare", 0], ["Inventare", 0], ["Hackerare", 0]]], ["Cuore", "2/6", [["Ispirare", 0], ["Convincere", 2], ["Contatti", 1], ["Intimidire", 0]]]];
+  const MOOD = ["1605895773434-3579e181bc3e", "1635963802695-51423e722131", "1685489807290-199befdb1f13", "1631832722475-dd2ecfc47257", "1611416457332-946853cc75d6", "1639660680515-7c76c86b559b"];
+  const LEG = [["Peter Parker", "Il ragno che la insegue sui tetti, e che lei lascia avvicinare.", "+2"], ["Walter Hardy", "Il padre in prigione, il motivo per cui ha cominciato.", "+1"], ["Lydia Hardy", "La madre, che non fa domande e lascia la luce accesa.", "+1"], ["Daredevil", "Durante il Blackout lei gli ha rubato il bastone; lui se l'è ripreso.", "0"], ["Wilson Fisk", "Le deve una collana, lei gli deve un favore.", "−2"]];
+  const tot = PG.reduce((a, b) => a + b[1], 0);
+  $("v-scheda").innerHTML = `<div class="wrap pg">
+    <p class="crumb"><a href="#/home">The Pulse</a> / <a href="#schedario">Schedario</a> / <a href="#schedario">Schede approvate</a> / <b>Gatta Nera</b></p>
+    <section class="panel cm sc">
+      <div class="sc-ph"><div class="pc-ph"><img src="${U(P.bc, 700)}" alt="Ritratto di Gatta Nera"><span class="rec">Rec</span><span class="fid">Fascicolo 17482</span></div>
+        <p>Prestavolto <b>a scelta del giocatore</b><br>Interpretata da <b>Lince</b> · approvata il 16/12/2026</p></div>
+      <div class="sc-m">
+        <div class="stamps"><span class="stamp2">Ordinanza 77: non registrata</span><span class="stamp2 g">Scheda approvata</span></div>
+        <p class="kk">Schedario · fascicolo</p><h1>Gatta Nera</h1>
+        <p class="redact">Vero nome <button type="button" id="redact" aria-pressed="false" title="Clicca per leggere">Felicia Sara Hardy</button></p>
+        <div class="tags"><span class="tg">Ombra</span><span class="tg">Livello Strada</span><span class="tg">Midtown e Times Square</span>${chip("ind")}<span class="tg">Identità segreta</span></div>
+        <p class="credo">«Il miao è gratis. Il resto si paga.»</p>
+        <div class="facts"><div>Età<b>27 anni</b></div><div>Origine<b>Forest Hills, Queens</b></div><div>Base<b>Un attico nell'Upper East Side intestato a nessuno</b></div>
+          <div>Vita civile<b>Titolare della Cat's Eye, sicurezza privata</b></div><div>Sfogo<b>Il brivido di un colpo pulito</b></div><div>Carico<b>Leggero, armatura: costume</b></div></div>
+        <div class="meters">
+          <div class="mt">Stress 2 su 9<div class="bx">${Array.from({ length: 9 }, (_, i) => `<i class="${i < 2 ? "f" : ""}"></i>`).join("")}</div></div>
+          <div class="mt">Esposizione 3 su 5<div class="bx">${Array.from({ length: 5 }, (_, i) => `<i class="${i < 3 ? "f" : ""}"></i>`).join("")}</div></div>
+          <div class="mt">Fama −1<div class="fm"><i style="left:${(-1 + 3) / 6 * 100}%"></i></div><div class="fl"><span>Minaccia</span><span>Eroe</span></div></div>
+          <div class="mt ck">${mclk(8, 1)}<span>Identità<br>1 su 8</span></div></div>
+      </div></section>
+    <nav class="snav" aria-label="Parti della scheda">${["Power Grid", "Azioni", "Poteri", "Profilo", "Legami", "Moodboard"].map((t, i) => `<button type="button" data-go="sb${i}">${t}</button>`).join("")}</nav>
+    <section class="sb" id="sb0"><h2><span>01</span>Power Grid</h2><div class="panel pg2">
+      ${PG.map(r => `<div class="pgr"><span>${esc(r[0])}</span><span class="cl">${Array.from({ length: 7 }, (_, i) => `<i class="${i < r[1] ? "f" : ""}"></i>`).join("")}</span><b>${r[1]}</b></div>`).join("")}
+      <p class="pgt"><span>Totale <b>${tot}</b></span><span>Livello <b>Strada</b> (6–17)</span></p></div></section>
+    <section class="sb" id="sb1"><h2><span>02</span>Azioni</h2><div class="acts">
+      ${ACT.map(a => `<div class="at"><h3>${a[0]}<span>Esperienza ${a[1]}</span></h3><ul>${a[2].map(x => `<li>${x[0]}<span class="dt">${[0, 1, 2, 3].map(i => `<i class="${i < x[1] ? "f" : ""}"></i>`).join("")}</span></li>`).join("")}</ul></div>`).join("")}</div></section>
+    <section class="sb" id="sb2"><h2><span>03</span>Poteri e abilità</h2><div class="pw">
+      <div class="pwc"><small>Potere</small><h3>Sfortuna</h3><p>Intorno a lei le cose si rompono, scivolano, cadono nel momento sbagliato. Agli altri, mai a lei.</p><dl><dt>Al massimo</dt><dd>Un avversario in scena ritira il suo dado migliore. Costa 1 stress.</dd><dt>Limite</dt><dd>La sfortuna non sceglie: se un alleato le sta troppo vicino, può ricadere su di lui.</dd></dl></div>
+      <div class="pwc"><small>Potere</small><h3>Acrobazie da gatta</h3><p>Cornicioni, grondaie, salti tra i tetti, atterraggi in piedi.</p><dl><dt>Al massimo</dt><dd>+1 effetto a Muoversi in fuga o sopra la strada. Costa 1 stress.</dd><dt>Limite</dt><dd>Non vola. Da Midtown si cade per quaranta piani.</dd></dl></div>
+      <div class="pwc"><small>Abilità speciale</small><h3>Bersaglio facile</h3><p>Cassaforti, serrature, tasche: +1 effetto a Celarsi quando ruba qualcosa.</p></div>
+      <div class="pwc"><small>Abilità speciale</small><h3>Charme</h3><p>Alla fine la perdonano sempre: +1d a Convincere quando chiede scusa, mentendo.</p>
+        <div class="eq">${["Tuta nera con il collo di pelliccia", "Rampino da polso", "Grimaldelli", "Artigli nei guanti", "Telefono usa e getta"].map(e => `<span class="tg">${e}</span>`).join("")}</div></div></div></section>
+    <section class="sb" id="sb3"><h2><span>04</span>Profilo</h2><div class="txt2">
+      <div class="pwc"><small>Aspetto</small><p>Capelli platino, occhi verdi da gatta, un sorriso che promette guai. Di giorno abiti firmati e occhiali scuri anche quando piove; di notte una tuta nera con il collo di pelliccia bianca, che non ha nessun senso pratico e che lei non cambierebbe per niente al mondo.</p></div>
+      <div class="pwc"><small>Carattere</small><p>Affascinante, beffarda, imprevedibile. Ruba per il brivido più che per i soldi e ha un codice tutto suo: niente armi da fuoco, niente case di chi lavora, niente promesse che non può mantenere.</p></div>
+      <div class="pwc wide"><small>Storia</small><p>Figlia di Walter Hardy, il più grande scassinatore che New York abbia mai arrestato. Quando il padre è finito in prigione lei aveva quindici anni e una domanda: chi era davvero. Per capirlo ha imparato il suo mestiere, con metodo: palestra, arti marziali, serrature, allarmi, la pazienza di chi aspetta sei ore su un tetto per trenta secondi di lavoro.</p><p>Durante il Blackout di ottobre ha svuotato tre caveau a Midtown e restituito il contenuto di uno, quello di una cooperativa di tassisti, con un biglietto: «Questo no». Il Bugle l'ha chiamata la ladra gentile per una settimana, poi è tornato a chiamarla ladra e basta.</p>
+        <div class="vp"><div class="sclk">${mclk(4, 2)}<div><b>Walter Hardy esce sulla parola</b><span>Vita privata · 2 su 4</span></div></div><div class="sclk">${mclk(6, 1)}<div><b>Il contratto con la Fisk Renewal</b><span>Vita privata · 1 su 6</span></div></div></div></div></div></section>
+    <section class="sb" id="sb4"><h2><span>05</span>Legami</h2><div class="lg">${LEG.map(l => `<div class="lgr"><div><b>${esc(l[0])}</b><span>${esc(l[1])}</span></div><em class="${l[2][0] === "+" ? "p" : l[2] === "0" ? "" : "m"}">${l[2]}</em></div>`).join("")}</div></section>
+    <section class="sb" id="sb5"><h2><span>06</span>Moodboard</h2><div class="mb">${MOOD.map(m => `<img src="${U(m, 600)}" alt="" loading="lazy">`).join("")}</div></section>
+  </div>`;
+  $("redact").addEventListener("click", e => { const b = e.currentTarget; b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); });
+  document.querySelectorAll("#v-scheda .snav button").forEach(b => b.addEventListener("click", () => $(b.dataset.go).scrollIntoView({ behavior: "smooth" })));
+})();
+
+/* ---------- la guida: il Manuale ---------- */
+const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const WIDGET = {
+  esiti: `<div class="wg c4"><div style="--wc:#5a5a60"><b>1–3</b><span>Fallimento</span><p>Non ce la fai, e arriva la conseguenza.</p></div><div style="--wc:var(--c-av)"><b>4–5</b><span>Successo parziale</span><p>Ce la fai, ma paghi un prezzo.</p></div><div style="--wc:var(--tx)"><b>6</b><span>Successo pieno</span><p>Ce la fai, senza costi.</p></div><div style="--wc:var(--red)"><b>6 + 6</b><span>Critico</span><p>Successo con effetto aumentato.</p></div></div>`,
+  livelli: `<div class="wg c5">${[["Strada", "6–17"], ["Città", "18–23"], ["Nazione", "24–29"], ["Mondo", "30–35"], ["Cosmo", "36+"]].map((l, i) => `<div style="--wc:${["var(--tx)", "#e3ae4a", "#ff7a22", "#e62429", "#a08cff"][i]}"><b>${l[0]}</b><span>Power Grid ${l[1]}</span></div>`).join("")}</div>`,
+  azioni: `<div class="wg c3">${[["Corpo", "Colpire, Muoversi, Celarsi, Distruggere"], ["Ingegno", "Indagare, Studiare, Inventare, Hackerare"], ["Cuore", "Ispirare, Convincere, Contatti, Intimidire"]].map(a => `<div><b>${a[0]}</b><ul>${a[1].split(", ").map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`,
+  griglia: `<div class="wg c3">${["Intelletto", "Forza", "Velocità", "Resistenza", "Proiezione d'energia", "Combattimento"].map(x => `<div><b>1–7</b><span>${x}</span></div>`).join("")}</div>`,
+  archetipi: `<div class="wg c3"><div><b>Compendio</b><span>Gli otto archetipi</span><p>Ognuno con le sue abilità speciali, consultabili con la ricerca.</p></div></div>`
+};
+function bb(body) {
+  const inl = t => esc(t).replace(/\[b\](.*?)\[\/b\]/g, "<b>$1</b>").replace(/\[i\](.*?)\[\/i\]/g, "<i>$1</i>").replace(/\[url=([^\]]+)\](.*?)\[\/url\]/g, "$2");
+  const lines = body.replace(/^#\S+\n?/m, "").split("\n");
+  let h = "", inList = false, code = null, heads = [];
+  for (const ln of lines) {
+    if (code !== null) { if (ln.trim() === "[/code]") { h += `<pre>${esc(code.trim())}<button type="button" data-copy>Copia</button></pre>`; code = null; } else code += ln + "\n"; continue; }
+    if (ln.trim() === "[code]") { if (inList) { h += "</ul>"; inList = false; } code = ""; continue; }
+    const t = ln.trim(); if (!t) { if (inList) { h += "</ul>"; inList = false; } continue; }
+    const w = t.match(/^\{\{(\w+)\}\}$/); if (w) { if (inList) { h += "</ul>"; inList = false; } h += WIDGET[w[1]] || ""; continue; }
+    const hd = t.match(/^\[b\](.+)\[\/b\]$/); if (hd) { if (inList) { h += "</ul>"; inList = false; } const id = "gh" + heads.length; heads.push([id, hd[1]]); h += `<h3 id="${id}">${esc(hd[1])}</h3>`; continue; }
+    if (t.startsWith("- ")) { if (!inList) { h += "<ul>"; inList = true; } h += `<li>${inl(t.slice(2))}</li>`; continue; }
+    if (inList) { h += "</ul>"; inList = false; }
+    h += `<p>${inl(t)}</p>`;
+  }
+  if (inList) h += "</ul>";
+  return [h, heads];
+}
+(function () {
+  $("v-guida").innerHTML = `<div class="wrap pg">
+    <p class="crumb"><a href="#/home">The Pulse</a> / <b>Il Manuale</b></p>
+    <header class="gh"><p class="kk">Doppia Vita · regolamento e ambientazione</p><h1>Il Manuale</h1><p>Tutto quello che serve prima della prima scena: la città, le regole, il sistema e come si gioca su forum. Otto capitoli, da leggere in ordine o da consultare.</p></header>
+    <nav class="chs" aria-label="Capitoli">${BOOK.map((c, i) => `<a class="chc" href="#/guida/${i + 1}" data-c="${i + 1}"><i>${ROMAN[i + 1]}</i><b>${esc(c.t)}</b><span>${esc(c.s.replace(/^Capitolo [IVX]+ · /, ""))}</span></a>`).join("")}</nav>
+    <div class="gb"><aside class="toc" id="toc"></aside><article class="panel art" id="art"></article></div></div>`;
+})();
+function showChap(n) {
+  n = Math.min(Math.max(1, n || 1), BOOK.length);
+  const c = BOOK[n - 1], [html, heads] = bb(c.b);
+  document.querySelectorAll("#v-guida .chc").forEach(a => a.classList.toggle("on", +a.dataset.c === n));
+  $("art").innerHTML = `<span class="num" aria-hidden="true">${ROMAN[n]}</span><p class="kk">Capitolo ${ROMAN[n]}</p><h2>${esc(c.t)}</h2><p class="sub">${esc(c.s.replace(/^Capitolo [IVX]+ · /, ""))}</p><div class="ab">${html}</div>
+    <nav class="pn">${n > 1 ? `<a href="#/guida/${n - 1}">Capitolo precedente<b>${esc(BOOK[n - 2].t)}</b></a>` : ""}${n < BOOK.length ? `<a class="nx" href="#/guida/${n + 1}">Capitolo successivo<b>${esc(BOOK[n].t)}</b></a>` : ""}</nav>`;
+  $("toc").innerHTML = `<h4>In questo capitolo</h4><div class="bar2"><i id="prog"></i></div>${heads.length ? heads.map(h => `<a href="#/guida/${n}" data-h="${h[0]}">${esc(h[1])}</a>`).join("") : `<p class="crumb" style="margin:0">Un capitolo breve, senza paragrafi.</p>`}<hr><div class="cl">${BOOK.map((b, i) => `<a href="#/guida/${i + 1}" class="${i + 1 === n ? "on" : ""}">${ROMAN[i + 1]} · ${esc(b.t)}</a>`).join("")}</div>`;
+  $("toc").querySelectorAll("[data-h]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $(a.dataset.h).scrollIntoView({ behavior: "smooth" }); }));
+  $("art").querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => { const t = b.parentNode.firstChild.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Copiato negli appunti"), () => toast("Seleziona il testo e copialo")); }));
+}
+addEventListener("scroll", () => {
+  if (document.body.dataset.view !== "guida") return;
+  const a = $("art"), r = a.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .4 - r.top) / r.height));
+  const pr = $("prog"); if (pr) pr.style.width = (p * 100).toFixed(1) + "%";
+  let cur = null; a.querySelectorAll("h3[id]").forEach(h => { if (h.getBoundingClientRect().top < innerHeight * .35) cur = h.id; });
+  document.querySelectorAll("#toc [data-h]").forEach(x => x.classList.toggle("on", x.dataset.h === cur));
+}, { passive: true });
+
+/* ---------- tema chiaro o scuro ---------- */
+(function () {
+  const root = document.documentElement;
+  const paint = () => { const l = root.dataset.theme === "light"; document.querySelectorAll("[data-theme-toggle]").forEach(b => { if (b.closest(".proto")) b.textContent = l ? "☀ Versione scura" : "☾ Versione chiara"; b.setAttribute("aria-pressed", l); }); };
+  try { if (localStorage.getItem("pls4-theme") === "light") root.dataset.theme = "light"; } catch (e) {}
+  document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => {
+    if (root.dataset.theme === "light") delete root.dataset.theme; else root.dataset.theme = "light";
+    try { localStorage.setItem("pls4-theme", root.dataset.theme || "dark"); } catch (e) {}
+    paint();
+  }));
+  paint();
+})();
+
+/* ---------- il pannello del prototipo e le pagine ---------- */
+(function () {
+  const pr = $("proto"), ph = pr.querySelector(".proto-h");
+  let manual = false;
+  const setMin = m => { pr.classList.toggle("min", m); ph.setAttribute("aria-expanded", !m); ph.querySelector("span").textContent = m ? "+ pagine" : "− pagine"; };
+  ph.addEventListener("click", () => { manual = true; setMin(!pr.classList.contains("min")); });
+  /* aperto in cima alla pagina, si chiude da solo quando scorri (finché non lo apri tu) */
+  addEventListener("scroll", () => { if (!manual) setMin(scrollY > 240 || innerWidth < 700); }, { passive: true });
+  const VIEWS = ["home", "sezione", "topic", "scheda", "guida"];
+  const route = () => {
+    const h = location.hash, m = h.match(/^#\/(\w+)(?:\/(\d+))?/);
+    const v = m && VIEWS.includes(m[1]) ? m[1] : "home";
+    document.querySelectorAll("main.view").forEach(e => e.hidden = e.id !== "v-" + v);
+    document.body.dataset.view = v;
+    pr.querySelectorAll(".proto-n a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+    document.querySelectorAll(".nav a").forEach(a => { if (v !== "home") a.classList.toggle("on", a.getAttribute("href") === "#/" + v); });
+    if (v === "guida") showChap(m && m[2] ? +m[2] : 1);
+    if (m) { scrollTo({ top: 0, behavior: "instant" }); manual = false; setMin(innerWidth < 700); }
+    else if (h.length > 1) { const t = document.querySelector(h); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
+  };
+  addEventListener("hashchange", route); route(); if (innerWidth < 700) setMin(true);
+})();
+
 </script>
 </body>
 </html>
