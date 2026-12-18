@@ -1094,7 +1094,7 @@ html[data-theme="light"] ::-webkit-scrollbar-track{background:#e4e2dd}html[data-
 .tl-row.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .tl-row>*{position:relative;flex:0 0 auto;display:flex;flex-direction:column;scroll-snap-align:start;background:#070707;padding:0 7px}
 .tl-holes{display:block;height:24px;flex:none;background:repeating-linear-gradient(90deg,transparent 0 7px,#26262a 7px 19px,transparent 19px 26px) 0 50%/100% 10px no-repeat}
-.tl-in{position:relative;flex:1;overflow:hidden;background:#111}
+.tl-in{position:relative;flex:none;overflow:hidden;background:#111}
 /* il cartello di ogni fase */
 .tl-sl .tl-in{width:220px;height:388px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 50%,#1a1a1c,#0b0b0c 75%);border:1px solid #2a2a2d}
 .tl-ph{font:500 10.5px/1 var(--f-title);letter-spacing:.4em;text-transform:uppercase;color:var(--red)}
@@ -1119,7 +1119,8 @@ html[data-theme="light"] ::-webkit-scrollbar-track{background:#e4e2dd}html[data-
 .tl-tg.n{background:var(--red);color:#fff}
 .tl-tg.g,.tl-tg.k{border:1px solid var(--red);color:#fff}
 .tl-tg.g::before,.tl-tg.k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 1.6s steps(2) infinite}
-.tl-clk{width:64px;height:64px;margin-bottom:12px}
+.tl-ck{position:absolute;z-index:2;right:14px;top:12px}
+.tl-clk{display:block;width:60px;height:60px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
 .tl-clk path{fill:rgba(255,255,255,.1);stroke:#0b0b0c;stroke-width:1}
 .tl-clk path.f{fill:var(--rc)}
 .tl-clk circle{fill:#0b0b0c}
@@ -1909,7 +1910,7 @@ function clk(n, f) {
       const R = realm(e[4]); n++;
       html += `<article class="tl-fr" data-p="${pi}" style="--rc:${R.c}"><span class="tl-holes" aria-hidden="true"></span>
         <div class="tl-in"><img src="${U(e[6], 600)}" alt="" loading="lazy" draggable="false"><span class="tl-no">1088·${two(n)}</span>
-          <div class="tl-bd">${e[5] === "k" ? clk(e[7], e[8]) : ""}<p class="tl-y">${esc(e[1])}</p><h4>${esc(e[2])}</h4><p class="tl-t">${esc(e[3])}</p>
+          ${e[5] === "k" ? `<span class="tl-ck">${clk(e[7], e[8])}</span>` : ""}<div class="tl-bd"><p class="tl-y">${esc(e[1])}</p><h4>${esc(e[2])}</h4><p class="tl-t">${esc(e[3])}</p>
           <p class="tl-ft"><span class="tl-r">${gly(R.k)}${esc(R.n)}</span><span class="tl-tg ${e[5]}">${TAG[e[5]]}</span></p></div></div>
         <span class="tl-holes b" aria-hidden="true"></span></article>`;
     });
@@ -1918,7 +1919,7 @@ function clk(n, f) {
   $("tlf").innerHTML = PHASE.map((p, i) => `<button type="button" data-p="${i}"${i ? "" : ' class="on"'}><i>${i}</i>${esc(p[1])}</button>`).join("");
   const items = [...row.children], frames = items.filter(x => x.classList.contains("tl-fr"));
   const bar = $("tlp"), cnt = $("tli"), chips = [...$("tlf").children];
-  const at = () => { const b = items[0].offsetLeft, x = row.scrollLeft + 6; let k = 0; items.forEach((it, i) => { if (it.offsetLeft - b <= x) k = i; }); return k; };
+  const at = () => { const b = items[0].offsetLeft, x = row.scrollLeft + 12; const k = items.findIndex(it => it.offsetLeft - b + it.offsetWidth > x); return k < 0 ? items.length - 1 : k; };
   const go = i => { i = Math.max(0, Math.min(items.length - 1, i)); row.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: "smooth" }); };
   function sync() {
     const max = row.scrollWidth - row.clientWidth, r = max > 0 ? row.scrollLeft / max : 0;
