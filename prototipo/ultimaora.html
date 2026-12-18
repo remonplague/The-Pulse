@@ -1358,6 +1358,16 @@ body.cam-in .push{transform:translateY(140%)}
   .cam-hint{bottom:150px;font-size:9.5px;padding:8px 12px}
   .proto{top:74px;bottom:auto}
 }
+.dc-ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px}
+.dc-b .dc-ft .st{margin-top:0}.dc-b .dc-ft a{position:static}
+.dc{aspect-ratio:3/5}
+.dc-b{padding:14px 14px 12px}
+.dc-b h3{font-size:24px;margin-top:8px}
+.dc-b .rl{font-size:13px;line-height:1.3}
+.dc-b dl{gap:3px 8px;margin-top:10px;font-size:9px}
+.pgm{gap:2px;margin-top:10px}.pgm div{font-size:8.5px}
+.dc-b .st{font-size:9px;padding:4px 7px 3px}
+@media (max-width:760px){.dc{aspect-ratio:3/5.6}}
 
 </style>
 </head>
@@ -1914,7 +1924,7 @@ const shotCss = o => {
   return `background-image:url(${SKYURL});background-size:${ZK * 100}% auto;background-position:${px.toFixed(2)}% ${py.toFixed(2)}%;--fc:${FAC[o.k].hex};--sr:${o.sr}deg;--sy:${o.sy || 46}%`;
 };
 const SUBJ = [
-  { fx: .121, fy: .33, k: "pulse", who: "L'Uomo Ragno?", where: "Antenna dell'Empire State", cap: "Una sagoma rossa e blu appesa all'antenna, a trecento metri da terra.", pay: 50, hint: "sagoma sull'antenna", sr: -62 },
+  { fx: .121, fy: .225, k: "pulse", who: "L'Uomo Ragno?", where: "Antenna dell'Empire State", cap: "Una sagoma rossa e blu appesa all'antenna, a trecento metri da terra.", pay: 50, hint: "sagoma sull'antenna", sr: -62 },
   { fx: .625, fy: .27, k: "av", who: "Capitan Marvel", where: "La torre sulla Park Avenue", cap: "Una scia di luce scende sul tetto. Tre notti spenta, stanotte no.", pay: 100, hint: "scia di luce", sr: -72 },
   { fx: .875, fy: .44, k: "ms", who: "Le aquile del Chrysler", where: "Chrysler Building, 61° piano", cap: "Le aquile d'acciaio hanno girato la testa. Verso l'obiettivo.", pay: 30, hint: "qualcosa si muove", sr: 4 },
   { fx: .76, fy: .30, k: "dm", who: "Un drone di Latveria", where: "Sopra la 42esima", cap: "Una luce verde che non lampeggia come quella degli aerei. Ronda «amichevole».", pay: 20, hint: "luce verde", sr: -8 },
@@ -2050,7 +2060,7 @@ renderMine();
       <div class="dc-b"><p class="fk">${gly(d.k)}${esc(F.n)}</p><h3>${esc(d.code)}</h3><p class="rl">«${esc(d.q)}»</p>
         <dl><dt>Archetipo</dt><dd>${esc(d.arc)}</dd><dt>Livello</dt><dd>${LVN(t)}</dd><dt>Zona</dt><dd>${esc(d.zona)}</dd><dt>Identità</dt><dd>${esc(d.id)}</dd></dl>
         <div class="pgm" aria-label="Power Grid">${d.pg.map((v, j) => `<div><span>${PGN[j]}</span><i><s style="width:${v / 7 * 100}%"></s></i><span>${v}</span></div>`).join("")}</div>
-        <span class="st ${d.reg ? "si" : "no"}">${d.reg ? "Registrata" : d.k === "ms" ? "Non censito" : "Non registrato"}</span><a href="#/scheda">Fascicolo</a></div></div></article>`; }).join("");
+        <div class="dc-ft"><span class="st ${d.reg ? "si" : "no"}">${d.reg ? "Registrata" : d.k === "ms" ? "Non censito" : "Non registrato"}</span><a href="#/scheda">Fascicolo</a></div></div></div></article>`; }).join("");
   $("dv").querySelectorAll(".dc").forEach(c => {
     const flip = () => { const on = c.classList.toggle("flip"); c.setAttribute("aria-pressed", on); };
     c.addEventListener("click", e => { if (e.target.closest("a")) return; flip(); });
